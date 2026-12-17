@@ -1,30 +1,51 @@
-# Mac Knotch
+<h1 align="center"><img src="Docs/logo.png" width="64" align="middle" alt=""> Mac Knotch</h1>
 
-Control music, collect files and check live activities from the top of your Mac screen. Mac Knotch is a native SwiftUI and AppKit app for Apple Silicon running macOS 14 or later.
+<p align="center">Control playback, collect files, and check live activities from the top of your Mac screen.</p>
 
-[![Mac Knotch expanding on hover to show Timeless by The Weeknd and Playboi Carti with playback controls](Docs/hover.gif)](Docs/now-playing.png)
+<img src="Resources/BannerIdle@2x.png" width="100%" alt="Mac Knotch’s orange ribbons and floating playback indicator">
 
 <p align="center">
-  <a href="Docs/widgets.png"><img src="Docs/widgets.png" width="49%" alt="Widgets for music, calendar, audio, notes, Pomodoro and more"></a>
-  <a href="Docs/file-tray.png"><img src="Docs/file-tray.png" width="49%" alt="File Tray with a drop area, Add files and Paste controls"></a>
+  <strong><a href="https://github.com/fermiion/Mac-Knotch/releases/download/v2.3.2/Mac.Notch.V1.1.dmg">Download V1.1 for Apple Silicon</a></strong>
+  · <a href="https://github.com/fermiion/Mac-Knotch/releases/tag/v2.3.2">Release notes</a>
+  · <a href="Docs/Guide.md">User guide</a>
 </p>
+
+## Inside Mac Knotch
+
+Hover over the notch to pause a song, skip ahead, or switch audio outputs. Drag files onto the shelf to keep them handy while you move between apps.
+
+| Now Playing | File Tray |
+| :---: | :---: |
+| [![Expanded player with track progress and playback controls](Docs/screenshots/now-playing.png)](Docs/screenshots/now-playing.png) | [![File Tray holding a link, a note, a color, and a code snippet](Docs/screenshots/file-tray.png)](Docs/screenshots/file-tray.png) |
+
+Open **Live Activities** to check which app is playing audio, start a focus timer, or choose what appears in the notch.
+
+[![Mac Knotch 2.3.2 dashboard with playback controls, a focus timer, and live activity settings](Docs/screenshots/live-activities.png)](Docs/screenshots/live-activities.png)
+
+<details>
+<summary><strong>Customize the shelf with Home widgets</strong></summary>
+
+Choose up to four widgets, then drag them into place. The preview updates as you edit.
+
+[![Widget gallery with a live shelf preview and choices including Now Playing, File Tray, Pomodoro, and Calendar](Docs/screenshots/widget-gallery.png)](Docs/screenshots/widget-gallery.png)
+
+</details>
+
+*Screenshots from V1.1 (app version 2.3.2) use sample media and files.*
 
 ## Install
 
-[Download Mac Notch V1.1.dmg](https://github.com/fermiion/Mac-Knotch/releases/tag/v2.3.2) · [Previous release (V1)](https://github.com/fermiion/Mac-Knotch/releases/tag/v2.2.0)
+Mac Knotch requires **Apple Silicon and macOS 14 or later**. The sidebar and floating panels use Liquid Glass on macOS 26 and later.
 
-Open the disk image and drag **Mac Knotch** to **Applications**. Eject the disk image and open the app from Finder. To update, quit Mac Knotch first and choose **Replace** when copying the new version.
+1. [Download Mac Notch V1.1.dmg](https://github.com/fermiion/Mac-Knotch/releases/download/v2.3.2/Mac.Notch.V1.1.dmg) and open the disk image.
+2. Drag **Mac Knotch** to **Applications**. If you're updating, quit the app first and choose **Replace**.
+3. Eject the disk image and open **Mac Knotch** from Applications.
 
-The downloadable build is locally signed and has no Apple notarization. macOS may display a warning or block it. You can also build from source.
+Closing the main window keeps the shelf active. Press **⌘Q** to quit.
 
-## Try it
+The build is locally signed and has no Apple notarization. macOS may display a warning or block it. You can also build from source.
 
-- Play a song and hover at the top center of the screen. Use the playback controls, scrubber or audio output selector.
-- Drag files onto the shelf. Select a file and click the eye icon for Quick Look.
-- Open Widgets for Pomodoro, notes, calendar, system stats and other tools.
-- Close the main window to keep the shelf active. Press **⌘Q** to quit.
-
-See the [user guide](Docs/Guide.md) for shortcuts, privacy choices, supported features and limitations.
+[Previous release (V1)](https://github.com/fermiion/Mac-Knotch/releases/tag/v2.2.0) · [All releases](https://github.com/fermiion/Mac-Knotch/releases)
 
 ## Build from source
 
