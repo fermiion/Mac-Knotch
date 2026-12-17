@@ -1,14 +1,14 @@
-# Mac Knotch 2.2.0 verification
+# Mac Knotch 2.3.2 verification
 
-This build targets Apple Silicon on macOS 14 or later. All 72 automated checks passed on 17 December 2026, including six registration checks. The suite rendered 53 offscreen views, including the idle dashboard. AppKit opened the main window, accepted synthetic playback with the window closed, reopened the window and handled Command-Q in an isolated process.
+This build targets Apple Silicon on macOS 14 or later. All 82 automated checks passed on 18 December 2026, including six registration checks. The suite rendered 54 offscreen views, including the idle dashboard and the solid appearance at minimum window size. AppKit opened the main window, accepted synthetic playback with the window closed, reopened the window and handled Command-Q in an isolated process.
 
 ## Packaging
 
-The compressed DMG passed checksum verification. After decompression, the filesystem matched the prepared image byte for byte. All 24 entries in the extracted app matched the build, including files, executable permissions and framework links. The standard Applications shortcut and the Finder layout records verified. The new HFS+ image has no placeholder Finder coordinates on normal app files or folders. The extracted copy passed strict signature validation and the bundle self-check.
+The compressed DMG passed checksum verification. After decompression, the filesystem matched the prepared image byte for byte. All 26 entries in the extracted app matched the build, including files, executable permissions and framework links. The standard Applications shortcut and the Finder layout records verified. The new HFS+ image has no placeholder Finder coordinates on normal app files or folders. The extracted copy passed strict signature validation and the bundle self-check.
 
 ## Desktop limits
 
-The session reported zero displays and no access to the desktop’s Launch Services or Spotlight servers. The registration tests check target selection, failure handling and indexing requests using simulated responses. Actual Apps grid visibility, Finder installation, interactive launch and live media playback were not observed in this session. The app is locally signed without Apple notarization.
+The session reported zero displays and no access to the desktop’s Launch Services or Spotlight servers. The registration tests check target selection, failure handling and indexing requests using simulated responses. Live shelf blur, glass refraction and the older macOS material fallback were not tested on a physical desktop. The compact player received synthetic mouse clicks at both edges and the center. Playback command tests used a simulated receiver. Actual Apps grid visibility, Finder installation, interactive launch and live media playback were not observed in this session. The app is locally signed without Apple notarization.
 
 ## Passed checks
 
@@ -59,28 +59,38 @@ The session reported zero displays and no access to the desktop’s Launch Servi
 45. ZIP integrity and name collision avoidance
 46. Unique tool identifiers
 47. All tool symbols available
-48. Local application icon and built-in settings symbols are available
-49. Shelf and page selector fit the panel
-50. Clipboard filters
-51. Automatic playback is on by default
-52. Shortcuts reserve Command-Q and Command-W
-53. Fragmented browser event, artwork and parent app
-54. Elapsed time, duration and new-track banner
-55. Duplicate player snapshots reuse artwork without republishing metadata
-56. Timer and song coexist
-57. Recording, music and timer fit together
-58. Playback advances between events
-59. Pause freezes progress with brief visibility
-60. Track change cancels an intervening clear
-61. Stopped playback clears the activity
-62. Malformed messages skipped and empty stream event recognized
-63. Spotify fallback notification
-64. Disabling detection ignores media events
-65. Notch test without any music
-66. Cached display preview keeps the original clipboard image intact
-67. System monitor rate units
-68. Main window opened on launch
-69. Quit targets NSApplication
-70. Automatic listener processes playback while the main window is closed
-71. Window closes and reopens without duplicates
-72. AppKit delivered willTerminate
+48. Idle and live banners load at Retina resolution
+49. Menu bar uses a separate full-color copy of the app icon
+50. Local application icon and built-in settings symbols are available
+51. Shelf and page selector fit the panel
+52. Clipboard filters
+53. First play click reaches transport without a live stream
+54. Active track gets an explicit pause command
+55. Rejected pause tries toggle once
+56. Paused track gets an explicit resume command
+57. Late rejection cannot reverse a confirmed state change
+58. Toggle-only player receives one supported command
+59. Changing source discards an in-flight retry
+60. Automatic playback is on by default
+61. Shortcuts reserve Command-Q and Command-W
+62. Fragmented browser event, artwork and parent app
+63. Elapsed time, duration and new-track banner
+64. Duplicate player snapshots reuse artwork without republishing metadata
+65. Timer and song coexist
+66. Recording, music and timer fit together
+67. Playback advances between events
+68. Pause freezes progress with brief visibility
+69. Track change cancels an intervening clear
+70. Stopped playback clears the activity
+71. Malformed messages skipped and empty stream event recognized
+72. Spotify fallback notification
+73. Disabling detection ignores media events
+74. Notch test without any music
+75. Cached display preview keeps the original clipboard image intact
+76. System monitor rate units
+77. Compact player accepts both edge clicks and center click exactly once
+78. Main window opened on launch
+79. Quit targets NSApplication
+80. Automatic listener processes playback while the main window is closed
+81. Window closes and reopens without duplicates
+82. AppKit delivered willTerminate

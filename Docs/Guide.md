@@ -2,10 +2,14 @@
 
 ## Open and quit
 
-1. Quit the old app with Command-Q. Open **Mac Knotch V1.dmg**, drag **Mac Knotch** onto **Applications** and choose **Replace** if asked. Eject the disk image. Open **Finder → Applications → Mac Knotch**. Only one installed copy is needed.
+1. Quit the old app with Command-Q. Open **Mac Notch V1.1.dmg**, drag **Mac Knotch** onto **Applications** and choose **Replace** if asked. Eject the disk image. Open **Finder → Applications → Mac Knotch**. Only one installed copy is needed.
 2. The main window opens to **Live Activities**. Select **Test notch** for a six-second check at the top of each enabled display. Start a focus timer to try a continuing activity.
 3. Closing the window keeps the shelf and Dock icon available. Click the Dock icon or use **File → Open Mac Knotch** to get the window back. Click the small menu bar symbol to open Command Center. Right-click it for app commands.
 4. To stop the entire app, use **Quit Mac Knotch** in the sidebar, app menu or menu bar shortcut menu, or press **⌘Q** while the app is active.
+
+## Appearance
+
+The expanded shelf fades from black to a frosted lower edge. On macOS 26 and later, the sidebar, floating panels and shortcut bar use Liquid Glass. Earlier systems use a standard translucent material. The closed notch stays black. Turn off **General → Glass effects** for solid backgrounds. Reduce Transparency and Increase Contrast in macOS Accessibility also select the solid appearance.
 
 ## Finding Mac Knotch in Apps
 
@@ -35,7 +39,7 @@ Home opens directly to the compact Now Playing bar. Click the artwork for the fu
 
 | Area | In this build | Scope |
 | --- | --- | --- |
-| Shelf and motion | Automatic notch or island, per-display sizing, Home, File Tray, Widgets, Clipboard, Dynamic Glass, pinning, hover delay, spring speed and Reduce Motion | The shape, timing and layout are independently tuned. No frame-rate guarantee. |
+| Shelf and motion | Automatic notch or island, per-display sizing, Home, File Tray, Widgets, Clipboard, Glass effects, pinning, hover delay, spring speed and Reduce Motion | The shape, timing and layout are independently tuned. No frame-rate guarantee. |
 | Files | Multiple trays, grid or list, pins, Finder Services, one watched folder, Quick Look, sharing, AirDrop, ZIP creation, image conversion, text and barcode recognition, background removal | Moves out of trays request copies. ZIP extraction uses the default archive app. No hosted file transfer, full video converter or cross-device sync. |
 | Clipboard | Opt-in history, text, images, files, colors, code, links, a three-card shelf, full-width ribbon with card and grid views, pins, tags, search, source exclusions and encrypted persistence | Click to copy, then paste in the target app. No automatic keystroke injection. |
 | Music | Automatic Now Playing, local queue, shuffle, repeat, artwork, seeking, timed lyrics, optional Music and Spotify transport, full-screen desk clock | Put a matching `.lrc` beside a local track. No streaming lyric service or artist catalog. The desk clock runs on the unlocked desktop. |

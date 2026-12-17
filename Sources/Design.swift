@@ -1,13 +1,39 @@
 import AppKit
 import SwiftUI
 
+private struct ReducedPressMotion: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    var reducedPressMotion: Bool {
+        get { self[ReducedPressMotion.self] }
+        set { self[ReducedPressMotion.self] = newValue }
+    }
+}
+
 struct Press: ButtonStyle {
     @Environment(\.accessibilityReduceMotion) private var reduce
+    @Environment(\.reducedPressMotion) private var appReduce
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label.contentShape(Rectangle())
-            .scaleEffect(configuration.isPressed && !reduce ? 0.94 : 1)
-            .opacity(configuration.isPressed ? 0.72 : 1)
-            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+        let down = configuration.isPressed
+        let still = reduce || appReduce
+        return configuration.label
+            .overlay {
+                RoundedRectangle(cornerRadius: 11, style: .continuous)
+                    .fill(.white.opacity(down ? 0.14 : 0))
+                    .allowsHitTesting(false)
+            }
+            .scaleEffect(down && !still ? 0.90 : 1)
+            .animation(
+                still
+                    ? nil
+                    : down
+                        ? .easeOut(duration: 0.065)
+                        : .spring(response: 0.24, dampingFraction: 0.70).delay(0.045), value: down
+            )
+            // Keep the hit area fixed while the visible label compresses.
+            .contentShape(Rectangle())
     }
 }
 struct Glyph: View {
@@ -34,7 +60,7 @@ struct Glyph: View {
             Image(systemName: icon).font(.system(size: size * 0.45, weight: .semibold))
                 .foregroundStyle(color).frame(width: size, height: size)
                 .background(hover ? .white.opacity(0.18) : bg, in: Circle())
-                .contentShape(Circle())
+                .contentShape(Rectangle())
         }.buttonStyle(Press()).help(hint).accessibilityLabel(hint)
             .onHover { hover = $0 }.animation(.easeOut(duration: 0.13), value: hover)
     }
@@ -54,7 +80,7 @@ struct Pill: View {
         Button(action: action) {
             Label(text, systemImage: icon).font(.system(size: 12, weight: .semibold)).lineLimit(1)
                 .foregroundStyle(tint).padding(.horizontal, 12).frame(height: 30).background(
-                    tint.opacity(0.14), in: Capsule())
+                    tint.opacity(0.10), in: Capsule())
         }.buttonStyle(Press())
     }
 }
@@ -87,26 +113,22 @@ struct Blank: View {
 }
 extension View {
     func plate(_ radius: CGFloat = 16, _ tint: Color = .white) -> some View {
-        background(tint.opacity(0.075), in: RoundedRectangle(cornerRadius: radius, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: radius, style: .continuous).strokeBorder(.white.opacity(0.055))
-                    .allowsHitTesting(false))
+        background(tint.opacity(0.055), in: RoundedRectangle(cornerRadius: radius, style: .continuous))
     }
     func knotchStyle() -> some View {
-        font(.system(size: 13, weight: .medium)).foregroundStyle(.white).tint(Color.iris).buttonStyle(Press())
-            .environment(\.colorScheme, .dark)
+        font(.system(size: 13, weight: .medium)).foregroundStyle(.white).tint(Color.apricot).buttonStyle(
+            Press()
+        )
+        .environment(\.colorScheme, .dark)
     }
     func surface(_ radius: CGFloat = 26) -> some View {
-        background(
-            LinearGradient(
-                colors: [Color(red: 0.095, green: 0.115, blue: 0.16), .ink], startPoint: .topLeading, endPoint: .bottomTrailing)
-        )
-        .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: radius, style: .continuous).strokeBorder(.white.opacity(0.14))
-                .allowsHitTesting(false)
-        )
-        .knotchStyle()
+        background(Color.ink)
+            .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: radius, style: .continuous).strokeBorder(.white.opacity(0.14))
+                    .allowsHitTesting(false)
+            )
+            .knotchStyle()
     }
 }
 struct Header: View {

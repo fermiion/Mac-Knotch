@@ -32,13 +32,13 @@ struct CommandView: View {
                                 } label: {
                                     ZStack {
                                         RoundedRectangle(cornerRadius: 20, style: .continuous).fill(
-                                            .white.opacity(hover == tool ? 0.20 : 0.095))
+                                            .white.opacity(hover == tool ? 0.14 : 0.055))
                                         Image(systemName: tool.icon).font(
                                             .system(size: 15, weight: .semibold)
                                         )
                                         .foregroundStyle(live ? .black : .white.opacity(0.75))
                                         .frame(width: 34, height: 34).background(
-                                            live ? .white : .white.opacity(0.125), in: Circle())
+                                            live ? Color.apricot : .clear, in: Circle())
                                         if live && tool == .focus {
                                             Text(stamp(Double(timer.left))).font(
                                                 .system(size: 9, weight: .semibold)
@@ -70,7 +70,7 @@ struct CommandView: View {
                             }
                             Divider()
                             Button("Quit Mac Knotch") { NSApp.terminate(nil) }
-                        }.buttonStyle(.plain).padding(16).frame(width: 205)
+                        }.buttonStyle(Press()).padding(16).frame(width: 205)
                     }
                 Spacer()
                 HStack(spacing: 1) {
@@ -210,7 +210,7 @@ struct MusicView: View {
                                 ], startPoint: .top, endPoint: .bottom))
                 } else {
                     RadialGradient(
-                        colors: [Color.indigo.opacity(0.48), .clear], center: .topLeading, startRadius: 0,
+                        colors: [Color.white.opacity(0.085), .clear], center: .topLeading, startRadius: 0,
                         endRadius: 400)
                     ArtworkPlaceholder().offset(y: 74)
                 }

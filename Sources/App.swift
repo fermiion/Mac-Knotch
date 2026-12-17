@@ -27,7 +27,7 @@ import UniformTypeIdentifiers
                             "Contents/Frameworks/MediaRemoteAdapter.framework/MediaRemoteAdapter"
                         ).path),
                     Bundle.main.url(forResource: "MacKnotch", withExtension: "icns") != nil,
-                    Artwork.logo != nil,
+                    Artwork.logo != nil, Artwork.banner != nil, Artwork.idleBanner != nil,
                     let version
                 else { exit(1) }
                 print("Mac Knotch \(version) · bundle resources and model checks passed")
@@ -215,7 +215,6 @@ import UniformTypeIdentifiers
         status = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         if let b = status?.button {
             b.image = Artwork.menuIcon
-            b.image?.isTemplate = true
             b.action = #selector(statusPressed)
             b.target = self
             b.sendAction(on: [.leftMouseUp, .rightMouseUp])

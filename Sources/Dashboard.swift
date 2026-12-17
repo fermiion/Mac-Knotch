@@ -70,12 +70,14 @@ struct ActivityOverview: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             ZStack(alignment: .top) {
-                KnotchBackdrop()
                 let layout = ActivityLayout(s, model: model)
-                ActivityStrip(p: player, timer: timer, sys: sys, layout: layout, safe: model.safeWidth)
-                    .frame(width: layout.width, height: 34)
-                    .background(.black, in: IslandShape(pill: false)).clipShape(IslandShape(pill: false))
-                    .scaleEffect(0.83, anchor: .top).animation(s.spring, value: layout)
+                KnotchBackdrop(idle: layout.primary == .quiet)
+                if layout.primary != .quiet {
+                    ActivityStrip(p: player, timer: timer, sys: sys, layout: layout, safe: model.safeWidth)
+                        .frame(width: layout.width, height: 34)
+                        .background(.black, in: IslandShape(pill: false)).clipShape(IslandShape(pill: false))
+                        .scaleEffect(0.83, anchor: .top).animation(s.spring, value: layout)
+                }
                 VStack(spacing: 9) {
                     Text(
                         s.trialUntil != nil
@@ -90,7 +92,8 @@ struct ActivityOverview: View {
                     )
                     .lineLimit(2).multilineTextAlignment(.center)
                 }.shadow(color: .black.opacity(0.44), radius: 5, y: 1).padding(.top, 56).padding(
-                    .horizontal, 84)
+                    .horizontal, 24
+                ).frame(maxWidth: 320)
             }.frame(height: 138).clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
             HStack(spacing: 11) {
                 VStack(alignment: .leading, spacing: 12) {
@@ -107,7 +110,7 @@ struct ActivityOverview: View {
                     ProgressReader(clock: player.clock) { seconds in
                         Meter(
                             value: player.duration > 0 ? seconds / player.duration : 0,
-                            tint: KnotchBackdrop.aqua,
+                            tint: Color.apricot,
                             height: 4)
                     }
                     HStack(spacing: 5) {
@@ -123,14 +126,10 @@ struct ActivityOverview: View {
                             s.route(.music)
                         }
                     }
-                }.padding(14).frame(maxWidth: .infinity).frame(height: 136).background(
-                    LinearGradient(
-                        colors: [KnotchBackdrop.aqua.opacity(0.11), .black.opacity(0.48)],
-                        startPoint: .topLeading, endPoint: .bottomTrailing),
-                    in: RoundedRectangle(cornerRadius: 18))
+                }.padding(14).frame(maxWidth: .infinity).frame(height: 136).plate(18)
                 VStack(alignment: .leading, spacing: 10) {
                     HStack {
-                        Image(systemName: "timer")
+                        Image(systemName: "timer").foregroundStyle(Color.apricot)
                         Text(timer.resting ? "Break" : "Focus").fontWeight(.semibold)
                         Spacer()
                         Glyph("arrow.up.left.and.arrow.down.right", "Open timer", size: 24, bg: .tracery) {
@@ -145,13 +144,10 @@ struct ActivityOverview: View {
                             tint: .apricot
                         ) { timer.toggle() }
                         Glyph(
-                            "arrow.counterclockwise", "Reset timer", color: .apricot, size: 28, bg: .tracery
+                            "arrow.counterclockwise", "Reset timer", color: .subtle, size: 28, bg: .tracery
                         ) { timer.reset(s.prefs.focusMinutes) }
                     }
-                }.foregroundStyle(Color.apricot).padding(14).frame(width: 166, height: 136).background(
-                    LinearGradient(
-                        colors: [Color.apricot.opacity(0.13), .black.opacity(0.48)], startPoint: .topLeading,
-                        endPoint: .bottomTrailing), in: RoundedRectangle(cornerRadius: 18))
+                }.padding(14).frame(width: 166, height: 136).plate(18)
             }
             PlaybackSettings(player: player)
             HStack(spacing: 8) {
@@ -160,15 +156,18 @@ struct ActivityOverview: View {
                         s.route(tool)
                     } label: {
                         VStack(spacing: 7) {
-                            Art(tool: tool, size: 33)
+                            Image(systemName: tool.icon).font(.system(size: 17, weight: .medium)).frame(
+                                height: 21)
                             Text(tool == .center ? "Controls" : tool.rawValue).font(.caption).lineLimit(1)
                                 .minimumScaleFactor(0.7)
-                        }.frame(maxWidth: .infinity).frame(height: 73).plate(14)
+                        }.frame(maxWidth: .infinity).frame(height: 52).contentShape(Rectangle())
                     }
                 }
-            }
-            Text("Close this window to keep the shelf running. Press ⌘Q to quit Mac Knotch.")
-                .font(.caption).foregroundStyle(.secondary)
+            }.padding(.vertical, 3)
+                .background(
+                    GlassSurface(
+                        shape: RoundedRectangle(cornerRadius: 20, style: .continuous),
+                        solid: s.prefs.solidGlass == true))
         }
     }
     var detail: String {
@@ -182,6 +181,6 @@ struct ActivityOverview: View {
             return "Add a local audio file or switch to Auto to follow other apps."
         }
         if player.manual { return player.connection }
-        return "Start playback in a supported app to see controls in the notch."
+        return "Play a song to see controls in the notch."
     }
 }

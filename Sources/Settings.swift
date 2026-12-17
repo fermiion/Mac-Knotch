@@ -40,12 +40,13 @@ struct SettingsView: View {
                 tab = section
                 s.destination = nil
             }
-        }.onChange(of: s.editShelf, initial: true) { _, edit in
-            if edit {
-                tab = .shelf
-                s.editShelf = false
+        }.environment(\.reducedPressMotion, s.reduce)
+            .onChange(of: s.editShelf, initial: true) { _, edit in
+                if edit {
+                    tab = .shelf
+                    s.editShelf = false
+                }
             }
-        }
     }
     var settings: some View {
         HStack(spacing: 0) {
@@ -57,7 +58,7 @@ struct SettingsView: View {
                         Text(
                             "Version "
                                 + (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString")
-                                    as? String ?? "2.2.0")
+                                    as? String ?? "2.3.2")
                         ).font(.caption).foregroundStyle(.secondary)
                     }
                 }.padding(.bottom, 25).padding(.leading, 8)
@@ -66,46 +67,54 @@ struct SettingsView: View {
                         tab = section
                     } label: {
                         HStack(spacing: 10) {
-                            Art(
-                                tool: section.tool, size: 26, logo: section == .overview,
-                                symbol: section.symbol)
+                            Image(systemName: section == .overview ? "waveform" : section.symbol)
+                                .font(.system(size: 15, weight: .medium))
+                                .frame(width: 20)
+                                .foregroundStyle(tab == section ? Color.apricot : .white.opacity(0.70))
                             Text(section.rawValue).lineLimit(1)
+                                .fontWeight(tab == section ? .semibold : .regular)
                             Spacer()
                         }.padding(.horizontal, 10).frame(height: 36).background(
-                            LinearGradient(
-                                colors: [
-                                    KnotchBackdrop.aqua.opacity(0.19), KnotchBackdrop.violet.opacity(0.12),
-                                ],
-                                startPoint: .leading, endPoint: .trailing
-                            )
-                            .opacity(tab == section ? 1 : 0),
+                            Color.white.opacity(tab == section ? 0.105 : 0),
                             in: RoundedRectangle(cornerRadius: 11))
                     }
                 }
                 Spacer()
-                Pill("Open shelf", "chevron.up", tint: KnotchBackdrop.aqua) { s.route(.home) }
+                Pill("Open shelf", "chevron.up", tint: .white) { s.route(.home) }
                 Button {
                     NSApp.terminate(nil)
                 } label: {
                     HStack(spacing: 7) {
-                        Image(systemName: "power").foregroundStyle(Color.rose)
+                        Image(systemName: "power").foregroundStyle(.secondary)
                         Text("Quit Mac Knotch")
                         Spacer(minLength: 0)
                         Text("⌘Q").foregroundStyle(.secondary)
-                    }.padding(.horizontal, 10).frame(height: 34).plate(10)
+                    }.padding(.horizontal, 10).frame(height: 34).contentShape(Rectangle())
                 }.help("Quit Mac Knotch and close the shelf")
-            }.padding(15).padding(.vertical, 12).frame(width: 216).background(
-                Color(red: 0.046, green: 0.061, blue: 0.094))
+            }.padding(10).padding(.vertical, 8).frame(width: 203)
+                .background(
+                    GlassSurface(
+                        shape: RoundedRectangle(cornerRadius: 22, style: .continuous),
+                        solid: s.prefs.solidGlass == true)
+                )
+                .padding(.leading, 12).padding(.vertical, 12)
             VStack(alignment: .leading, spacing: 18) {
                 HStack {
                     Text(tab.rawValue).font(.system(size: 23, weight: .bold))
                     Spacer()
                     if tab == .overview {
-                        Pill(
-                            s.trialUntil == nil ? "Test notch" : "Testing…", "waveform",
-                            tint: KnotchBackdrop.aqua
-                        ) {
+                        Button {
                             s.previewActivity()
+                        } label: {
+                            Label(s.trialUntil == nil ? "Test notch" : "Testing…", systemImage: "waveform")
+                                .font(.system(size: 12, weight: .medium))
+                                .padding(.horizontal, 13).frame(height: 30)
+                                .background(
+                                    GlassSurface(
+                                        shape: Capsule(), solid: s.prefs.solidGlass == true,
+                                        interactive: !s.reduce)
+                                )
+                                .contentShape(Capsule())
                         }
                     }
                 }
@@ -165,7 +174,7 @@ struct SettingsView: View {
         Cap("Motion", .iris)
         slide("Animation speed", $s.prefs.speed, 0.6...1.6, "×")
         Toggle(
-            "Dynamic Glass",
+            "Glass effects",
             isOn: Binding(get: { s.prefs.solidGlass != true }, set: { s.prefs.solidGlass = !$0 }))
         Toggle("Reduce motion", isOn: $s.prefs.reducedMotion)
         Toggle("Show volume, power and Caps Lock alerts", isOn: $s.prefs.hud)

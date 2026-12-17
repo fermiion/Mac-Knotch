@@ -27,6 +27,11 @@ extension Tool {
         }
     }
 }
+// The notch is a nonactivating panel. A first click should operate the control.
+final class PanelHost<Content: View>: NSHostingView<Content> {
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+}
+
 final class DropRoot: NSView {
     var onTarget: (Bool) -> Void = { _ in }
     var receive: (([Entry]) -> Bool)?
@@ -88,7 +93,7 @@ final class Panel: NSPanel {
         title = tool?.rawValue ?? "Mac Knotch"
     }
     func install<V: View>(_ view: V, drop: Bool = false) -> DropRoot {
-        let host = NSHostingView(rootView: view)
+        let host = PanelHost(rootView: view)
         host.sizingOptions = []
         let root = DropRoot(host, size: frame.size, drop: drop)
         contentView = root

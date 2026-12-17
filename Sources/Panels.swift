@@ -298,6 +298,9 @@ struct PanelContent: View {
         }
     }
     var body: some View {
+        panelBody.environment(\.reducedPressMotion, s.reduce)
+    }
+    @ViewBuilder private var panelBody: some View {
         if tool == .desk {
             Desk(player: s.player, timer: s.timer)
         } else if tool == .ring {
@@ -308,15 +311,9 @@ struct PanelContent: View {
             let rounded = RoundedRectangle(cornerRadius: tool == .ribbon ? 25 : 29, style: .continuous)
             content.frame(maxWidth: .infinity, maxHeight: .infinity)
                 .background(
-                    Glass(
-                        solid: s.prefs.solidGlass == true
-                            || NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency
-                            || [.music, .focus, .ribbon, .clipboard, .launcher, .calc].contains(tool))
+                    GlassSurface(shape: rounded, solid: s.prefs.solidGlass == true)
                 )
-                .clipShape(rounded)
-                .overlay(
-                    rounded.strokeBorder(Color.white.opacity(0.13), lineWidth: 0.8).allowsHitTesting(false)
-                ).knotchStyle()
+                .clipShape(rounded).knotchStyle()
         } else {
             content.frame(maxWidth: .infinity, maxHeight: .infinity).surface()
         }

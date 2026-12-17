@@ -69,26 +69,26 @@ struct ShelfEditor: View {
                     }
                 }
             }
-        }.padding(19)
-            .background(
-                LinearGradient(
-                    colors: [
-                        Color(red: 0.055, green: 0.057, blue: 0.116), Color(white: 0.043),
-                        Color(red: 0.08, green: 0.08, blue: 0.19),
-                    ], startPoint: .topTrailing, endPoint: .bottomLeading)
-            )
+        }.padding(19).background(Color.ink)
             .onAppear { if initial == nil { initial = s.prefs } }
             .animation(s.quick, value: chosen)
             .animation(s.quick, value: details)
     }
+    private func chip(
+        _ title: String, opacity: Double, height: CGFloat = 28,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            Text(title).padding(.horizontal, 12).frame(height: height)
+                .background(.white.opacity(opacity), in: Capsule())
+        }
+    }
     var toolbar: some View {
         HStack(spacing: 7) {
             HStack(spacing: 3) {
-                Button("Gallery") { details = false }.padding(.horizontal, 12).frame(height: 24).background(
-                    .white.opacity(details ? 0 : 0.14), in: Capsule())
-                Button("Layout") { details = true }.padding(.horizontal, 12).frame(height: 24).background(
-                    .white.opacity(details ? 0.14 : 0), in: Capsule())
-            }.padding(3).background(.white.opacity(0.1), in: Capsule())
+                chip("Gallery", opacity: details ? 0 : 0.14, height: 24) { details = false }
+                chip("Layout", opacity: details ? 0.14 : 0, height: 24) { details = true }
+            }.padding(3).background(GlassSurface(shape: Capsule(), solid: s.prefs.solidGlass == true))
             Menu {
                 ForEach(Tool.presets.indices, id: \.self) { i in
                     Button(Tool.presets[i].0) {
@@ -99,15 +99,10 @@ struct ShelfEditor: View {
                 Text("Presets")
             }.menuStyle(.borderlessButton).fixedSize().tint(.white).padding(.horizontal, 9).frame(height: 28)
                 .background(.white.opacity(0.11), in: Capsule())
-            Button("Reset") {
-                s.prefs.applyHomePreset(Tool.presets[0].1)
-            }
-            .padding(.horizontal, 12).frame(height: 28).background(.white.opacity(0.11), in: Capsule())
+            chip("Reset", opacity: 0.11) { s.prefs.applyHomePreset(Tool.presets[0].1) }
             Spacer()
-            Button("Cancel") { restore() }.padding(.horizontal, 12).frame(height: 28).background(
-                .white.opacity(0.11), in: Capsule())
-            Button("Done") { finish() }.padding(.horizontal, 14).frame(height: 28).background(
-                Color.indigo, in: Capsule())
+            chip("Cancel", opacity: 0.11) { restore() }
+            chip("Done", opacity: 0.19) { finish() }
         }.font(.system(size: 12, weight: .semibold))
     }
     var livePreview: some View {
@@ -164,8 +159,7 @@ struct ShelfEditor: View {
         HStack {
             HStack(spacing: 2) {
                 ForEach(sections, id: \.self) { name in
-                    Button(name) { group = name }.padding(.horizontal, 12).frame(height: 24)
-                        .background(.white.opacity(group == name ? 0.16 : 0), in: Capsule())
+                    chip(name, opacity: group == name ? 0.16 : 0, height: 24) { group = name }
                 }
             }.font(.system(size: 11, weight: .semibold)).padding(3).background(
                 .white.opacity(0.08), in: Capsule())

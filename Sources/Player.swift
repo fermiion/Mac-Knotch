@@ -73,6 +73,7 @@ struct ProgressReader<Content: View>: View {
     var lastCheck = Date.distantPast
     var manualTask: Process?
     private var monitoring = false
+    private var transportRequest = 0
     private func updateLyric() {
         let now = progress
         var low = 0
@@ -185,6 +186,7 @@ struct ProgressReader<Content: View>: View {
         audio?.stop()
     }
     func cancelPending() {
+        transportRequest += 1
         expiry?.cancel()
         pauseExpiry?.cancel()
         clearJob?.cancel()
@@ -373,22 +375,47 @@ struct ProgressReader<Content: View>: View {
     }
     func toggle() {
         if source == "Auto" {
-            if sample == nil && !feed.live {
-                reconnect()
-                return
+            if !feed.live && monitoring { reconnect() }
+            // The stream is independent of transport. Reconnecting must not eat a click.
+            transportRequest += 1
+            let request = transportRequest
+            let identity = sample?.identity
+            let wasPlaying = active
+            func matches(_ player: Player) -> Bool {
+                player.transportRequest == request && player.source == "Auto"
+                    && player.sample?.identity == identity && player.active == wasPlaying
             }
-            feed.send(["send", "2"])
+            // Prefer explicit play (0) or pause (1). Some players only advertise
+            // toggle (2), and some browsers publish no command list at all.
+            let direct = wasPlaying ? 1 : 0
+            let commands = sample?.enabledCommands ?? []
+            let toggleFirst = commands.contains(2) && !commands.contains(direct)
+            let primary = toggleFirst ? 2 : direct
+            let alternate = toggleFirst ? direct : 2
+            feed.send(["send", "--force", String(primary)]) { [weak self] accepted in
+                guard !accepted, let self, matches(self) else { return }
+                self.feed.send(["send", "--force", String(alternate)]) { [weak self] retried in
+                    guard !retried, let self, matches(self) else { return }
+                    self.connection = "Playback control unavailable"
+                    self.failure("Start playback in a supported app or choose a player in Media & tools.")
+                }
+            }
             return
         }
         if manual {
-            pollManual("playpause()")
+            pollManual(active ? "pause()" : "play()")
             return
         }
         guard let audio else {
             if tracks.indices.contains(index) { play(index) } else { choose() }
             return
         }
-        if audio.isPlaying { audio.pause() } else { audio.play() }
+        if audio.isPlaying {
+            audio.pause()
+        } else if !audio.play() {
+            failure("Couldn’t resume this audio file.")
+            return
+        }
         active = audio.isPlaying
         connection = active ? "Playing · Local audio" : "Paused · Local audio"
         if active { changed() } else { pauseGrace() }

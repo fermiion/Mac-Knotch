@@ -10,6 +10,10 @@ import SwiftUI
         try FileManager.default.createDirectory(at: tmp, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: tmp) }
         let s = Store(root: tmp)
+        if CommandLine.arguments.contains("--transport-clicks") {
+            transportClickCheck(s)
+            return
+        }
         if CommandLine.arguments.contains("--lifecycle") {
             lifecycleCheck(s)
             return
@@ -214,6 +218,13 @@ import SwiftUI
             Tool.allCases.allSatisfy {
                 NSImage(systemSymbolName: $0.icon, accessibilityDescription: nil) != nil
             }, "All tool symbols available")
+        try expect(
+            [Artwork.banner, Artwork.idleBanner].allSatisfy { image in
+                image?.representations.contains { $0.pixelsWide == 1218 && $0.pixelsHigh == 276 } == true
+            }, "Idle and live banners load at Retina resolution")
+        try expect(
+            Artwork.menuIcon?.isTemplate == false && Artwork.menuIcon?.size == NSSize(width: 21, height: 21)
+                && Artwork.menuIcon !== Artwork.logo, "Menu bar uses a separate full-color copy of the app icon")
         try expect(
             Artwork.logo != nil
                 && SectionName.allCases.allSatisfy {

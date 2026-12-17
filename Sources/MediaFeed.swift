@@ -13,6 +13,7 @@ struct PlaybackSample {
     var measured: Date
     var rate: Double = 1
     var image: CGImage?
+    var enabledCommands: Set<Int> = []
     var identity: String { bundle + "\u{1f}" + title + "\u{1f}" + artist }
     func position(at now: Date) -> Double {
         let age = max(0, now.timeIntervalSince(measured))
@@ -41,6 +42,13 @@ struct PlaybackSample {
             measured: abs(now.timeIntervalSince(timestamp)) < 86400 && values["elapsedTimeMicros"] != nil
                 ? timestamp : now,
             rate: rate > 0 && rate <= 16 ? rate : 1)
+        if let commands = values["supportedCommands"] as? [[String: Any]] {
+            item.enabledCommands = Set(
+                commands.compactMap { command -> Int? in
+                    guard (command["enabled"] as? NSNumber)?.boolValue == true else { return nil }
+                    return (command["id"] as? NSNumber)?.intValue
+                })
+        }
         if let cachedImage {
             item.image = cachedImage
         } else if let base64 = values["artworkData"] as? String, base64.utf8.count < 16_000_000,
@@ -118,6 +126,7 @@ struct PlaybackLines {
     private var channel: Process?
     #if VERIFY
         var streamFixture: Process?
+        var commandFixture: (([String], @escaping (Bool) -> Void) -> Void)?
     #endif
     private var startupWatch: DispatchWorkItem?
     private var retry: DispatchWorkItem?
@@ -216,16 +225,27 @@ struct PlaybackLines {
         DispatchQueue.main.asyncAfter(
             deadline: .now() + min(60, pow(2, Double(min(failures, 6)))), execute: task)
     }
-    func send(_ args: [String]) {
-        let process = Self.command(args)
+    func send(_ args: [String], completion: ((Bool) -> Void)? = nil) {
         let token = generation
-        process.terminationHandler = { [weak self] p in
-            if p.terminationStatus != 0 {
-                DispatchQueue.main.async { [weak self] in
-                    if self?.generation == token { self?.problem("This player didn’t accept the control.") }
-                }
+        let finish: (Bool) -> Void = { [weak self] accepted in
+            guard let self, self.generation == token else { return }
+            if let completion {
+                completion(accepted)
+            } else if !accepted {
+                self.problem("This player didn’t accept the control.")
             }
         }
-        do { try process.run() } catch { problem("Couldn’t send the playback command.") }
+        #if VERIFY
+            if let commandFixture {
+                commandFixture(args, finish)
+                return
+            }
+        #endif
+        let process = Self.command(args)
+        process.terminationHandler = { p in
+            let accepted = p.terminationReason == .exit && p.terminationStatus == 0
+            DispatchQueue.main.async { finish(accepted) }
+        }
+        do { try process.run() } catch { finish(false) }
     }
 }

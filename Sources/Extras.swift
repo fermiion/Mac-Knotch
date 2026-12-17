@@ -109,7 +109,7 @@ struct Desk: View {
                     ).clipped().blur(radius: 75).opacity(0.42)
                 } else {
                     RadialGradient(
-                        colors: [Color.indigo.opacity(0.48), Color.iris.opacity(0.10), .black],
+                        colors: [Color.white.opacity(0.12), Color.white.opacity(0.045), .black],
                         center: .init(x: 0.5, y: 0.26), startRadius: 0, endRadius: side * 0.97)
                 }
                 VStack(spacing: side * 0.025) {

@@ -259,6 +259,11 @@ struct IslandView: View {
     var editor = false
     var open: Bool { model.expanded }
     var notice: Notice? { s.notice }
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.colorSchemeContrast) private var contrast
+    var solidShelf: Bool {
+        s.prefs.solidGlass == true || reduceTransparency || contrast == .increased
+    }
     var shape: IslandShape { IslandShape(pill: model.pill) }
     var playerOnly: Bool { s.prefs.playerOnly }
     func pageWidth(_ page: Page) -> CGFloat { model.span(for: page, compact: playerOnly) }
@@ -269,7 +274,10 @@ struct IslandView: View {
     #if VERIFY
         var sample: MotionSample? = nil
     #endif
-    @ViewBuilder var body: some View {
+    var body: some View {
+        shelfContent.environment(\.reducedPressMotion, s.reduce)
+    }
+    @ViewBuilder private var shelfContent: some View {
         if editor {
             pageContent(.home).padding(.bottom, 4)
                 .frame(
@@ -289,9 +297,7 @@ struct IslandView: View {
     var live: some View {
         ZStack(alignment: .top) {
             ZStack(alignment: .top) {
-                Glass(
-                    solid: !open || s.prefs.solidGlass == true
-                        || NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency)
+                Glass(solid: !open || solidShelf)
                 if open {
                     ZStack(alignment: .top) {
                         pageContent(model.page).id(model.page)
@@ -385,16 +391,18 @@ struct IslandView: View {
             Glyph("archivebox.fill", "Floating tray", color: .white.opacity(0.67), size: 24) {
                 s.route(.floating)
             }
-        }.padding(3).background(GlassPill()).shadow(color: .black.opacity(0.17), radius: 6, y: 3)
-            .contextMenu {
-                Button(model.pinned ? "Unpin shelf" : "Pin shelf") { model.pinned.toggle() }
-                Button("Edit shelf…") {
-                    s.editShelf = true
-                    s.route(.settings)
-                }
-                Button("Settings…") { s.route(.settings) }
-                Button("Close") { model.closeAction() }
+        }.padding(3).background(GlassPill(solid: solidShelf)).shadow(
+            color: .black.opacity(0.17), radius: 6, y: 3
+        )
+        .contextMenu {
+            Button(model.pinned ? "Unpin shelf" : "Pin shelf") { model.pinned.toggle() }
+            Button("Edit shelf…") {
+                s.editShelf = true
+                s.route(.settings)
             }
+            Button("Settings…") { s.route(.settings) }
+            Button("Close") { model.closeAction() }
+        }
     }
     func weight(_ tool: Tool) -> CGFloat {
         let wide = (s.prefs.size[tool.rawValue] ?? (tool == .music ? 2 : 1)) == 2

@@ -11,7 +11,9 @@ Control music, collect files and check live activities from the top of your Mac 
 
 ## Install
 
-[Download Mac Knotch V1.dmg](https://github.com/fermiion/Mac-Knotch/releases/latest). Open the disk image and drag **Mac Knotch** to **Applications**. Eject the disk image and open the app from Finder. To update, quit Mac Knotch first and choose **Replace** when copying the new version.
+[Download Mac Notch V1.1.dmg](https://github.com/fermiion/Mac-Knotch/releases/tag/v2.3.2) · [Previous release (V1)](https://github.com/fermiion/Mac-Knotch/releases/tag/v2.2.0)
+
+Open the disk image and drag **Mac Knotch** to **Applications**. Eject the disk image and open the app from Finder. To update, quit Mac Knotch first and choose **Replace** when copying the new version.
 
 The downloadable build is locally signed and has no Apple notarization. macOS may display a warning or block it. You can also build from source.
 
@@ -31,7 +33,7 @@ Use a Mac with Apple Silicon and the Xcode Command Line Tools. From the reposito
     ./build.sh
     open "build.noindex/Mac Knotch.app"
 
-The build compiles the bundled media adapter, copies the app icon and signs the app locally. No package download is required. The app icon is drawn by [Icon.swift](Artwork/Icon.swift). The widget and settings tiles use built-in macOS symbols.
+The build compiles the bundled media adapter, copies the app icon and signs the app locally. No package download is required. The [original SVG](Artwork/Mac_Knotch_3D_Subtle_Glow.svg) supplies the app and menu bar icons. To regenerate the bundled icon with Node.js and sharp installed, run `node Artwork/build-icon.cjs`. The [orange banner](Artwork/Mac_Knotch_Orange_Liquid_Banner.svg) has idle and live versions. Regenerate both with `node Artwork/build-banner.cjs` using the same tools. The widget and settings tiles use built-in macOS symbols.
 
 ## Test
 

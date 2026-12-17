@@ -10,6 +10,46 @@ import SwiftUI
         guard condition else { throw KnotchError.message(message) }
         print("PASS · " + message)
     }
+    let controls = Player()
+    var requests: [[String]] = []
+    var answer: ((Bool) -> Void)?
+    controls.feed.commandFixture = { args, completion in
+        requests.append(args)
+        answer = completion
+    }
+    controls.toggle()
+    try verify(
+        requests == [["send", "--force", "0"]], "First play click reaches transport without a live stream")
+    answer?(true)
+    let seed: [String: Any] = ["playing": true, "title": "Fixture", "bundleIdentifier": "com.apple.Music"]
+    controls.apply(PlaybackSample.decode(seed)!)
+    controls.toggle()
+    try verify(requests.last?.last == "1", "Active track gets an explicit pause command")
+    answer?(false)
+    try verify(requests.count == 3 && requests.last?.last == "2", "Rejected pause tries toggle once")
+    answer?(true)
+    var paused = seed
+    paused["playing"] = false
+    controls.apply(PlaybackSample.decode(paused)!)
+    controls.toggle()
+    let resumeReply = answer
+    try verify(
+        requests.count == 4 && requests.last?.last == "0", "Paused track gets an explicit resume command")
+    var onlyToggle = seed
+    onlyToggle["supportedCommands"] = [["id": 2, "enabled": true], ["id": 1, "enabled": false]]
+    controls.apply(PlaybackSample.decode(onlyToggle)!)
+    resumeReply?(false)
+    try verify(requests.count == 4, "Late rejection cannot reverse a confirmed state change")
+    controls.toggle()
+    answer?(true)
+    try verify(
+        requests.count == 5 && requests.last?.last == "2", "Toggle-only player receives one supported command"
+    )
+    controls.toggle()
+    controls.setAutomatic(false)
+    answer?(false)
+    try verify(requests.count == 6, "Changing source discards an in-flight retry")
+    controls.stop()
     let model = IslandState()
     func layout() -> ActivityLayout { ActivityLayout(s, model: model) }
     func render<V: View>(_ key: String, _ content: V) throws {
@@ -30,6 +70,10 @@ import SwiftUI
         player.source == "Auto" && s.prefs.automaticMedia != false, "Automatic playback is on by default")
     try verify(Keys.reserved(12, 256) && Keys.reserved(13, 256), "Shortcuts reserve Command-Q and Command-W")
     try render("Idle Dashboard", SettingsView().frame(width: 888, height: 650).surface(13))
+    let oldGlass = s.prefs.solidGlass
+    s.prefs.solidGlass = true
+    try render("Solid Dashboard", SettingsView().frame(width: 760, height: 570).surface(13))
+    s.prefs.solidGlass = oldGlass
     var packet: [String: Any] = [
         "title": "Afterglow", "artist": "Night Drive", "playing": true,
         "durationMicros": 235_000_000, "elapsedTimeMicros": 65_000_000,

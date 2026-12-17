@@ -2,15 +2,19 @@ import AppKit
 import SwiftUI
 
 @MainActor enum Artwork {
-    static let logo: NSImage? = {
+    static let logo = load("MacKnotch.icns")
+    static let banner = load("Banner@2x.png")
+    static let idleBanner = load("BannerIdle@2x.png")
+
+    private static func load(_ name: String) -> NSImage? {
         #if VERIFY
             let folder = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
                 .appendingPathComponent("Resources")
         #else
             guard let folder = Bundle.main.resourceURL else { return nil }
         #endif
-        return NSImage(contentsOf: folder.appendingPathComponent("MacKnotch.icns"))
-    }()
+        return NSImage(contentsOf: folder.appendingPathComponent(name))
+    }
 }
 
 /// Render system symbols at their final size so the same tiles work on every display scale.
@@ -24,33 +28,18 @@ struct Art: View {
             if logo, let image = Artwork.logo {
                 Image(nsImage: image).resizable().interpolation(.high).aspectRatio(contentMode: .fit)
             } else {
-                let shape = RoundedRectangle(cornerRadius: size * 0.32, style: .continuous)
-                ZStack {
-                    shape.fill(
-                        LinearGradient(
-                            colors: [
-                                Color(red: 0.105, green: 0.13, blue: 0.19),
-                                Color(red: 0.045, green: 0.055, blue: 0.10),
-                            ],
-                            startPoint: .top, endPoint: .bottom))
-                    shape.fill(
-                        LinearGradient(
-                            colors: [tool.tint.opacity(0.21), .clear],
-                            startPoint: .topLeading, endPoint: .bottomTrailing))
-                    shape.strokeBorder(tool.tint.opacity(0.28), lineWidth: max(0.5, size * 0.018))
-                    Image(systemName: symbol ?? tool.icon)
-                        .resizable().scaledToFit()
-                        .frame(width: size * 0.58, height: size * 0.54)
-                        .foregroundStyle(
-                            LinearGradient(
-                                colors: [tool.tint, tool.tint.opacity(0.76)], startPoint: .top,
-                                endPoint: .bottom))
-                }
+                let tile = RoundedRectangle(cornerRadius: size * 0.29, style: .continuous)
+                Image(systemName: symbol ?? tool.icon)
+                    .resizable().scaledToFit().symbolRenderingMode(.monochrome)
+                    .frame(width: size * 0.52, height: size * 0.50)
+                    .foregroundStyle(tool.tint)
+                    .frame(width: size, height: size)
+                    .background(tool.tint.opacity(0.095), in: tile)
             }
-        }.frame(width: size, height: size).shadow(
-            color: .black.opacity(0.26), radius: size * 0.045, y: size * 0.025)
+        }.frame(width: size, height: size)
     }
 }
+
 struct Frost: NSViewRepresentable {
     func makeNSView(context: Context) -> NSVisualEffectView {
         let v = NSVisualEffectView()
@@ -91,12 +80,13 @@ struct Glass: View {
     }
 }
 struct GlassPill: View {
+    var solid = false
     var body: some View {
         ZStack {
             #if !VERIFY
-                Frost().opacity(0.61)
+                if !solid { Frost().opacity(0.61) }
             #endif
-            Color.black.opacity(0.28)
+            Color.black.opacity(solid ? 1 : 0.28)
             Color.white.opacity(0.105)
         }.clipShape(Capsule()).overlay(Capsule().strokeBorder(.white.opacity(0.095))).allowsHitTesting(false)
     }
@@ -104,7 +94,7 @@ struct GlassPill: View {
 struct Wave: View {
     @EnvironmentObject var s: Store
     let playing: Bool
-    private static let colors: [Color] = [.orange, .apricot, .white, .white, .sky, .blue]
+    private static let colors: [Color] = [.apricot, .white, .white, .white, .white, .apricot]
     var body: some View {
         let animated = playing && !s.reduce
         TimelineView(.animation(minimumInterval: 1.0 / 60, paused: !animated)) { context in
@@ -239,8 +229,8 @@ struct MediaStrip: View {
             Image(systemName: symbol).font(.system(size: size, weight: .bold)).foregroundStyle(
                 .white.opacity(0.93)
             )
-            .frame(maxWidth: .infinity, minHeight: 31).contentShape(Rectangle())
-        }.buttonStyle(Press()).help(hint)
+            .frame(maxWidth: .infinity).frame(height: 32).contentShape(Rectangle())
+        }.buttonStyle(Press()).help(hint).accessibilityLabel(hint)
     }
 }
 
@@ -353,28 +343,11 @@ struct FocusStrip: View {
 }
 
 extension Artwork {
-    static var menuIcon: NSImage {
-        let icon = NSImage(size: NSSize(width: 21, height: 18), flipped: true) { _ in
-            let path = NSBezierPath()
-            path.lineWidth = 2.2
-            path.lineCapStyle = .round
-            path.lineJoinStyle = .round
-            path.move(to: .init(x: 2, y: 4))
-            path.line(to: .init(x: 2, y: 14))
-            path.curve(
-                to: .init(x: 6, y: 14), controlPoint1: .init(x: 2, y: 17), controlPoint2: .init(x: 6, y: 17))
-            path.line(to: .init(x: 6, y: 4))
-            path.line(to: .init(x: 15, y: 14))
-            path.curve(
-                to: .init(x: 19, y: 14), controlPoint1: .init(x: 15, y: 17),
-                controlPoint2: .init(x: 19, y: 17))
-            path.line(to: .init(x: 19, y: 4))
-            path.move(to: .init(x: 15, y: 4))
-            path.line(to: .init(x: 6, y: 14))
-            NSColor.black.setStroke()
-            path.stroke()
-            return true
-        }
+    // Keep the shared image at its original size for the dashboard and shelf.
+    static var menuIcon: NSImage? {
+        guard let icon = logo?.copy() as? NSImage else { return nil }
+        icon.size = NSSize(width: 21, height: 21)
+        icon.isTemplate = false
         icon.accessibilityDescription = "Mac Knotch Command Center"
         return icon
     }

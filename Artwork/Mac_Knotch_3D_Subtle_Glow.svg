@@ -1,0 +1,1395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title">
+  <title id="title">Mac Knotch matte 3D app icon</title>
+  <defs>
+    <filter id="blur2" x="-40%" y="-80%" width="180%" height="260%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+    <filter id="blur4" x="-40%" y="-80%" width="180%" height="260%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="blur7" x="-40%" y="-80%" width="180%" height="260%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <filter id="blur10" x="-40%" y="-80%" width="180%" height="260%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="blur15" x="-40%" y="-80%" width="180%" height="260%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="15"/>
+    </filter>
+    <filter id="blur22" x="-40%" y="-80%" width="180%" height="260%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <radialGradient id="toplight" cx="25%" cy="0%" r="95%">
+      <stop stop-color="#74757a" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#74757a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cardlight" cx="15%" cy="0%" r="85%">
+      <stop stop-color="#73747a" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#73747a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shell0" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#505156"/>
+      <stop offset="24%" stop-color="#393a3f"/>
+      <stop offset="65%" stop-color="#141518"/>
+      <stop offset="100%" stop-color="#0a0b0d"/>
+    </linearGradient>
+    <linearGradient id="shell1" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#4f5055"/>
+      <stop offset="24%" stop-color="#38393e"/>
+      <stop offset="65%" stop-color="#151619"/>
+      <stop offset="100%" stop-color="#0b0c0e"/>
+    </linearGradient>
+    <linearGradient id="shell2" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#4e4f54"/>
+      <stop offset="24%" stop-color="#38393e"/>
+      <stop offset="65%" stop-color="#151619"/>
+      <stop offset="100%" stop-color="#0b0c0e"/>
+    </linearGradient>
+    <linearGradient id="shell3" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#4c4d52"/>
+      <stop offset="24%" stop-color="#37383d"/>
+      <stop offset="65%" stop-color="#16171a"/>
+      <stop offset="100%" stop-color="#0c0d0f"/>
+    </linearGradient>
+    <linearGradient id="shell4" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#4b4c51"/>
+      <stop offset="24%" stop-color="#37383d"/>
+      <stop offset="65%" stop-color="#16171b"/>
+      <stop offset="100%" stop-color="#0c0d0f"/>
+    </linearGradient>
+    <linearGradient id="shell5" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#4a4b50"/>
+      <stop offset="24%" stop-color="#36373c"/>
+      <stop offset="65%" stop-color="#17181b"/>
+      <stop offset="100%" stop-color="#0d0e10"/>
+    </linearGradient>
+    <linearGradient id="shell6" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#494a4f"/>
+      <stop offset="24%" stop-color="#36373c"/>
+      <stop offset="65%" stop-color="#18191c"/>
+      <stop offset="100%" stop-color="#0d0e11"/>
+    </linearGradient>
+    <linearGradient id="shell7" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#48494e"/>
+      <stop offset="24%" stop-color="#35363b"/>
+      <stop offset="65%" stop-color="#18191d"/>
+      <stop offset="100%" stop-color="#0e0f11"/>
+    </linearGradient>
+    <linearGradient id="shell8" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#46474c"/>
+      <stop offset="24%" stop-color="#35363b"/>
+      <stop offset="65%" stop-color="#191a1d"/>
+      <stop offset="100%" stop-color="#0e0f12"/>
+    </linearGradient>
+    <linearGradient id="shell9" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#45464b"/>
+      <stop offset="24%" stop-color="#34353a"/>
+      <stop offset="65%" stop-color="#191a1e"/>
+      <stop offset="100%" stop-color="#0f1012"/>
+    </linearGradient>
+    <linearGradient id="shell10" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#44454a"/>
+      <stop offset="24%" stop-color="#34353a"/>
+      <stop offset="65%" stop-color="#1a1b1f"/>
+      <stop offset="100%" stop-color="#0f1013"/>
+    </linearGradient>
+    <linearGradient id="shell11" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#434449"/>
+      <stop offset="24%" stop-color="#333439"/>
+      <stop offset="65%" stop-color="#1a1b1f"/>
+      <stop offset="100%" stop-color="#101113"/>
+    </linearGradient>
+    <linearGradient id="shell12" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#424348"/>
+      <stop offset="24%" stop-color="#323438"/>
+      <stop offset="65%" stop-color="#1b1c20"/>
+      <stop offset="100%" stop-color="#101214"/>
+    </linearGradient>
+    <linearGradient id="shell13" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#414247"/>
+      <stop offset="24%" stop-color="#323338"/>
+      <stop offset="65%" stop-color="#1c1d21"/>
+      <stop offset="100%" stop-color="#111215"/>
+    </linearGradient>
+    <linearGradient id="shell14" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#404146"/>
+      <stop offset="24%" stop-color="#323338"/>
+      <stop offset="65%" stop-color="#1c1d21"/>
+      <stop offset="100%" stop-color="#111215"/>
+    </linearGradient>
+    <linearGradient id="shell15" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#3f4045"/>
+      <stop offset="24%" stop-color="#313237"/>
+      <stop offset="65%" stop-color="#1d1e22"/>
+      <stop offset="100%" stop-color="#121316"/>
+    </linearGradient>
+    <linearGradient id="shell16" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#3e3f44"/>
+      <stop offset="24%" stop-color="#313237"/>
+      <stop offset="65%" stop-color="#1d1e22"/>
+      <stop offset="100%" stop-color="#121316"/>
+    </linearGradient>
+    <linearGradient id="shell17" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#3d3e43"/>
+      <stop offset="24%" stop-color="#303136"/>
+      <stop offset="65%" stop-color="#1d1e23"/>
+      <stop offset="100%" stop-color="#131416"/>
+    </linearGradient>
+    <linearGradient id="shell18" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#3c3d42"/>
+      <stop offset="24%" stop-color="#303136"/>
+      <stop offset="65%" stop-color="#1e1f23"/>
+      <stop offset="100%" stop-color="#131417"/>
+    </linearGradient>
+    <linearGradient id="shell19" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#3b3c41"/>
+      <stop offset="24%" stop-color="#2f3035"/>
+      <stop offset="65%" stop-color="#1e1f24"/>
+      <stop offset="100%" stop-color="#141517"/>
+    </linearGradient>
+    <linearGradient id="shell20" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#3b3c41"/>
+      <stop offset="24%" stop-color="#2f3035"/>
+      <stop offset="65%" stop-color="#1f2024"/>
+      <stop offset="100%" stop-color="#141518"/>
+    </linearGradient>
+    <linearGradient id="shell21" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#3a3b40"/>
+      <stop offset="24%" stop-color="#2f3035"/>
+      <stop offset="65%" stop-color="#1f2025"/>
+      <stop offset="100%" stop-color="#141518"/>
+    </linearGradient>
+    <linearGradient id="shell22" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#393a3f"/>
+      <stop offset="24%" stop-color="#2e2f34"/>
+      <stop offset="65%" stop-color="#1f2025"/>
+      <stop offset="100%" stop-color="#151618"/>
+    </linearGradient>
+    <linearGradient id="shell23" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#38393e"/>
+      <stop offset="24%" stop-color="#2e2f34"/>
+      <stop offset="65%" stop-color="#202125"/>
+      <stop offset="100%" stop-color="#151619"/>
+    </linearGradient>
+    <linearGradient id="shell24" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#38393e"/>
+      <stop offset="24%" stop-color="#2e2f34"/>
+      <stop offset="65%" stop-color="#202126"/>
+      <stop offset="100%" stop-color="#151619"/>
+    </linearGradient>
+    <linearGradient id="shell25" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#37383d"/>
+      <stop offset="24%" stop-color="#2d2e33"/>
+      <stop offset="65%" stop-color="#202126"/>
+      <stop offset="100%" stop-color="#161719"/>
+    </linearGradient>
+    <linearGradient id="shell26" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#37383d"/>
+      <stop offset="24%" stop-color="#2d2e33"/>
+      <stop offset="65%" stop-color="#212227"/>
+      <stop offset="100%" stop-color="#16171a"/>
+    </linearGradient>
+    <linearGradient id="shell27" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#36373c"/>
+      <stop offset="24%" stop-color="#2d2e33"/>
+      <stop offset="65%" stop-color="#212227"/>
+      <stop offset="100%" stop-color="#16171a"/>
+    </linearGradient>
+    <linearGradient id="shell28" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#36373c"/>
+      <stop offset="24%" stop-color="#2d2e33"/>
+      <stop offset="65%" stop-color="#212227"/>
+      <stop offset="100%" stop-color="#16171a"/>
+    </linearGradient>
+    <linearGradient id="shell29" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#35363b"/>
+      <stop offset="24%" stop-color="#2d2e33"/>
+      <stop offset="65%" stop-color="#212227"/>
+      <stop offset="100%" stop-color="#16171a"/>
+    </linearGradient>
+    <linearGradient id="shell30" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#35363b"/>
+      <stop offset="24%" stop-color="#2c2d32"/>
+      <stop offset="65%" stop-color="#222327"/>
+      <stop offset="100%" stop-color="#17181b"/>
+    </linearGradient>
+    <linearGradient id="shell31" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#35363b"/>
+      <stop offset="24%" stop-color="#2c2d32"/>
+      <stop offset="65%" stop-color="#222328"/>
+      <stop offset="100%" stop-color="#17181b"/>
+    </linearGradient>
+    <linearGradient id="shell32" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#34353a"/>
+      <stop offset="24%" stop-color="#2c2d32"/>
+      <stop offset="65%" stop-color="#222328"/>
+      <stop offset="100%" stop-color="#17181b"/>
+    </linearGradient>
+    <linearGradient id="shell33" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#34353a"/>
+      <stop offset="24%" stop-color="#2c2d32"/>
+      <stop offset="65%" stop-color="#222328"/>
+      <stop offset="100%" stop-color="#17181b"/>
+    </linearGradient>
+    <linearGradient id="shell34" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#34353a"/>
+      <stop offset="24%" stop-color="#2c2d32"/>
+      <stop offset="65%" stop-color="#222328"/>
+      <stop offset="100%" stop-color="#17181b"/>
+    </linearGradient>
+    <linearGradient id="shell35" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#34353a"/>
+      <stop offset="24%" stop-color="#2c2d32"/>
+      <stop offset="65%" stop-color="#222328"/>
+      <stop offset="100%" stop-color="#17181b"/>
+    </linearGradient>
+    <linearGradient id="shell36" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#34353a"/>
+      <stop offset="24%" stop-color="#2c2d32"/>
+      <stop offset="65%" stop-color="#222328"/>
+      <stop offset="100%" stop-color="#17181b"/>
+    </linearGradient>
+    <linearGradient id="island0" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#3f4045"/>
+      <stop offset="30%" stop-color="#2d2e32"/>
+      <stop offset="72%" stop-color="#0d0e11"/>
+      <stop offset="100%" stop-color="#0a0b0d"/>
+    </linearGradient>
+    <linearGradient id="island1" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#3c3d42"/>
+      <stop offset="30%" stop-color="#2b2c30"/>
+      <stop offset="72%" stop-color="#0e0f12"/>
+      <stop offset="100%" stop-color="#0b0c0e"/>
+    </linearGradient>
+    <linearGradient id="island2" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#393a3e"/>
+      <stop offset="30%" stop-color="#292a2e"/>
+      <stop offset="72%" stop-color="#0e0f12"/>
+      <stop offset="100%" stop-color="#0b0c0f"/>
+    </linearGradient>
+    <linearGradient id="island3" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#35363b"/>
+      <stop offset="30%" stop-color="#27282c"/>
+      <stop offset="72%" stop-color="#0f1013"/>
+      <stop offset="100%" stop-color="#0c0d0f"/>
+    </linearGradient>
+    <linearGradient id="island4" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#323338"/>
+      <stop offset="30%" stop-color="#25262a"/>
+      <stop offset="72%" stop-color="#0f1013"/>
+      <stop offset="100%" stop-color="#0d0e10"/>
+    </linearGradient>
+    <linearGradient id="island5" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#2f3035"/>
+      <stop offset="30%" stop-color="#242528"/>
+      <stop offset="72%" stop-color="#101114"/>
+      <stop offset="100%" stop-color="#0d0e11"/>
+    </linearGradient>
+    <linearGradient id="island6" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#2c2e32"/>
+      <stop offset="30%" stop-color="#222326"/>
+      <stop offset="72%" stop-color="#101214"/>
+      <stop offset="100%" stop-color="#0e0f12"/>
+    </linearGradient>
+    <linearGradient id="island7" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#2a2b2f"/>
+      <stop offset="30%" stop-color="#202125"/>
+      <stop offset="72%" stop-color="#111215"/>
+      <stop offset="100%" stop-color="#0f1012"/>
+    </linearGradient>
+    <linearGradient id="island8" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#27282c"/>
+      <stop offset="30%" stop-color="#1f2023"/>
+      <stop offset="72%" stop-color="#111215"/>
+      <stop offset="100%" stop-color="#0f1013"/>
+    </linearGradient>
+    <linearGradient id="island9" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#252629"/>
+      <stop offset="30%" stop-color="#1d1e22"/>
+      <stop offset="72%" stop-color="#121316"/>
+      <stop offset="100%" stop-color="#101113"/>
+    </linearGradient>
+    <linearGradient id="island10" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#232427"/>
+      <stop offset="30%" stop-color="#1c1d20"/>
+      <stop offset="72%" stop-color="#121316"/>
+      <stop offset="100%" stop-color="#101114"/>
+    </linearGradient>
+    <linearGradient id="island11" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#212225"/>
+      <stop offset="30%" stop-color="#1b1c1f"/>
+      <stop offset="72%" stop-color="#131417"/>
+      <stop offset="100%" stop-color="#111214"/>
+    </linearGradient>
+    <linearGradient id="island12" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#1f2023"/>
+      <stop offset="30%" stop-color="#1a1b1e"/>
+      <stop offset="72%" stop-color="#131417"/>
+      <stop offset="100%" stop-color="#111215"/>
+    </linearGradient>
+    <linearGradient id="island13" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#1d1e22"/>
+      <stop offset="30%" stop-color="#191a1d"/>
+      <stop offset="72%" stop-color="#131417"/>
+      <stop offset="100%" stop-color="#111215"/>
+    </linearGradient>
+    <linearGradient id="island14" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#1c1d20"/>
+      <stop offset="30%" stop-color="#18191c"/>
+      <stop offset="72%" stop-color="#141518"/>
+      <stop offset="100%" stop-color="#121315"/>
+    </linearGradient>
+    <linearGradient id="island15" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#1b1c1f"/>
+      <stop offset="30%" stop-color="#18191c"/>
+      <stop offset="72%" stop-color="#141518"/>
+      <stop offset="100%" stop-color="#121316"/>
+    </linearGradient>
+    <linearGradient id="island16" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#1b1c1f"/>
+      <stop offset="30%" stop-color="#17181b"/>
+      <stop offset="72%" stop-color="#141518"/>
+      <stop offset="100%" stop-color="#121316"/>
+    </linearGradient>
+    <linearGradient id="island17" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#1a1b1e"/>
+      <stop offset="30%" stop-color="#17181b"/>
+      <stop offset="72%" stop-color="#141518"/>
+      <stop offset="100%" stop-color="#121316"/>
+    </linearGradient>
+    <linearGradient id="island18" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#1a1b1e"/>
+      <stop offset="30%" stop-color="#17181b"/>
+      <stop offset="72%" stop-color="#141518"/>
+      <stop offset="100%" stop-color="#121316"/>
+    </linearGradient>
+    <linearGradient id="orange-indicator0" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffc28c"/>
+      <stop offset="28%" stop-color="#ee9a58"/>
+      <stop offset="72%" stop-color="#d96b20"/>
+      <stop offset="100%" stop-color="#b94e13"/>
+    </linearGradient>
+    <linearGradient id="orange-indicator1" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffc088"/>
+      <stop offset="28%" stop-color="#f09b57"/>
+      <stop offset="72%" stop-color="#de6f23"/>
+      <stop offset="100%" stop-color="#c05316"/>
+    </linearGradient>
+    <linearGradient id="orange-indicator2" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffbe85"/>
+      <stop offset="28%" stop-color="#f29c57"/>
+      <stop offset="72%" stop-color="#e27426"/>
+      <stop offset="100%" stop-color="#c75918"/>
+    </linearGradient>
+    <linearGradient id="orange-indicator3" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffbc82"/>
+      <stop offset="28%" stop-color="#f59d56"/>
+      <stop offset="72%" stop-color="#e67828"/>
+      <stop offset="100%" stop-color="#cd5e1b"/>
+    </linearGradient>
+    <linearGradient id="orange-indicator4" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffba7e"/>
+      <stop offset="28%" stop-color="#f69e56"/>
+      <stop offset="72%" stop-color="#ea7b2b"/>
+      <stop offset="100%" stop-color="#d4621d"/>
+    </linearGradient>
+    <linearGradient id="orange-indicator5" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffb97c"/>
+      <stop offset="28%" stop-color="#f89f55"/>
+      <stop offset="72%" stop-color="#ee7f2d"/>
+      <stop offset="100%" stop-color="#d9671f"/>
+    </linearGradient>
+    <linearGradient id="orange-indicator6" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffb779"/>
+      <stop offset="28%" stop-color="#faa054"/>
+      <stop offset="72%" stop-color="#f28230"/>
+      <stop offset="100%" stop-color="#de6b21"/>
+    </linearGradient>
+    <linearGradient id="orange-indicator7" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffb677"/>
+      <stop offset="28%" stop-color="#fba054"/>
+      <stop offset="72%" stop-color="#f58531"/>
+      <stop offset="100%" stop-color="#e36f23"/>
+    </linearGradient>
+    <linearGradient id="orange-indicator8" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffb575"/>
+      <stop offset="28%" stop-color="#fda154"/>
+      <stop offset="72%" stop-color="#f78833"/>
+      <stop offset="100%" stop-color="#e77224"/>
+    </linearGradient>
+    <linearGradient id="orange-indicator9" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffb473"/>
+      <stop offset="28%" stop-color="#fea153"/>
+      <stop offset="72%" stop-color="#f98934"/>
+      <stop offset="100%" stop-color="#ea7425"/>
+    </linearGradient>
+    <linearGradient id="orange-indicator10" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffb472"/>
+      <stop offset="28%" stop-color="#fea253"/>
+      <stop offset="72%" stop-color="#fb8b35"/>
+      <stop offset="100%" stop-color="#ec7626"/>
+    </linearGradient>
+    <linearGradient id="orange-indicator11" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffb371"/>
+      <stop offset="28%" stop-color="#ffa253"/>
+      <stop offset="72%" stop-color="#fc8c36"/>
+      <stop offset="100%" stop-color="#ee7727"/>
+    </linearGradient>
+    <linearGradient id="orange-indicator12" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffb371"/>
+      <stop offset="28%" stop-color="#ffa253"/>
+      <stop offset="72%" stop-color="#fc8c36"/>
+      <stop offset="100%" stop-color="#ee7727"/>
+    </linearGradient>
+    <linearGradient id="wave00" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fffdf9"/>
+      <stop offset="28%" stop-color="#e9e6e2"/>
+      <stop offset="72%" stop-color="#b8b7b9"/>
+      <stop offset="100%" stop-color="#99999d"/>
+    </linearGradient>
+    <linearGradient id="wave01" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fefcf8"/>
+      <stop offset="28%" stop-color="#ebe9e5"/>
+      <stop offset="72%" stop-color="#c3c2c3"/>
+      <stop offset="100%" stop-color="#a8a7aa"/>
+    </linearGradient>
+    <linearGradient id="wave02" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fdfbf8"/>
+      <stop offset="28%" stop-color="#eeebe8"/>
+      <stop offset="72%" stop-color="#cdcccc"/>
+      <stop offset="100%" stop-color="#b6b5b7"/>
+    </linearGradient>
+    <linearGradient id="wave03" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fdfbf7"/>
+      <stop offset="28%" stop-color="#f0edea"/>
+      <stop offset="72%" stop-color="#d7d5d4"/>
+      <stop offset="100%" stop-color="#c3c2c2"/>
+    </linearGradient>
+    <linearGradient id="wave04" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fcfaf7"/>
+      <stop offset="28%" stop-color="#f2efec"/>
+      <stop offset="72%" stop-color="#dedddb"/>
+      <stop offset="100%" stop-color="#cdcccc"/>
+    </linearGradient>
+    <linearGradient id="wave05" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fbf9f6"/>
+      <stop offset="28%" stop-color="#f3f1ee"/>
+      <stop offset="72%" stop-color="#e4e2e1"/>
+      <stop offset="100%" stop-color="#d5d4d3"/>
+    </linearGradient>
+    <linearGradient id="wave06" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fbf9f6"/>
+      <stop offset="28%" stop-color="#f4f2ef"/>
+      <stop offset="72%" stop-color="#e8e6e4"/>
+      <stop offset="100%" stop-color="#dad8d7"/>
+    </linearGradient>
+    <linearGradient id="wave07" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fbf9f6"/>
+      <stop offset="28%" stop-color="#f4f2ef"/>
+      <stop offset="72%" stop-color="#e9e7e5"/>
+      <stop offset="100%" stop-color="#dcdad9"/>
+    </linearGradient>
+    <linearGradient id="wave10" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fffdf9"/>
+      <stop offset="28%" stop-color="#e9e6e2"/>
+      <stop offset="72%" stop-color="#b8b7b9"/>
+      <stop offset="100%" stop-color="#99999d"/>
+    </linearGradient>
+    <linearGradient id="wave11" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fefcf8"/>
+      <stop offset="28%" stop-color="#ebe9e5"/>
+      <stop offset="72%" stop-color="#c3c2c3"/>
+      <stop offset="100%" stop-color="#a8a7aa"/>
+    </linearGradient>
+    <linearGradient id="wave12" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fdfbf8"/>
+      <stop offset="28%" stop-color="#eeebe8"/>
+      <stop offset="72%" stop-color="#cdcccc"/>
+      <stop offset="100%" stop-color="#b6b5b7"/>
+    </linearGradient>
+    <linearGradient id="wave13" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fdfbf7"/>
+      <stop offset="28%" stop-color="#f0edea"/>
+      <stop offset="72%" stop-color="#d7d5d4"/>
+      <stop offset="100%" stop-color="#c3c2c2"/>
+    </linearGradient>
+    <linearGradient id="wave14" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fcfaf7"/>
+      <stop offset="28%" stop-color="#f2efec"/>
+      <stop offset="72%" stop-color="#dedddb"/>
+      <stop offset="100%" stop-color="#cdcccc"/>
+    </linearGradient>
+    <linearGradient id="wave15" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fbf9f6"/>
+      <stop offset="28%" stop-color="#f3f1ee"/>
+      <stop offset="72%" stop-color="#e4e2e1"/>
+      <stop offset="100%" stop-color="#d5d4d3"/>
+    </linearGradient>
+    <linearGradient id="wave16" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fbf9f6"/>
+      <stop offset="28%" stop-color="#f4f2ef"/>
+      <stop offset="72%" stop-color="#e8e6e4"/>
+      <stop offset="100%" stop-color="#dad8d7"/>
+    </linearGradient>
+    <linearGradient id="wave17" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fbf9f6"/>
+      <stop offset="28%" stop-color="#f4f2ef"/>
+      <stop offset="72%" stop-color="#e9e7e5"/>
+      <stop offset="100%" stop-color="#dcdad9"/>
+    </linearGradient>
+    <linearGradient id="wave20" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fffdf9"/>
+      <stop offset="28%" stop-color="#e9e6e2"/>
+      <stop offset="72%" stop-color="#b8b7b9"/>
+      <stop offset="100%" stop-color="#99999d"/>
+    </linearGradient>
+    <linearGradient id="wave21" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fefcf8"/>
+      <stop offset="28%" stop-color="#ebe9e5"/>
+      <stop offset="72%" stop-color="#c3c2c3"/>
+      <stop offset="100%" stop-color="#a8a7aa"/>
+    </linearGradient>
+    <linearGradient id="wave22" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fdfbf8"/>
+      <stop offset="28%" stop-color="#eeebe8"/>
+      <stop offset="72%" stop-color="#cdcccc"/>
+      <stop offset="100%" stop-color="#b6b5b7"/>
+    </linearGradient>
+    <linearGradient id="wave23" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fdfbf7"/>
+      <stop offset="28%" stop-color="#f0edea"/>
+      <stop offset="72%" stop-color="#d7d5d4"/>
+      <stop offset="100%" stop-color="#c3c2c2"/>
+    </linearGradient>
+    <linearGradient id="wave24" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fcfaf7"/>
+      <stop offset="28%" stop-color="#f2efec"/>
+      <stop offset="72%" stop-color="#dedddb"/>
+      <stop offset="100%" stop-color="#cdcccc"/>
+    </linearGradient>
+    <linearGradient id="wave25" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fbf9f6"/>
+      <stop offset="28%" stop-color="#f3f1ee"/>
+      <stop offset="72%" stop-color="#e4e2e1"/>
+      <stop offset="100%" stop-color="#d5d4d3"/>
+    </linearGradient>
+    <linearGradient id="wave26" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fbf9f6"/>
+      <stop offset="28%" stop-color="#f4f2ef"/>
+      <stop offset="72%" stop-color="#e8e6e4"/>
+      <stop offset="100%" stop-color="#dad8d7"/>
+    </linearGradient>
+    <linearGradient id="wave27" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fbf9f6"/>
+      <stop offset="28%" stop-color="#f4f2ef"/>
+      <stop offset="72%" stop-color="#e9e7e5"/>
+      <stop offset="100%" stop-color="#dcdad9"/>
+    </linearGradient>
+    <linearGradient id="activity0" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#595a60"/>
+      <stop offset="28%" stop-color="#3e3f44"/>
+      <stop offset="70%" stop-color="#18191d"/>
+      <stop offset="100%" stop-color="#101114"/>
+    </linearGradient>
+    <linearGradient id="activity1" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#57585e"/>
+      <stop offset="28%" stop-color="#3d3e43"/>
+      <stop offset="70%" stop-color="#191a1e"/>
+      <stop offset="100%" stop-color="#111215"/>
+    </linearGradient>
+    <linearGradient id="activity2" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#55565c"/>
+      <stop offset="28%" stop-color="#3c3d42"/>
+      <stop offset="70%" stop-color="#191a1e"/>
+      <stop offset="100%" stop-color="#111216"/>
+    </linearGradient>
+    <linearGradient id="activity3" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#54555b"/>
+      <stop offset="28%" stop-color="#3b3c41"/>
+      <stop offset="70%" stop-color="#1a1b1f"/>
+      <stop offset="100%" stop-color="#121316"/>
+    </linearGradient>
+    <linearGradient id="activity4" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#525359"/>
+      <stop offset="28%" stop-color="#3b3c41"/>
+      <stop offset="70%" stop-color="#1a1b20"/>
+      <stop offset="100%" stop-color="#131417"/>
+    </linearGradient>
+    <linearGradient id="activity5" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#505157"/>
+      <stop offset="28%" stop-color="#3a3b40"/>
+      <stop offset="70%" stop-color="#1b1c20"/>
+      <stop offset="100%" stop-color="#141518"/>
+    </linearGradient>
+    <linearGradient id="activity6" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#4e4f55"/>
+      <stop offset="28%" stop-color="#393a3f"/>
+      <stop offset="70%" stop-color="#1c1d21"/>
+      <stop offset="100%" stop-color="#141519"/>
+    </linearGradient>
+    <linearGradient id="activity7" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#4d4e54"/>
+      <stop offset="28%" stop-color="#38393e"/>
+      <stop offset="70%" stop-color="#1c1d22"/>
+      <stop offset="100%" stop-color="#151619"/>
+    </linearGradient>
+    <linearGradient id="activity8" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#4b4c52"/>
+      <stop offset="28%" stop-color="#37383d"/>
+      <stop offset="70%" stop-color="#1d1e22"/>
+      <stop offset="100%" stop-color="#16171a"/>
+    </linearGradient>
+    <linearGradient id="activity9" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#494a50"/>
+      <stop offset="28%" stop-color="#37383d"/>
+      <stop offset="70%" stop-color="#1d1e23"/>
+      <stop offset="100%" stop-color="#16171b"/>
+    </linearGradient>
+    <linearGradient id="activity10" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#48494f"/>
+      <stop offset="28%" stop-color="#36373c"/>
+      <stop offset="70%" stop-color="#1e1f23"/>
+      <stop offset="100%" stop-color="#17181b"/>
+    </linearGradient>
+    <linearGradient id="activity11" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#46474d"/>
+      <stop offset="28%" stop-color="#35363b"/>
+      <stop offset="70%" stop-color="#1e1f24"/>
+      <stop offset="100%" stop-color="#17181c"/>
+    </linearGradient>
+    <linearGradient id="activity12" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#45464c"/>
+      <stop offset="28%" stop-color="#35363b"/>
+      <stop offset="70%" stop-color="#1f2024"/>
+      <stop offset="100%" stop-color="#18191d"/>
+    </linearGradient>
+    <linearGradient id="activity13" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#44454b"/>
+      <stop offset="28%" stop-color="#34353a"/>
+      <stop offset="70%" stop-color="#1f2025"/>
+      <stop offset="100%" stop-color="#18191d"/>
+    </linearGradient>
+    <linearGradient id="activity14" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#43444a"/>
+      <stop offset="28%" stop-color="#34353a"/>
+      <stop offset="70%" stop-color="#1f2025"/>
+      <stop offset="100%" stop-color="#191a1e"/>
+    </linearGradient>
+    <linearGradient id="activity15" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#414248"/>
+      <stop offset="28%" stop-color="#333439"/>
+      <stop offset="70%" stop-color="#202126"/>
+      <stop offset="100%" stop-color="#191a1e"/>
+    </linearGradient>
+    <linearGradient id="activity16" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#404147"/>
+      <stop offset="28%" stop-color="#323338"/>
+      <stop offset="70%" stop-color="#202126"/>
+      <stop offset="100%" stop-color="#1a1b1f"/>
+    </linearGradient>
+    <linearGradient id="activity17" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#3f4046"/>
+      <stop offset="28%" stop-color="#323338"/>
+      <stop offset="70%" stop-color="#212226"/>
+      <stop offset="100%" stop-color="#1a1b1f"/>
+    </linearGradient>
+    <linearGradient id="activity18" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#3e3f45"/>
+      <stop offset="28%" stop-color="#323338"/>
+      <stop offset="70%" stop-color="#212227"/>
+      <stop offset="100%" stop-color="#1b1c20"/>
+    </linearGradient>
+    <linearGradient id="activity19" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#3e3f45"/>
+      <stop offset="28%" stop-color="#313237"/>
+      <stop offset="70%" stop-color="#212227"/>
+      <stop offset="100%" stop-color="#1b1c20"/>
+    </linearGradient>
+    <linearGradient id="activity20" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#3d3e44"/>
+      <stop offset="28%" stop-color="#313237"/>
+      <stop offset="70%" stop-color="#212227"/>
+      <stop offset="100%" stop-color="#1b1c20"/>
+    </linearGradient>
+    <linearGradient id="activity21" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#3c3d43"/>
+      <stop offset="28%" stop-color="#313237"/>
+      <stop offset="70%" stop-color="#222328"/>
+      <stop offset="100%" stop-color="#1b1c20"/>
+    </linearGradient>
+    <linearGradient id="activity22" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#3c3d43"/>
+      <stop offset="28%" stop-color="#303136"/>
+      <stop offset="70%" stop-color="#222328"/>
+      <stop offset="100%" stop-color="#1c1d21"/>
+    </linearGradient>
+    <linearGradient id="activity23" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#3b3c42"/>
+      <stop offset="28%" stop-color="#303136"/>
+      <stop offset="70%" stop-color="#222328"/>
+      <stop offset="100%" stop-color="#1c1d21"/>
+    </linearGradient>
+    <linearGradient id="activity24" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#3b3c42"/>
+      <stop offset="28%" stop-color="#303136"/>
+      <stop offset="70%" stop-color="#222328"/>
+      <stop offset="100%" stop-color="#1c1d21"/>
+    </linearGradient>
+    <linearGradient id="activity25" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#3b3c42"/>
+      <stop offset="28%" stop-color="#303136"/>
+      <stop offset="70%" stop-color="#222328"/>
+      <stop offset="100%" stop-color="#1c1d21"/>
+    </linearGradient>
+    <linearGradient id="activity26" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#3b3c42"/>
+      <stop offset="28%" stop-color="#303136"/>
+      <stop offset="70%" stop-color="#222328"/>
+      <stop offset="100%" stop-color="#1c1d21"/>
+    </linearGradient>
+    <linearGradient id="orange-tile0" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffc28c"/>
+      <stop offset="28%" stop-color="#ee9a58"/>
+      <stop offset="72%" stop-color="#d96b20"/>
+      <stop offset="100%" stop-color="#b94e13"/>
+    </linearGradient>
+    <linearGradient id="orange-tile1" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffc18a"/>
+      <stop offset="28%" stop-color="#ef9b58"/>
+      <stop offset="72%" stop-color="#dc6e22"/>
+      <stop offset="100%" stop-color="#be5215"/>
+    </linearGradient>
+    <linearGradient id="orange-tile2" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffbf87"/>
+      <stop offset="28%" stop-color="#f19b57"/>
+      <stop offset="72%" stop-color="#df7124"/>
+      <stop offset="100%" stop-color="#c25516"/>
+    </linearGradient>
+    <linearGradient id="orange-tile3" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffbe85"/>
+      <stop offset="28%" stop-color="#f29c57"/>
+      <stop offset="72%" stop-color="#e27426"/>
+      <stop offset="100%" stop-color="#c75918"/>
+    </linearGradient>
+    <linearGradient id="orange-tile4" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffbd83"/>
+      <stop offset="28%" stop-color="#f49d56"/>
+      <stop offset="72%" stop-color="#e57628"/>
+      <stop offset="100%" stop-color="#cb5c1a"/>
+    </linearGradient>
+    <linearGradient id="orange-tile5" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffbc81"/>
+      <stop offset="28%" stop-color="#f59d56"/>
+      <stop offset="72%" stop-color="#e87929"/>
+      <stop offset="100%" stop-color="#cf5f1b"/>
+    </linearGradient>
+    <linearGradient id="orange-tile6" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffba7e"/>
+      <stop offset="28%" stop-color="#f69e56"/>
+      <stop offset="72%" stop-color="#ea7b2b"/>
+      <stop offset="100%" stop-color="#d4621d"/>
+    </linearGradient>
+    <linearGradient id="orange-tile7" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffb97d"/>
+      <stop offset="28%" stop-color="#f89f55"/>
+      <stop offset="72%" stop-color="#ed7e2d"/>
+      <stop offset="100%" stop-color="#d7661e"/>
+    </linearGradient>
+    <linearGradient id="orange-tile8" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffb87b"/>
+      <stop offset="28%" stop-color="#f99f55"/>
+      <stop offset="72%" stop-color="#ef802e"/>
+      <stop offset="100%" stop-color="#db6820"/>
+    </linearGradient>
+    <linearGradient id="orange-tile9" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffb779"/>
+      <stop offset="28%" stop-color="#faa054"/>
+      <stop offset="72%" stop-color="#f28230"/>
+      <stop offset="100%" stop-color="#de6b21"/>
+    </linearGradient>
+    <linearGradient id="orange-tile10" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffb777"/>
+      <stop offset="28%" stop-color="#fba054"/>
+      <stop offset="72%" stop-color="#f48431"/>
+      <stop offset="100%" stop-color="#e26d22"/>
+    </linearGradient>
+    <linearGradient id="orange-tile11" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffb676"/>
+      <stop offset="28%" stop-color="#fca154"/>
+      <stop offset="72%" stop-color="#f68632"/>
+      <stop offset="100%" stop-color="#e47023"/>
+    </linearGradient>
+    <linearGradient id="orange-tile12" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffb575"/>
+      <stop offset="28%" stop-color="#fda154"/>
+      <stop offset="72%" stop-color="#f78833"/>
+      <stop offset="100%" stop-color="#e77224"/>
+    </linearGradient>
+    <linearGradient id="orange-tile13" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffb474"/>
+      <stop offset="28%" stop-color="#fda153"/>
+      <stop offset="72%" stop-color="#f98934"/>
+      <stop offset="100%" stop-color="#e97325"/>
+    </linearGradient>
+    <linearGradient id="orange-tile14" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffb473"/>
+      <stop offset="28%" stop-color="#fea253"/>
+      <stop offset="72%" stop-color="#fa8a35"/>
+      <stop offset="100%" stop-color="#eb7526"/>
+    </linearGradient>
+    <linearGradient id="orange-tile15" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffb472"/>
+      <stop offset="28%" stop-color="#fea253"/>
+      <stop offset="72%" stop-color="#fb8b35"/>
+      <stop offset="100%" stop-color="#ec7626"/>
+    </linearGradient>
+    <linearGradient id="orange-tile16" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffb371"/>
+      <stop offset="28%" stop-color="#ffa253"/>
+      <stop offset="72%" stop-color="#fb8b36"/>
+      <stop offset="100%" stop-color="#ed7627"/>
+    </linearGradient>
+    <linearGradient id="orange-tile17" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffb371"/>
+      <stop offset="28%" stop-color="#ffa253"/>
+      <stop offset="72%" stop-color="#fc8c36"/>
+      <stop offset="100%" stop-color="#ee7727"/>
+    </linearGradient>
+    <linearGradient id="orange-tile18" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffb371"/>
+      <stop offset="28%" stop-color="#ffa253"/>
+      <stop offset="72%" stop-color="#fc8c36"/>
+      <stop offset="100%" stop-color="#ee7727"/>
+    </linearGradient>
+    <linearGradient id="primary-line0" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fffdf9"/>
+      <stop offset="28%" stop-color="#e9e6e2"/>
+      <stop offset="72%" stop-color="#b8b7b9"/>
+      <stop offset="100%" stop-color="#99999d"/>
+    </linearGradient>
+    <linearGradient id="primary-line1" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fefcf9"/>
+      <stop offset="28%" stop-color="#ebe8e4"/>
+      <stop offset="72%" stop-color="#c0bfc0"/>
+      <stop offset="100%" stop-color="#a3a3a6"/>
+    </linearGradient>
+    <linearGradient id="primary-line2" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fefcf8"/>
+      <stop offset="28%" stop-color="#eceae6"/>
+      <stop offset="72%" stop-color="#c7c6c7"/>
+      <stop offset="100%" stop-color="#aeadb0"/>
+    </linearGradient>
+    <linearGradient id="primary-line3" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fdfbf8"/>
+      <stop offset="28%" stop-color="#eeebe8"/>
+      <stop offset="72%" stop-color="#cecdcd"/>
+      <stop offset="100%" stop-color="#b7b7b8"/>
+    </linearGradient>
+    <linearGradient id="primary-line4" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fdfbf7"/>
+      <stop offset="28%" stop-color="#efedea"/>
+      <stop offset="72%" stop-color="#d5d3d3"/>
+      <stop offset="100%" stop-color="#c0bfc0"/>
+    </linearGradient>
+    <linearGradient id="primary-line5" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fcfaf7"/>
+      <stop offset="28%" stop-color="#f1eeeb"/>
+      <stop offset="72%" stop-color="#dbd9d8"/>
+      <stop offset="100%" stop-color="#c8c7c7"/>
+    </linearGradient>
+    <linearGradient id="primary-line6" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fcfaf7"/>
+      <stop offset="28%" stop-color="#f2f0ed"/>
+      <stop offset="72%" stop-color="#e0dedd"/>
+      <stop offset="100%" stop-color="#cfcece"/>
+    </linearGradient>
+    <linearGradient id="primary-line7" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fbf9f6"/>
+      <stop offset="28%" stop-color="#f3f1ee"/>
+      <stop offset="72%" stop-color="#e4e2e0"/>
+      <stop offset="100%" stop-color="#d5d3d2"/>
+    </linearGradient>
+    <linearGradient id="primary-line8" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fbf9f6"/>
+      <stop offset="28%" stop-color="#f3f1ee"/>
+      <stop offset="72%" stop-color="#e7e5e3"/>
+      <stop offset="100%" stop-color="#d9d7d6"/>
+    </linearGradient>
+    <linearGradient id="primary-line9" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fbf9f6"/>
+      <stop offset="28%" stop-color="#f4f2ef"/>
+      <stop offset="72%" stop-color="#e8e6e4"/>
+      <stop offset="100%" stop-color="#dbd9d8"/>
+    </linearGradient>
+    <linearGradient id="primary-line10" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#fbf9f6"/>
+      <stop offset="28%" stop-color="#f4f2ef"/>
+      <stop offset="72%" stop-color="#e9e7e5"/>
+      <stop offset="100%" stop-color="#dcdad9"/>
+    </linearGradient>
+    <linearGradient id="secondary-line0" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#a1a1a6"/>
+      <stop offset="28%" stop-color="#85868c"/>
+      <stop offset="72%" stop-color="#505158"/>
+      <stop offset="100%" stop-color="#414248"/>
+    </linearGradient>
+    <linearGradient id="secondary-line1" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#9e9ea3"/>
+      <stop offset="28%" stop-color="#84858c"/>
+      <stop offset="72%" stop-color="#56575e"/>
+      <stop offset="100%" stop-color="#47484e"/>
+    </linearGradient>
+    <linearGradient id="secondary-line2" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#9b9ba0"/>
+      <stop offset="28%" stop-color="#84858b"/>
+      <stop offset="72%" stop-color="#5b5c63"/>
+      <stop offset="100%" stop-color="#4d4e55"/>
+    </linearGradient>
+    <linearGradient id="secondary-line3" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#97989d"/>
+      <stop offset="28%" stop-color="#83848b"/>
+      <stop offset="72%" stop-color="#606168"/>
+      <stop offset="100%" stop-color="#53545b"/>
+    </linearGradient>
+    <linearGradient id="secondary-line4" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#95959b"/>
+      <stop offset="28%" stop-color="#83848a"/>
+      <stop offset="72%" stop-color="#65666d"/>
+      <stop offset="100%" stop-color="#595a60"/>
+    </linearGradient>
+    <linearGradient id="secondary-line5" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#929399"/>
+      <stop offset="28%" stop-color="#82838a"/>
+      <stop offset="72%" stop-color="#696a71"/>
+      <stop offset="100%" stop-color="#5d5e65"/>
+    </linearGradient>
+    <linearGradient id="secondary-line6" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#909197"/>
+      <stop offset="28%" stop-color="#82838a"/>
+      <stop offset="72%" stop-color="#6d6e75"/>
+      <stop offset="100%" stop-color="#616269"/>
+    </linearGradient>
+    <linearGradient id="secondary-line7" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#8e8f95"/>
+      <stop offset="28%" stop-color="#818289"/>
+      <stop offset="72%" stop-color="#707178"/>
+      <stop offset="100%" stop-color="#65666d"/>
+    </linearGradient>
+    <linearGradient id="secondary-line8" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#8d8e94"/>
+      <stop offset="28%" stop-color="#818289"/>
+      <stop offset="72%" stop-color="#72737a"/>
+      <stop offset="100%" stop-color="#67686f"/>
+    </linearGradient>
+    <linearGradient id="secondary-line9" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#8c8d93"/>
+      <stop offset="28%" stop-color="#818289"/>
+      <stop offset="72%" stop-color="#74757c"/>
+      <stop offset="100%" stop-color="#696a70"/>
+    </linearGradient>
+    <linearGradient id="secondary-line10" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#8c8d93"/>
+      <stop offset="28%" stop-color="#818289"/>
+      <stop offset="72%" stop-color="#74757c"/>
+      <stop offset="100%" stop-color="#696a71"/>
+    </linearGradient>
+    <linearGradient id="track0" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#111216"/>
+      <stop offset="28%" stop-color="#15161a"/>
+      <stop offset="72%" stop-color="#35363c"/>
+      <stop offset="100%" stop-color="#44454a"/>
+    </linearGradient>
+    <linearGradient id="track1" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#101115"/>
+      <stop offset="28%" stop-color="#141519"/>
+      <stop offset="72%" stop-color="#313238"/>
+      <stop offset="100%" stop-color="#3e3f44"/>
+    </linearGradient>
+    <linearGradient id="track2" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#0f1014"/>
+      <stop offset="28%" stop-color="#141519"/>
+      <stop offset="72%" stop-color="#2d2e33"/>
+      <stop offset="100%" stop-color="#393a3e"/>
+    </linearGradient>
+    <linearGradient id="track3" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#0f1013"/>
+      <stop offset="28%" stop-color="#131418"/>
+      <stop offset="72%" stop-color="#2a2b2f"/>
+      <stop offset="100%" stop-color="#343539"/>
+    </linearGradient>
+    <linearGradient id="track4" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#0e0f12"/>
+      <stop offset="28%" stop-color="#131418"/>
+      <stop offset="72%" stop-color="#26272c"/>
+      <stop offset="100%" stop-color="#2e3034"/>
+    </linearGradient>
+    <linearGradient id="track5" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#0d0e11"/>
+      <stop offset="28%" stop-color="#131418"/>
+      <stop offset="72%" stop-color="#232428"/>
+      <stop offset="100%" stop-color="#2a2b2f"/>
+    </linearGradient>
+    <linearGradient id="track6" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#0d0e10"/>
+      <stop offset="28%" stop-color="#121317"/>
+      <stop offset="72%" stop-color="#202125"/>
+      <stop offset="100%" stop-color="#26272a"/>
+    </linearGradient>
+    <linearGradient id="track7" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#0c0d10"/>
+      <stop offset="28%" stop-color="#121317"/>
+      <stop offset="72%" stop-color="#1d1e22"/>
+      <stop offset="100%" stop-color="#222326"/>
+    </linearGradient>
+    <linearGradient id="track8" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#0c0d0f"/>
+      <stop offset="28%" stop-color="#121317"/>
+      <stop offset="72%" stop-color="#1b1c1f"/>
+      <stop offset="100%" stop-color="#1f2023"/>
+    </linearGradient>
+    <linearGradient id="track9" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#0b0c0f"/>
+      <stop offset="28%" stop-color="#111216"/>
+      <stop offset="72%" stop-color="#191a1e"/>
+      <stop offset="100%" stop-color="#1c1d20"/>
+    </linearGradient>
+    <linearGradient id="track10" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#0b0c0e"/>
+      <stop offset="28%" stop-color="#111216"/>
+      <stop offset="72%" stop-color="#18191c"/>
+      <stop offset="100%" stop-color="#1a1b1f"/>
+    </linearGradient>
+    <linearGradient id="track11" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#0b0c0e"/>
+      <stop offset="28%" stop-color="#111216"/>
+      <stop offset="72%" stop-color="#17181b"/>
+      <stop offset="100%" stop-color="#191a1d"/>
+    </linearGradient>
+    <linearGradient id="track12" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#0b0c0e"/>
+      <stop offset="28%" stop-color="#111216"/>
+      <stop offset="72%" stop-color="#17181b"/>
+      <stop offset="100%" stop-color="#191a1d"/>
+    </linearGradient>
+    <linearGradient id="progress0" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffc28c"/>
+      <stop offset="28%" stop-color="#ee9a58"/>
+      <stop offset="72%" stop-color="#d96b20"/>
+      <stop offset="100%" stop-color="#b94e13"/>
+    </linearGradient>
+    <linearGradient id="progress1" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffc088"/>
+      <stop offset="28%" stop-color="#f19b57"/>
+      <stop offset="72%" stop-color="#de7023"/>
+      <stop offset="100%" stop-color="#c15416"/>
+    </linearGradient>
+    <linearGradient id="progress2" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffbd84"/>
+      <stop offset="28%" stop-color="#f39c56"/>
+      <stop offset="72%" stop-color="#e47527"/>
+      <stop offset="100%" stop-color="#c95b19"/>
+    </linearGradient>
+    <linearGradient id="progress3" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffbb80"/>
+      <stop offset="28%" stop-color="#f69e56"/>
+      <stop offset="72%" stop-color="#e97a2a"/>
+      <stop offset="100%" stop-color="#d1611c"/>
+    </linearGradient>
+    <linearGradient id="progress4" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffb97c"/>
+      <stop offset="28%" stop-color="#f89f55"/>
+      <stop offset="72%" stop-color="#ee7e2d"/>
+      <stop offset="100%" stop-color="#d8661f"/>
+    </linearGradient>
+    <linearGradient id="progress5" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffb779"/>
+      <stop offset="28%" stop-color="#faa054"/>
+      <stop offset="72%" stop-color="#f28230"/>
+      <stop offset="100%" stop-color="#de6b21"/>
+    </linearGradient>
+    <linearGradient id="progress6" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffb676"/>
+      <stop offset="28%" stop-color="#fca054"/>
+      <stop offset="72%" stop-color="#f58632"/>
+      <stop offset="100%" stop-color="#e46f23"/>
+    </linearGradient>
+    <linearGradient id="progress7" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffb574"/>
+      <stop offset="28%" stop-color="#fda154"/>
+      <stop offset="72%" stop-color="#f88834"/>
+      <stop offset="100%" stop-color="#e87325"/>
+    </linearGradient>
+    <linearGradient id="progress8" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffb472"/>
+      <stop offset="28%" stop-color="#fea253"/>
+      <stop offset="72%" stop-color="#fa8a35"/>
+      <stop offset="100%" stop-color="#eb7526"/>
+    </linearGradient>
+    <linearGradient id="progress9" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffb371"/>
+      <stop offset="28%" stop-color="#ffa253"/>
+      <stop offset="72%" stop-color="#fc8c36"/>
+      <stop offset="100%" stop-color="#ed7627"/>
+    </linearGradient>
+    <linearGradient id="progress10" x1="8%" y1="0%" x2="63%" y2="100%">
+      <stop offset="0%" stop-color="#ffb371"/>
+      <stop offset="28%" stop-color="#ffa253"/>
+      <stop offset="72%" stop-color="#fc8c36"/>
+      <stop offset="100%" stop-color="#ee7727"/>
+    </linearGradient>
+    <linearGradient id="island-rim-light" x1="12%" y1="0%" x2="75%" y2="100%">
+      <stop offset="0" stop-color="#d9dce6" stop-opacity="0.47"/>
+      <stop offset="0.22" stop-color="#a2a7b4" stop-opacity="0.22"/>
+      <stop offset="0.62" stop-color="#777d89" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#bec3d0" stop-opacity="0.14"/>
+    </linearGradient>
+    <linearGradient id="panel-rim-light" x1="12%" y1="0%" x2="75%" y2="100%">
+      <stop offset="0" stop-color="#d9dce6" stop-opacity="0.34"/>
+      <stop offset="0.2" stop-color="#a2a7b4" stop-opacity="0.15"/>
+      <stop offset="0.65" stop-color="#777d89" stop-opacity="0.035"/>
+      <stop offset="1" stop-color="#bec3d0" stop-opacity="0.12"/>
+    </linearGradient>
+    <filter id="rim-softness" x="-10%" y="-30%" width="120%" height="160%">
+      <feGaussianBlur stdDeviation="2.7"/>
+    </filter>
+  </defs>
+  <g id="matte-base">
+    <rect x="84.000" y="85.000" width="856.000" height="854.000" rx="220.000" fill="#101114"/>
+    <rect x="84.000" y="78.000" width="856.000" height="856.000" rx="220.000" fill="url(#shell0)"/>
+    <rect x="84.944" y="78.944" width="854.111" height="854.111" rx="219.056" fill="url(#shell1)"/>
+    <rect x="85.889" y="79.889" width="852.222" height="852.222" rx="218.111" fill="url(#shell2)"/>
+    <rect x="86.833" y="80.833" width="850.333" height="850.333" rx="217.167" fill="url(#shell3)"/>
+    <rect x="87.778" y="81.778" width="848.444" height="848.444" rx="216.222" fill="url(#shell4)"/>
+    <rect x="88.722" y="82.722" width="846.556" height="846.556" rx="215.278" fill="url(#shell5)"/>
+    <rect x="89.667" y="83.667" width="844.667" height="844.667" rx="214.333" fill="url(#shell6)"/>
+    <rect x="90.611" y="84.611" width="842.778" height="842.778" rx="213.389" fill="url(#shell7)"/>
+    <rect x="91.556" y="85.556" width="840.889" height="840.889" rx="212.444" fill="url(#shell8)"/>
+    <rect x="92.500" y="86.500" width="839.000" height="839.000" rx="211.500" fill="url(#shell9)"/>
+    <rect x="93.444" y="87.444" width="837.111" height="837.111" rx="210.556" fill="url(#shell10)"/>
+    <rect x="94.389" y="88.389" width="835.222" height="835.222" rx="209.611" fill="url(#shell11)"/>
+    <rect x="95.333" y="89.333" width="833.333" height="833.333" rx="208.667" fill="url(#shell12)"/>
+    <rect x="96.278" y="90.278" width="831.444" height="831.444" rx="207.722" fill="url(#shell13)"/>
+    <rect x="97.222" y="91.222" width="829.556" height="829.556" rx="206.778" fill="url(#shell14)"/>
+    <rect x="98.167" y="92.167" width="827.667" height="827.667" rx="205.833" fill="url(#shell15)"/>
+    <rect x="99.111" y="93.111" width="825.778" height="825.778" rx="204.889" fill="url(#shell16)"/>
+    <rect x="100.056" y="94.056" width="823.889" height="823.889" rx="203.944" fill="url(#shell17)"/>
+    <rect x="101.000" y="95.000" width="822.000" height="822.000" rx="203.000" fill="url(#shell18)"/>
+    <rect x="101.944" y="95.944" width="820.111" height="820.111" rx="202.056" fill="url(#shell19)"/>
+    <rect x="102.889" y="96.889" width="818.222" height="818.222" rx="201.111" fill="url(#shell20)"/>
+    <rect x="103.833" y="97.833" width="816.333" height="816.333" rx="200.167" fill="url(#shell21)"/>
+    <rect x="104.778" y="98.778" width="814.444" height="814.444" rx="199.222" fill="url(#shell22)"/>
+    <rect x="105.722" y="99.722" width="812.556" height="812.556" rx="198.278" fill="url(#shell23)"/>
+    <rect x="106.667" y="100.667" width="810.667" height="810.667" rx="197.333" fill="url(#shell24)"/>
+    <rect x="107.611" y="101.611" width="808.778" height="808.778" rx="196.389" fill="url(#shell25)"/>
+    <rect x="108.556" y="102.556" width="806.889" height="806.889" rx="195.444" fill="url(#shell26)"/>
+    <rect x="109.500" y="103.500" width="805.000" height="805.000" rx="194.500" fill="url(#shell27)"/>
+    <rect x="110.444" y="104.444" width="803.111" height="803.111" rx="193.556" fill="url(#shell28)"/>
+    <rect x="111.389" y="105.389" width="801.222" height="801.222" rx="192.611" fill="url(#shell29)"/>
+    <rect x="112.333" y="106.333" width="799.333" height="799.333" rx="191.667" fill="url(#shell30)"/>
+    <rect x="113.278" y="107.278" width="797.444" height="797.444" rx="190.722" fill="url(#shell31)"/>
+    <rect x="114.222" y="108.222" width="795.556" height="795.556" rx="189.778" fill="url(#shell32)"/>
+    <rect x="115.167" y="109.167" width="793.667" height="793.667" rx="188.833" fill="url(#shell33)"/>
+    <rect x="116.111" y="110.111" width="791.778" height="791.778" rx="187.889" fill="url(#shell34)"/>
+    <rect x="117.056" y="111.056" width="789.889" height="789.889" rx="186.944" fill="url(#shell35)"/>
+    <rect x="118.000" y="112.000" width="788.000" height="788.000" rx="186.000" fill="url(#shell36)"/>
+    <rect x="118.000" y="112.000" width="788.000" height="788.000" rx="186.000" fill="url(#toplight)"/>
+  </g>
+  <g id="island">
+    <rect x="313.000" y="184.000" width="400.000" height="160.000" rx="80.000" fill="#000000" opacity=".69" filter="url(#blur15)"/>
+    <rect x="312.000" y="179.000" width="400.000" height="160.000" rx="80.000" fill="#111216"/>
+    <rect x="312.000" y="169.000" width="400.000" height="160.000" rx="80.000" fill="url(#island0)"/>
+    <rect x="312.444" y="169.444" width="399.111" height="159.111" rx="79.556" fill="url(#island1)"/>
+    <rect x="312.889" y="169.889" width="398.222" height="158.222" rx="79.111" fill="url(#island2)"/>
+    <rect x="313.333" y="170.333" width="397.333" height="157.333" rx="78.667" fill="url(#island3)"/>
+    <rect x="313.778" y="170.778" width="396.444" height="156.444" rx="78.222" fill="url(#island4)"/>
+    <rect x="314.222" y="171.222" width="395.556" height="155.556" rx="77.778" fill="url(#island5)"/>
+    <rect x="314.667" y="171.667" width="394.667" height="154.667" rx="77.333" fill="url(#island6)"/>
+    <rect x="315.111" y="172.111" width="393.778" height="153.778" rx="76.889" fill="url(#island7)"/>
+    <rect x="315.556" y="172.556" width="392.889" height="152.889" rx="76.444" fill="url(#island8)"/>
+    <rect x="316.000" y="173.000" width="392.000" height="152.000" rx="76.000" fill="url(#island9)"/>
+    <rect x="316.444" y="173.444" width="391.111" height="151.111" rx="75.556" fill="url(#island10)"/>
+    <rect x="316.889" y="173.889" width="390.222" height="150.222" rx="75.111" fill="url(#island11)"/>
+    <rect x="317.333" y="174.333" width="389.333" height="149.333" rx="74.667" fill="url(#island12)"/>
+    <rect x="317.778" y="174.778" width="388.444" height="148.444" rx="74.222" fill="url(#island13)"/>
+    <rect x="318.222" y="175.222" width="387.556" height="147.556" rx="73.778" fill="url(#island14)"/>
+    <rect x="318.667" y="175.667" width="386.667" height="146.667" rx="73.333" fill="url(#island15)"/>
+    <rect x="319.111" y="176.111" width="385.778" height="145.778" rx="72.889" fill="url(#island16)"/>
+    <rect x="319.556" y="176.556" width="384.889" height="144.889" rx="72.444" fill="url(#island17)"/>
+    <rect x="320.000" y="177.000" width="384.000" height="144.000" rx="72.000" fill="url(#island18)"/>
+    <rect x="313.3" y="170.3" width="397.4" height="157.4" rx="78.7" fill="none" stroke="url(#island-rim-light)" stroke-width="5" opacity="0.43" filter="url(#rim-softness)"/>
+    <rect x="313.3" y="170.3" width="397.4" height="157.4" rx="78.7" fill="none" stroke="url(#island-rim-light)" stroke-width="1.7" opacity="1"/>
+  </g>
+  <g id="orange-indicator">
+    <rect x="401.000" y="233.000" width="46.000" height="46.000" rx="23.000" fill="#000000" opacity=".69" filter="url(#blur4)"/>
+    <rect x="400.000" y="228.000" width="46.000" height="46.000" rx="23.000" fill="#111216"/>
+    <rect x="400.000" y="225.000" width="46.000" height="46.000" rx="23.000" fill="url(#orange-indicator0)"/>
+    <rect x="400.417" y="225.417" width="45.167" height="45.167" rx="22.583" fill="url(#orange-indicator1)"/>
+    <rect x="400.833" y="225.833" width="44.333" height="44.333" rx="22.167" fill="url(#orange-indicator2)"/>
+    <rect x="401.250" y="226.250" width="43.500" height="43.500" rx="21.750" fill="url(#orange-indicator3)"/>
+    <rect x="401.667" y="226.667" width="42.667" height="42.667" rx="21.333" fill="url(#orange-indicator4)"/>
+    <rect x="402.083" y="227.083" width="41.833" height="41.833" rx="20.917" fill="url(#orange-indicator5)"/>
+    <rect x="402.500" y="227.500" width="41.000" height="41.000" rx="20.500" fill="url(#orange-indicator6)"/>
+    <rect x="402.917" y="227.917" width="40.167" height="40.167" rx="20.083" fill="url(#orange-indicator7)"/>
+    <rect x="403.333" y="228.333" width="39.333" height="39.333" rx="19.667" fill="url(#orange-indicator8)"/>
+    <rect x="403.750" y="228.750" width="38.500" height="38.500" rx="19.250" fill="url(#orange-indicator9)"/>
+    <rect x="404.167" y="229.167" width="37.667" height="37.667" rx="18.833" fill="url(#orange-indicator10)"/>
+    <rect x="404.583" y="229.583" width="36.833" height="36.833" rx="18.417" fill="url(#orange-indicator11)"/>
+    <rect x="405.000" y="230.000" width="36.000" height="36.000" rx="18.000" fill="url(#orange-indicator12)"/>
+  </g>
+  <g id="wave0">
+    <rect x="551.000" y="234.000" width="15.000" height="42.000" rx="7.500" fill="#000000" opacity=".69" filter="url(#blur2)"/>
+    <rect x="550.000" y="229.000" width="15.000" height="42.000" rx="7.500" fill="#111216"/>
+    <rect x="550.000" y="227.000" width="15.000" height="42.000" rx="7.500" fill="url(#wave00)"/>
+    <rect x="550.371" y="227.371" width="14.257" height="41.257" rx="7.129" fill="url(#wave01)"/>
+    <rect x="550.743" y="227.743" width="13.514" height="40.514" rx="6.757" fill="url(#wave02)"/>
+    <rect x="551.114" y="228.114" width="12.771" height="39.771" rx="6.386" fill="url(#wave03)"/>
+    <rect x="551.486" y="228.486" width="12.029" height="39.029" rx="6.014" fill="url(#wave04)"/>
+    <rect x="551.857" y="228.857" width="11.286" height="38.286" rx="5.643" fill="url(#wave05)"/>
+    <rect x="552.229" y="229.229" width="10.543" height="37.543" rx="5.271" fill="url(#wave06)"/>
+    <rect x="552.600" y="229.600" width="9.800" height="36.800" rx="4.900" fill="url(#wave07)"/>
+  </g>
+  <g id="wave1">
+    <rect x="582.000" y="214.000" width="15.000" height="82.000" rx="7.500" fill="#000000" opacity=".69" filter="url(#blur2)"/>
+    <rect x="581.000" y="209.000" width="15.000" height="82.000" rx="7.500" fill="#111216"/>
+    <rect x="581.000" y="207.000" width="15.000" height="82.000" rx="7.500" fill="url(#wave10)"/>
+    <rect x="581.371" y="207.371" width="14.257" height="81.257" rx="7.129" fill="url(#wave11)"/>
+    <rect x="581.743" y="207.743" width="13.514" height="80.514" rx="6.757" fill="url(#wave12)"/>
+    <rect x="582.114" y="208.114" width="12.771" height="79.771" rx="6.386" fill="url(#wave13)"/>
+    <rect x="582.486" y="208.486" width="12.029" height="79.029" rx="6.014" fill="url(#wave14)"/>
+    <rect x="582.857" y="208.857" width="11.286" height="78.286" rx="5.643" fill="url(#wave15)"/>
+    <rect x="583.229" y="209.229" width="10.543" height="77.543" rx="5.271" fill="url(#wave16)"/>
+    <rect x="583.600" y="209.600" width="9.800" height="76.800" rx="4.900" fill="url(#wave17)"/>
+  </g>
+  <g id="wave2">
+    <rect x="613.000" y="234.000" width="15.000" height="42.000" rx="7.500" fill="#000000" opacity=".69" filter="url(#blur2)"/>
+    <rect x="612.000" y="229.000" width="15.000" height="42.000" rx="7.500" fill="#111216"/>
+    <rect x="612.000" y="227.000" width="15.000" height="42.000" rx="7.500" fill="url(#wave20)"/>
+    <rect x="612.371" y="227.371" width="14.257" height="41.257" rx="7.129" fill="url(#wave21)"/>
+    <rect x="612.743" y="227.743" width="13.514" height="40.514" rx="6.757" fill="url(#wave22)"/>
+    <rect x="613.114" y="228.114" width="12.771" height="39.771" rx="6.386" fill="url(#wave23)"/>
+    <rect x="613.486" y="228.486" width="12.029" height="39.029" rx="6.014" fill="url(#wave24)"/>
+    <rect x="613.857" y="228.857" width="11.286" height="38.286" rx="5.643" fill="url(#wave25)"/>
+    <rect x="614.229" y="229.229" width="10.543" height="37.543" rx="5.271" fill="url(#wave26)"/>
+    <rect x="614.600" y="229.600" width="9.800" height="36.800" rx="4.900" fill="url(#wave27)"/>
+  </g>
+  <g id="activity">
+    <rect x="197.000" y="434.000" width="632.000" height="363.000" rx="109.000" fill="#000000" opacity=".69" filter="url(#blur15)"/>
+    <rect x="196.000" y="429.000" width="632.000" height="363.000" rx="109.000" fill="#111216"/>
+    <rect x="196.000" y="418.000" width="632.000" height="363.000" rx="109.000" fill="url(#activity0)"/>
+    <rect x="196.731" y="418.731" width="630.538" height="361.538" rx="108.269" fill="url(#activity1)"/>
+    <rect x="197.462" y="419.462" width="629.077" height="360.077" rx="107.538" fill="url(#activity2)"/>
+    <rect x="198.192" y="420.192" width="627.615" height="358.615" rx="106.808" fill="url(#activity3)"/>
+    <rect x="198.923" y="420.923" width="626.154" height="357.154" rx="106.077" fill="url(#activity4)"/>
+    <rect x="199.654" y="421.654" width="624.692" height="355.692" rx="105.346" fill="url(#activity5)"/>
+    <rect x="200.385" y="422.385" width="623.231" height="354.231" rx="104.615" fill="url(#activity6)"/>
+    <rect x="201.115" y="423.115" width="621.769" height="352.769" rx="103.885" fill="url(#activity7)"/>
+    <rect x="201.846" y="423.846" width="620.308" height="351.308" rx="103.154" fill="url(#activity8)"/>
+    <rect x="202.577" y="424.577" width="618.846" height="349.846" rx="102.423" fill="url(#activity9)"/>
+    <rect x="203.308" y="425.308" width="617.385" height="348.385" rx="101.692" fill="url(#activity10)"/>
+    <rect x="204.038" y="426.038" width="615.923" height="346.923" rx="100.962" fill="url(#activity11)"/>
+    <rect x="204.769" y="426.769" width="614.462" height="345.462" rx="100.231" fill="url(#activity12)"/>
+    <rect x="205.500" y="427.500" width="613.000" height="344.000" rx="99.500" fill="url(#activity13)"/>
+    <rect x="206.231" y="428.231" width="611.538" height="342.538" rx="98.769" fill="url(#activity14)"/>
+    <rect x="206.962" y="428.962" width="610.077" height="341.077" rx="98.038" fill="url(#activity15)"/>
+    <rect x="207.692" y="429.692" width="608.615" height="339.615" rx="97.308" fill="url(#activity16)"/>
+    <rect x="208.423" y="430.423" width="607.154" height="338.154" rx="96.577" fill="url(#activity17)"/>
+    <rect x="209.154" y="431.154" width="605.692" height="336.692" rx="95.846" fill="url(#activity18)"/>
+    <rect x="209.885" y="431.885" width="604.231" height="335.231" rx="95.115" fill="url(#activity19)"/>
+    <rect x="210.615" y="432.615" width="602.769" height="333.769" rx="94.385" fill="url(#activity20)"/>
+    <rect x="211.346" y="433.346" width="601.308" height="332.308" rx="93.654" fill="url(#activity21)"/>
+    <rect x="212.077" y="434.077" width="599.846" height="330.846" rx="92.923" fill="url(#activity22)"/>
+    <rect x="212.808" y="434.808" width="598.385" height="329.385" rx="92.192" fill="url(#activity23)"/>
+    <rect x="213.538" y="435.538" width="596.923" height="327.923" rx="91.462" fill="url(#activity24)"/>
+    <rect x="214.269" y="436.269" width="595.462" height="326.462" rx="90.731" fill="url(#activity25)"/>
+    <rect x="215.000" y="437.000" width="594.000" height="325.000" rx="90.000" fill="url(#activity26)"/>
+    <rect x="197.3" y="419.3" width="629.4" height="360.4" rx="107.7" fill="none" stroke="url(#panel-rim-light)" stroke-width="5" opacity="0.43" filter="url(#rim-softness)"/>
+    <rect x="197.3" y="419.3" width="629.4" height="360.4" rx="107.7" fill="none" stroke="url(#panel-rim-light)" stroke-width="1.7" opacity="1"/>
+  </g>
+  <rect x="215.000" y="437.000" width="594.000" height="325.000" rx="90.000" fill="url(#cardlight)"/>
+  <g id="orange-tile">
+    <rect x="278.000" y="497.000" width="140.000" height="134.000" rx="39.000" fill="#000000" opacity=".69" filter="url(#blur7)"/>
+    <rect x="277.000" y="492.000" width="140.000" height="134.000" rx="39.000" fill="#111216"/>
+    <rect x="277.000" y="485.000" width="140.000" height="134.000" rx="39.000" fill="url(#orange-tile0)"/>
+    <rect x="277.500" y="485.500" width="139.000" height="133.000" rx="38.500" fill="url(#orange-tile1)"/>
+    <rect x="278.000" y="486.000" width="138.000" height="132.000" rx="38.000" fill="url(#orange-tile2)"/>
+    <rect x="278.500" y="486.500" width="137.000" height="131.000" rx="37.500" fill="url(#orange-tile3)"/>
+    <rect x="279.000" y="487.000" width="136.000" height="130.000" rx="37.000" fill="url(#orange-tile4)"/>
+    <rect x="279.500" y="487.500" width="135.000" height="129.000" rx="36.500" fill="url(#orange-tile5)"/>
+    <rect x="280.000" y="488.000" width="134.000" height="128.000" rx="36.000" fill="url(#orange-tile6)"/>
+    <rect x="280.500" y="488.500" width="133.000" height="127.000" rx="35.500" fill="url(#orange-tile7)"/>
+    <rect x="281.000" y="489.000" width="132.000" height="126.000" rx="35.000" fill="url(#orange-tile8)"/>
+    <rect x="281.500" y="489.500" width="131.000" height="125.000" rx="34.500" fill="url(#orange-tile9)"/>
+    <rect x="282.000" y="490.000" width="130.000" height="124.000" rx="34.000" fill="url(#orange-tile10)"/>
+    <rect x="282.500" y="490.500" width="129.000" height="123.000" rx="33.500" fill="url(#orange-tile11)"/>
+    <rect x="283.000" y="491.000" width="128.000" height="122.000" rx="33.000" fill="url(#orange-tile12)"/>
+    <rect x="283.500" y="491.500" width="127.000" height="121.000" rx="32.500" fill="url(#orange-tile13)"/>
+    <rect x="284.000" y="492.000" width="126.000" height="120.000" rx="32.000" fill="url(#orange-tile14)"/>
+    <rect x="284.500" y="492.500" width="125.000" height="119.000" rx="31.500" fill="url(#orange-tile15)"/>
+    <rect x="285.000" y="493.000" width="124.000" height="118.000" rx="31.000" fill="url(#orange-tile16)"/>
+    <rect x="285.500" y="493.500" width="123.000" height="117.000" rx="30.500" fill="url(#orange-tile17)"/>
+    <rect x="286.000" y="494.000" width="122.000" height="116.000" rx="30.000" fill="url(#orange-tile18)"/>
+  </g>
+  <g id="primary-line">
+    <rect x="460.000" y="510.000" width="286.000" height="34.000" rx="17.000" fill="#000000" opacity=".69" filter="url(#blur4)"/>
+    <rect x="459.000" y="505.000" width="286.000" height="34.000" rx="17.000" fill="#111216"/>
+    <rect x="459.000" y="502.000" width="286.000" height="34.000" rx="17.000" fill="url(#primary-line0)"/>
+    <rect x="459.380" y="502.380" width="285.240" height="33.240" rx="16.620" fill="url(#primary-line1)"/>
+    <rect x="459.760" y="502.760" width="284.480" height="32.480" rx="16.240" fill="url(#primary-line2)"/>
+    <rect x="460.140" y="503.140" width="283.720" height="31.720" rx="15.860" fill="url(#primary-line3)"/>
+    <rect x="460.520" y="503.520" width="282.960" height="30.960" rx="15.480" fill="url(#primary-line4)"/>
+    <rect x="460.900" y="503.900" width="282.200" height="30.200" rx="15.100" fill="url(#primary-line5)"/>
+    <rect x="461.280" y="504.280" width="281.440" height="29.440" rx="14.720" fill="url(#primary-line6)"/>
+    <rect x="461.660" y="504.660" width="280.680" height="28.680" rx="14.340" fill="url(#primary-line7)"/>
+    <rect x="462.040" y="505.040" width="279.920" height="27.920" rx="13.960" fill="url(#primary-line8)"/>
+    <rect x="462.420" y="505.420" width="279.160" height="27.160" rx="13.580" fill="url(#primary-line9)"/>
+    <rect x="462.800" y="505.800" width="278.400" height="26.400" rx="13.200" fill="url(#primary-line10)"/>
+    <path d="M 476.0 507.1 H 728.0" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.25"/>
+  </g>
+  <g id="secondary-line">
+    <rect x="460.000" y="573.000" width="215.000" height="33.000" rx="16.500" fill="#000000" opacity=".69" filter="url(#blur4)"/>
+    <rect x="459.000" y="568.000" width="215.000" height="33.000" rx="16.500" fill="#111216"/>
+    <rect x="459.000" y="565.000" width="215.000" height="33.000" rx="16.500" fill="url(#secondary-line0)"/>
+    <rect x="459.360" y="565.360" width="214.280" height="32.280" rx="16.140" fill="url(#secondary-line1)"/>
+    <rect x="459.720" y="565.720" width="213.560" height="31.560" rx="15.780" fill="url(#secondary-line2)"/>
+    <rect x="460.080" y="566.080" width="212.840" height="30.840" rx="15.420" fill="url(#secondary-line3)"/>
+    <rect x="460.440" y="566.440" width="212.120" height="30.120" rx="15.060" fill="url(#secondary-line4)"/>
+    <rect x="460.800" y="566.800" width="211.400" height="29.400" rx="14.700" fill="url(#secondary-line5)"/>
+    <rect x="461.160" y="567.160" width="210.680" height="28.680" rx="14.340" fill="url(#secondary-line6)"/>
+    <rect x="461.520" y="567.520" width="209.960" height="27.960" rx="13.980" fill="url(#secondary-line7)"/>
+    <rect x="461.880" y="567.880" width="209.240" height="27.240" rx="13.620" fill="url(#secondary-line8)"/>
+    <rect x="462.240" y="568.240" width="208.520" height="26.520" rx="13.260" fill="url(#secondary-line9)"/>
+    <rect x="462.600" y="568.600" width="207.800" height="25.800" rx="12.900" fill="url(#secondary-line10)"/>
+    <path d="M 475.5 569.9 H 657.5000000000001" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.18"/>
+  </g>
+  <g id="progress-track">
+    <rect x="276.000" y="662.000" width="480.000" height="53.000" rx="26.500" fill="url(#track0)"/>
+    <rect x="276.417" y="662.417" width="479.167" height="52.167" rx="26.083" fill="url(#track1)"/>
+    <rect x="276.833" y="662.833" width="478.333" height="51.333" rx="25.667" fill="url(#track2)"/>
+    <rect x="277.250" y="663.250" width="477.500" height="50.500" rx="25.250" fill="url(#track3)"/>
+    <rect x="277.667" y="663.667" width="476.667" height="49.667" rx="24.833" fill="url(#track4)"/>
+    <rect x="278.083" y="664.083" width="475.833" height="48.833" rx="24.417" fill="url(#track5)"/>
+    <rect x="278.500" y="664.500" width="475.000" height="48.000" rx="24.000" fill="url(#track6)"/>
+    <rect x="278.917" y="664.917" width="474.167" height="47.167" rx="23.583" fill="url(#track7)"/>
+    <rect x="279.333" y="665.333" width="473.333" height="46.333" rx="23.167" fill="url(#track8)"/>
+    <rect x="279.750" y="665.750" width="472.500" height="45.500" rx="22.750" fill="url(#track9)"/>
+    <rect x="280.167" y="666.167" width="471.667" height="44.667" rx="22.333" fill="url(#track10)"/>
+    <rect x="280.583" y="666.583" width="470.833" height="43.833" rx="21.917" fill="url(#track11)"/>
+    <rect x="281.000" y="667.000" width="470.000" height="43.000" rx="21.500" fill="url(#track12)"/>
+    <g id="progress">
+      <rect x="285.000" y="677.000" width="316.000" height="36.000" rx="18.000" fill="#000000" opacity=".69" filter="url(#blur2)"/>
+      <rect x="284.000" y="672.000" width="316.000" height="36.000" rx="18.000" fill="#111216"/>
+      <rect x="284.000" y="670.000" width="316.000" height="36.000" rx="18.000" fill="url(#progress0)"/>
+      <rect x="284.450" y="670.450" width="315.100" height="35.100" rx="17.550" fill="url(#progress1)"/>
+      <rect x="284.900" y="670.900" width="314.200" height="34.200" rx="17.100" fill="url(#progress2)"/>
+      <rect x="285.350" y="671.350" width="313.300" height="33.300" rx="16.650" fill="url(#progress3)"/>
+      <rect x="285.800" y="671.800" width="312.400" height="32.400" rx="16.200" fill="url(#progress4)"/>
+      <rect x="286.250" y="672.250" width="311.500" height="31.500" rx="15.750" fill="url(#progress5)"/>
+      <rect x="286.700" y="672.700" width="310.600" height="30.600" rx="15.300" fill="url(#progress6)"/>
+      <rect x="287.150" y="673.150" width="309.700" height="29.700" rx="14.850" fill="url(#progress7)"/>
+      <rect x="287.600" y="673.600" width="308.800" height="28.800" rx="14.400" fill="url(#progress8)"/>
+      <rect x="288.050" y="674.050" width="307.900" height="27.900" rx="13.950" fill="url(#progress9)"/>
+      <rect x="288.500" y="674.500" width="307.000" height="27.000" rx="13.500" fill="url(#progress10)"/>
+    </g>
+  </g>
+</svg>

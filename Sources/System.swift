@@ -7,13 +7,13 @@ import IOKit.ps
 import SwiftUI
 
 extension Color {
-    static let iris = Color(red: 0.66, green: 0.60, blue: 1)
-    static let rose = Color(red: 1, green: 0.39, blue: 0.52)
-    static let apricot = Color(red: 1, green: 0.64, blue: 0.28)
-    static let lemon = Color(red: 1, green: 0.84, blue: 0.34)
-    static let sea = Color(red: 0.33, green: 0.88, blue: 0.72)
-    static let sky = Color(red: 0.39, green: 0.73, blue: 1)
-    static let ink = Color(red: 0.071, green: 0.071, blue: 0.088)
+    static let iris = Color(red: 0.78, green: 0.78, blue: 0.85)
+    static let rose = Color(red: 0.94, green: 0.59, blue: 0.56)
+    static let apricot = Color(red: 0.98, green: 0.68, blue: 0.41)
+    static let lemon = Color(red: 0.89, green: 0.79, blue: 0.55)
+    static let sea = Color(red: 0.60, green: 0.79, blue: 0.72)
+    static let sky = Color(red: 0.63, green: 0.76, blue: 0.88)
+    static let ink = Color(white: 0.095)
     static let subtle = Color.white.opacity(0.56)
     static let tracery = Color.white.opacity(0.095)
     static let accents: [Color] = [.sky, .iris, .sea, .rose, .apricot]

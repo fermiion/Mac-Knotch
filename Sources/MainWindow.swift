@@ -24,11 +24,7 @@ extension Desktop {
             window.collectionBehavior = [.moveToActiveSpace, .fullScreenPrimary]
             window.contentMinSize = NSSize(width: 760, height: 570)
             let content = SettingsView().environmentObject(s).frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(
-                    LinearGradient(
-                        colors: [Color(white: 0.112), .ink], startPoint: .topLeading,
-                        endPoint: .bottomTrailing)
-                )
+                .background(Color.ink)
                 .knotchStyle()
             let host = NSHostingView(rootView: content)
             host.sizingOptions = []
