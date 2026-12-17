@@ -267,14 +267,14 @@ import SwiftUI
             try render(
                 "Playing " + tool.rawValue,
                 PanelContent(tool: tool).environmentObject(s).frame(width: sz.width, height: sz.height)
-                    .padding(20).background(PreviewSky()))
+                    .padding(20).background(KnotchBackdrop()))
         }
         m.page = .clipboard
         try render(
             "Clipboard shelf",
             IslandView(model: m, p: s.player, timer: s.timer, sys: s.system).environmentObject(s).frame(
                 width: 882, height: 336, alignment: .top
-            ).background(PreviewSky()))
+            ).background(KnotchBackdrop()))
         try expect(
             NetworkMeter.rate(2400) == "2.4 KB/s" && NetworkMeter.rate(1_900_000) == "1.9 MB/s",
             "System monitor rate units")
@@ -288,7 +288,7 @@ import SwiftUI
             "System Page",
             CommandView(player: s.player, timer: s.timer, sys: s.system, systemPage: true).environmentObject(
                 s
-            ).frame(width: 342, height: 300).background(Glass()).knotchStyle().background(PreviewSky()))
+            ).frame(width: 342, height: 300).background(Glass()).knotchStyle().background(KnotchBackdrop()))
         if ProcessInfo.processInfo.environment["RENDER_MOTION"] == "1" { try exportMotion(out, s) }
         print("All checks finished")
     }

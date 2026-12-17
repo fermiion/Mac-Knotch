@@ -70,7 +70,7 @@ struct ActivityOverview: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             ZStack(alignment: .top) {
-                SkyBackdrop()
+                KnotchBackdrop()
                 let layout = ActivityLayout(s, model: model)
                 ActivityStrip(p: player, timer: timer, sys: sys, layout: layout, safe: model.safeWidth)
                     .frame(width: layout.width, height: 34)
@@ -82,7 +82,7 @@ struct ActivityOverview: View {
                             ? "Look at the top of your screen"
                             : active
                                 ? "Activity in progress"
-                                : player.source == "Auto" ? "Ready for playback" : player.application
+                                : player.source == "Auto" ? "Your music, up top" : player.application
                     )
                     .font(.system(size: 20, weight: .bold))
                     Text(detail).font(.system(size: 12, weight: .medium)).foregroundStyle(
@@ -90,7 +90,7 @@ struct ActivityOverview: View {
                     )
                     .lineLimit(2).multilineTextAlignment(.center)
                 }.shadow(color: .black.opacity(0.44), radius: 5, y: 1).padding(.top, 56).padding(
-                    .horizontal, 30)
+                    .horizontal, 84)
             }.frame(height: 138).clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
             HStack(spacing: 11) {
                 VStack(alignment: .leading, spacing: 12) {
@@ -106,7 +106,8 @@ struct ActivityOverview: View {
                     }
                     ProgressReader(clock: player.clock) { seconds in
                         Meter(
-                            value: player.duration > 0 ? seconds / player.duration : 0, tint: .white,
+                            value: player.duration > 0 ? seconds / player.duration : 0,
+                            tint: KnotchBackdrop.aqua,
                             height: 4)
                     }
                     HStack(spacing: 5) {
@@ -123,7 +124,10 @@ struct ActivityOverview: View {
                         }
                     }
                 }.padding(14).frame(maxWidth: .infinity).frame(height: 136).background(
-                    Color.black.opacity(0.7), in: RoundedRectangle(cornerRadius: 18))
+                    LinearGradient(
+                        colors: [KnotchBackdrop.aqua.opacity(0.11), .black.opacity(0.48)],
+                        startPoint: .topLeading, endPoint: .bottomTrailing),
+                    in: RoundedRectangle(cornerRadius: 18))
                 VStack(alignment: .leading, spacing: 10) {
                     HStack {
                         Image(systemName: "timer")
@@ -145,7 +149,9 @@ struct ActivityOverview: View {
                         ) { timer.reset(s.prefs.focusMinutes) }
                     }
                 }.foregroundStyle(Color.apricot).padding(14).frame(width: 166, height: 136).background(
-                    .black.opacity(0.7), in: RoundedRectangle(cornerRadius: 18))
+                    LinearGradient(
+                        colors: [Color.apricot.opacity(0.13), .black.opacity(0.48)], startPoint: .topLeading,
+                        endPoint: .bottomTrailing), in: RoundedRectangle(cornerRadius: 18))
             }
             PlaybackSettings(player: player)
             HStack(spacing: 8) {
@@ -176,6 +182,6 @@ struct ActivityOverview: View {
             return "Add a local audio file or switch to Auto to follow other apps."
         }
         if player.manual { return player.connection }
-        return "Play a song or video in an app that shares Now Playing with macOS."
+        return "Start playback in a supported app to see controls in the notch."
     }
 }

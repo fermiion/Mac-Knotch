@@ -51,10 +51,10 @@ extension IslandView {
             if alpha > 0.01 {
                 dock.opacity(alpha).scaleEffect(0.76 + 0.24 * alpha).offset(y: h + model.dockGap)
             }
-        }.frame(width: 882, height: 336, alignment: .top).background(PreviewSky()).knotchStyle()
+        }.frame(width: 882, height: 336, alignment: .top).background(KnotchBackdrop()).knotchStyle()
     }
 }
-typealias PreviewSky = SkyBackdrop
+
 struct SampleCover: View {
     var body: some View {
         ZStack {

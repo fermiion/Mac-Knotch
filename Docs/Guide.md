@@ -2,7 +2,7 @@
 
 ## Open and quit
 
-1. Quit the old app with Command-Q. Open **Mac-Knotch-2.1.1-arm64.dmg**, drag **Mac Knotch** onto **Applications** and choose **Replace** if asked. Eject the disk image. Open **Finder → Applications → Mac Knotch**. Only one installed copy is needed.
+1. Quit the old app with Command-Q. Open **Mac Knotch V1.dmg**, drag **Mac Knotch** onto **Applications** and choose **Replace** if asked. Eject the disk image. Open **Finder → Applications → Mac Knotch**. Only one installed copy is needed.
 2. The main window opens to **Live Activities**. Select **Test notch** for a six-second check at the top of each enabled display. Start a focus timer to try a continuing activity.
 3. Closing the window keeps the shelf and Dock icon available. Click the Dock icon or use **File → Open Mac Knotch** to get the window back. Click the small menu bar symbol to open Command Center. Right-click it for app commands.
 4. To stop the entire app, use **Quit Mac Knotch** in the sidebar, app menu or menu bar shortcut menu, or press **⌘Q** while the app is active.

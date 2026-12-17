@@ -112,7 +112,7 @@ struct ShelfEditor: View {
     }
     var livePreview: some View {
         ZStack {
-            SkyBackdrop()
+            KnotchBackdrop()
             IslandView(model: preview, p: s.player, timer: s.timer, sys: s.system, editor: true)
                 .allowsHitTesting(false)
                 .scaleEffect(0.87)

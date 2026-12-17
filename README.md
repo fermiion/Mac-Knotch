@@ -11,7 +11,7 @@ Control music, collect files and check live activities from the top of your Mac 
 
 ## Install
 
-Open the disk image attached to a release and drag **Mac Knotch** to **Applications**. Eject the disk image and open the app from Finder. To update, quit Mac Knotch first and choose **Replace** when copying the new version.
+[Download Mac Knotch V1.dmg](https://github.com/fermiion/Mac-Knotch/releases/latest). Open the disk image and drag **Mac Knotch** to **Applications**. Eject the disk image and open the app from Finder. To update, quit Mac Knotch first and choose **Replace** when copying the new version.
 
 The downloadable build is locally signed and has no Apple notarization. macOS may display a warning or block it. You can also build from source.
 

@@ -24,21 +24,27 @@ struct Art: View {
             if logo, let image = Artwork.logo {
                 Image(nsImage: image).resizable().interpolation(.high).aspectRatio(contentMode: .fit)
             } else {
-                let shape = RoundedRectangle(cornerRadius: size * 0.235, style: .continuous)
+                let shape = RoundedRectangle(cornerRadius: size * 0.32, style: .continuous)
                 ZStack {
                     shape.fill(
                         LinearGradient(
-                            colors: [Color(white: 0.18), Color(white: 0.045)],
+                            colors: [
+                                Color(red: 0.105, green: 0.13, blue: 0.19),
+                                Color(red: 0.045, green: 0.055, blue: 0.10),
+                            ],
                             startPoint: .top, endPoint: .bottom))
                     shape.fill(
                         LinearGradient(
-                            colors: [tool.tint.opacity(0.32), .clear],
+                            colors: [tool.tint.opacity(0.21), .clear],
                             startPoint: .topLeading, endPoint: .bottomTrailing))
-                    shape.strokeBorder(.white.opacity(0.16), lineWidth: max(0.5, size * 0.018))
+                    shape.strokeBorder(tool.tint.opacity(0.28), lineWidth: max(0.5, size * 0.018))
                     Image(systemName: symbol ?? tool.icon)
                         .resizable().scaledToFit()
                         .frame(width: size * 0.58, height: size * 0.54)
-                        .foregroundStyle(tool.tint)
+                        .foregroundStyle(
+                            LinearGradient(
+                                colors: [tool.tint, tool.tint.opacity(0.76)], startPoint: .top,
+                                endPoint: .bottom))
                 }
             }
         }.frame(width: size, height: size).shadow(

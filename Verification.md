@@ -1,6 +1,6 @@
-# Mac Knotch 2.1.1 verification
+# Mac Knotch 2.2.0 verification
 
-This build targets Apple Silicon on macOS 14 or later. All 72 automated checks passed on 17 December 2026, including six new registration checks. The suite rendered 52 offscreen views. AppKit opened the main window, accepted synthetic playback with the window closed, reopened the window and handled Command-Q in an isolated process.
+This build targets Apple Silicon on macOS 14 or later. All 72 automated checks passed on 17 December 2026, including six registration checks. The suite rendered 53 offscreen views, including the idle dashboard. AppKit opened the main window, accepted synthetic playback with the window closed, reopened the window and handled Command-Q in an isolated process.
 
 ## Packaging
 

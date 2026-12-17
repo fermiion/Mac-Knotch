@@ -57,7 +57,7 @@ struct SettingsView: View {
                         Text(
                             "Version "
                                 + (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString")
-                                    as? String ?? "2.1.1")
+                                    as? String ?? "2.2.0")
                         ).font(.caption).foregroundStyle(.secondary)
                     }
                 }.padding(.bottom, 25).padding(.leading, 8)
@@ -72,12 +72,18 @@ struct SettingsView: View {
                             Text(section.rawValue).lineLimit(1)
                             Spacer()
                         }.padding(.horizontal, 10).frame(height: 36).background(
-                            tab == section ? Color.white.opacity(0.125) : .clear,
+                            LinearGradient(
+                                colors: [
+                                    KnotchBackdrop.aqua.opacity(0.19), KnotchBackdrop.violet.opacity(0.12),
+                                ],
+                                startPoint: .leading, endPoint: .trailing
+                            )
+                            .opacity(tab == section ? 1 : 0),
                             in: RoundedRectangle(cornerRadius: 11))
                     }
                 }
                 Spacer()
-                Pill("Open shelf", "chevron.up") { s.route(.home) }
+                Pill("Open shelf", "chevron.up", tint: KnotchBackdrop.aqua) { s.route(.home) }
                 Button {
                     NSApp.terminate(nil)
                 } label: {
@@ -88,13 +94,17 @@ struct SettingsView: View {
                         Text("⌘Q").foregroundStyle(.secondary)
                     }.padding(.horizontal, 10).frame(height: 34).plate(10)
                 }.help("Quit Mac Knotch and close the shelf")
-            }.padding(15).padding(.vertical, 12).frame(width: 216).background(.black.opacity(0.18))
+            }.padding(15).padding(.vertical, 12).frame(width: 216).background(
+                Color(red: 0.046, green: 0.061, blue: 0.094))
             VStack(alignment: .leading, spacing: 18) {
                 HStack {
                     Text(tab.rawValue).font(.system(size: 23, weight: .bold))
                     Spacer()
                     if tab == .overview {
-                        Pill(s.trialUntil == nil ? "Test notch" : "Testing…", "waveform", tint: .sky) {
+                        Pill(
+                            s.trialUntil == nil ? "Test notch" : "Testing…", "waveform",
+                            tint: KnotchBackdrop.aqua
+                        ) {
                             s.previewActivity()
                         }
                     }

@@ -99,7 +99,7 @@ extension View {
     func surface(_ radius: CGFloat = 26) -> some View {
         background(
             LinearGradient(
-                colors: [Color(white: 0.125), .ink], startPoint: .topLeading, endPoint: .bottomTrailing)
+                colors: [Color(red: 0.095, green: 0.115, blue: 0.16), .ink], startPoint: .topLeading, endPoint: .bottomTrailing)
         )
         .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
         .overlay(

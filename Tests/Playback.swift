@@ -25,10 +25,11 @@ import SwiftUI
             to: out.appendingPathComponent(key + ".png"))
     }
     let island = IslandView(model: model, p: player, timer: s.timer, sys: s.system)
-        .frame(width: 882, height: 124, alignment: .top).clipped().background(PreviewSky())
+        .frame(width: 882, height: 124, alignment: .top).clipped().background(KnotchBackdrop())
     try verify(
         player.source == "Auto" && s.prefs.automaticMedia != false, "Automatic playback is on by default")
     try verify(Keys.reserved(12, 256) && Keys.reserved(13, 256), "Shortcuts reserve Command-Q and Command-W")
+    try render("Idle Dashboard", SettingsView().frame(width: 888, height: 650).surface(13))
     var packet: [String: Any] = [
         "title": "Afterglow", "artist": "Night Drive", "playing": true,
         "durationMicros": 235_000_000, "elapsedTimeMicros": 65_000_000,
