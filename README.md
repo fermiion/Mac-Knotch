@@ -2,9 +2,12 @@
 
 Control music, collect files and check live activities from the top of your Mac screen. Mac Knotch is a native SwiftUI and AppKit app for Apple Silicon running macOS 14 or later.
 
-![The shelf opens to Now Playing and switches between files, widgets and clipboard history](Docs/shelf.gif)
+[![Mac Knotch expanding on hover to show Timeless by The Weeknd and Playboi Carti with playback controls](Docs/hover.gif)](Docs/now-playing.png)
 
-The preview uses a sample track and test files. The live shelf appears over your desktop.
+<p align="center">
+  <a href="Docs/widgets.png"><img src="Docs/widgets.png" width="49%" alt="Widgets for music, calendar, audio, notes, Pomodoro and more"></a>
+  <a href="Docs/file-tray.png"><img src="Docs/file-tray.png" width="49%" alt="File Tray with a drop area, Add files and Paste controls"></a>
+</p>
 
 ## Install
 
