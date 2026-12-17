@@ -1,0 +1,47 @@
+# Mac Knotch
+
+Control music, collect files and check live activities from the top of your Mac screen. Mac Knotch is a native SwiftUI and AppKit app for Apple Silicon running macOS 14 or later.
+
+![The shelf opens to Now Playing and switches between files, widgets and clipboard history](Docs/shelf.gif)
+
+The preview uses a sample track and test files. The live shelf appears over your desktop.
+
+## Install
+
+Open the disk image attached to a release and drag **Mac Knotch** to **Applications**. Eject the disk image and open the app from Finder. To update, quit Mac Knotch first and choose **Replace** when copying the new version.
+
+The downloadable build is locally signed and has no Apple notarization. macOS may display a warning or block it. You can also build from source.
+
+## Try it
+
+- Play a song and hover at the top center of the screen. Use the playback controls, scrubber or audio output selector.
+- Drag files onto the shelf. Select a file and click the eye icon for Quick Look.
+- Open Widgets for Pomodoro, notes, calendar, system stats and other tools.
+- Close the main window to keep the shelf active. Press **⌘Q** to quit.
+
+See the [user guide](Docs/Guide.md) for shortcuts, privacy choices, supported features and limitations.
+
+## Build from source
+
+Use a Mac with Apple Silicon and the Xcode Command Line Tools. From the repository root, run
+
+    ./build.sh
+    open "build.noindex/Mac Knotch.app"
+
+The build compiles the bundled media adapter, copies the app icon and signs the app locally. No package download is required. The app icon is drawn by [Icon.swift](Artwork/Icon.swift). The widget and settings tiles use built-in macOS symbols.
+
+## Test
+
+Run the checks in a temporary library with simulated playback and export the preview frames.
+
+    CHECK_LIFECYCLE=1 RENDER_MOTION=1 ./build.sh test "$PWD/build.noindex/previews"
+
+The lifecycle check runs a separate process that opens the main window, closes and reopens it, and sends Command-Q. See [verification results](Verification.md) for the checks and their limitations.
+
+## Privacy and dependencies
+
+Clipboard history starts disabled. Optional tools request access to the resources they use. Automatic playback relies on a private macOS media interface that can change in future system updates.
+
+Mac Knotch includes [MediaRemote Adapter 0.9.1](Vendor/MediaRemoteAdapter/SOURCE.md) under the [BSD 3-Clause license](Vendor/MediaRemoteAdapter/LICENSE). The build includes a copy of that license in the app bundle.
+
+The shelf design takes inspiration from [Droppy](https://getdroppy.app/). Mac Knotch is an independent project.

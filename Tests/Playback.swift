@@ -1,0 +1,116 @@
+import AppKit
+import Combine
+import SwiftUI
+
+@MainActor func verifyPlayback(artwork: Data, root: URL, out: URL) throws {
+    let s = Store(root: root.appendingPathComponent("playback"))
+    let player = s.player
+    let now = Date()
+    func verify(_ condition: Bool, _ message: String) throws {
+        guard condition else { throw KnotchError.message(message) }
+        print("PASS · " + message)
+    }
+    let model = IslandState()
+    func layout() -> ActivityLayout { ActivityLayout(s, model: model) }
+    func render<V: View>(_ key: String, _ content: V) throws {
+        let host = NSHostingView(rootView: content.environmentObject(s))
+        host.frame = NSRect(origin: .zero, size: host.fittingSize)
+        host.layoutSubtreeIfNeeded()
+        guard let bitmap = host.bitmapImageRepForCachingDisplay(in: host.bounds) else {
+            throw KnotchError.message(key)
+        }
+        host.cacheDisplay(in: host.bounds, to: bitmap)
+        print(key, bitmap.size)
+        try bitmap.representation(using: .png, properties: [:])!.write(
+            to: out.appendingPathComponent(key + ".png"))
+    }
+    let island = IslandView(model: model, p: player, timer: s.timer, sys: s.system)
+        .frame(width: 882, height: 124, alignment: .top).clipped().background(PreviewSky())
+    try verify(
+        player.source == "Auto" && s.prefs.automaticMedia != false, "Automatic playback is on by default")
+    try verify(Keys.reserved(12, 256) && Keys.reserved(13, 256), "Shortcuts reserve Command-Q and Command-W")
+    var packet: [String: Any] = [
+        "title": "Afterglow", "artist": "Night Drive", "playing": true,
+        "durationMicros": 235_000_000, "elapsedTimeMicros": 65_000_000,
+        "timestampEpochMicros": Int((now.timeIntervalSince1970 - 2) * 1e6), "playbackRate": 1.0,
+        "artworkData": artwork.base64EncodedString(), "bundleIdentifier": "com.brave.Browser.helper",
+        "parentApplicationBundleIdentifier": "com.brave.Browser",
+    ]
+    var bytes = try JSONSerialization.data(withJSONObject: ["type": "data", "diff": false, "payload": packet])
+    bytes.append(10)
+    var lines = PlaybackLines()
+    var events = 0
+    for i in stride(from: 0, to: bytes.count, by: 381) {
+        lines.push(bytes.subdata(in: i..<min(bytes.count, i + 381))) { event in
+            events += 1
+            if let event { player.apply(event, now: now) }
+        }
+    }
+    try verify(
+        events == 1 && player.title == "Afterglow" && player.active && player.cover != nil
+            && player.sample?.bundle == "com.brave.Browser",
+        "Fragmented browser event, artwork and parent app")
+    try verify(
+        player.duration == 235 && abs(player.progress - 67) < 0.05 && layout().detailed,
+        "Elapsed time, duration and new-track banner")
+    let cover = player.cover
+    var redundant = 0
+    let observer = player.objectWillChange.sink { _ in redundant += 1 }
+    lines.push(bytes) { if let event = $0 { player.apply(event, now: now) } }
+    observer.cancel()
+    try verify(
+        cover === player.cover && redundant == 0,
+        "Duplicate player snapshots reuse artwork without republishing metadata")
+    try render("Song starting", island)
+    s.timer.toggle()
+    try verify(layout().primary == .song && layout().extras.contains(.timer), "Timer and song coexist")
+    try render("Live Activities", SettingsView().frame(width: 888, height: 650).surface(13))
+    try render("Song with timer", island)
+    player.banner = false
+    s.recording = true
+    try verify(
+        layout().extras.contains(.voice) && layout().extras.contains(.timer),
+        "Recording, music and timer fit together")
+    try render("Simultaneous activities", island)
+    s.recording = false
+    s.timer.reset(25)
+    player.tick(now: now.addingTimeInterval(4))
+    try verify(abs(player.progress - 71) < 0.05, "Playback advances between events")
+    packet["playing"] = false
+    packet["elapsedTimeMicros"] = 71_000_000
+    player.apply(PlaybackSample.decode(packet)!, now: now)
+    player.tick(now: now.addingTimeInterval(6))
+    try verify(
+        !player.active && player.pausedVisible && player.progress == 71,
+        "Pause freezes progress with brief visibility")
+    player.lost()
+    packet["playing"] = true
+    packet["title"] = "City Lights"
+    packet["artworkData"] = nil
+    player.apply(PlaybackSample.decode(packet)!)
+    try verify(
+        player.active && player.banner && player.title == "City Lights",
+        "Track change cancels an intervening clear")
+    player.clear()
+    try verify(
+        layout().primary == .quiet && player.cover == nil && player.duration == 0,
+        "Stopped playback clears the activity")
+    var clears = 0
+    lines.push(Data("invalid\n{\"type\":\"data\",\"payload\":{},\"diff\":false}\n".utf8)) {
+        if $0 == nil { clears += 1 }
+    }
+    try verify(clears == 1, "Malformed messages skipped and empty stream event recognized")
+    let sample = PlaybackSample.notification(
+        ["Player State": "Playing", "Name": "Ocean", "Duration": 204000], bundle: "com.spotify.client")
+    try verify(sample?.duration == 204 && sample?.playing == true, "Spotify fallback notification")
+    player.setAutomatic(false)
+    player.apply(sample!)
+    try verify(player.source == "Local" && player.sample == nil, "Disabling detection ignores media events")
+    s.trialUntil = Date().addingTimeInterval(6)
+    try verify(layout().primary == .test, "Notch test without any music")
+    try render("Notch test", island)
+    model.pill = true
+    model.safeWidth = 24
+    try render("Island test", island)
+    player.stop()
+}

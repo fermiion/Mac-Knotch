@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CADisableMinimumFrameDuration</key>
+	<true/>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>Mac Knotch</string>
+	<key>CFBundleExecutable</key>
+	<string>Mac Knotch</string>
+	<key>CFBundleIconFile</key>
+	<string>MacKnotch</string>
+	<key>CFBundleIdentifier</key>
+	<string>local.macknotch.desktop</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Mac Knotch</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>2.1.1</string>
+	<key>CFBundleVersion</key>
+	<string>5</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
+	<key>LSBackgroundOnly</key>
+	<false/>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>LSUIElement</key>
+	<false/>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Control Apple Music or Spotify when you explicitly select that player.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Show upcoming events on your calendar widget.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Show a live mirror preview when you open the Camera tool.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Record a voice memo in the file tray when you start recording.</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>Capture a region you select for your tray or text recognition.</string>
+	<key>NSServices</key>
+	<array>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict>
+				<key>default</key>
+				<string>Add to Mac Knotch Tray</string>
+			</dict>
+			<key>NSMessage</key>
+			<string>addToTray</string>
+			<key>NSPortName</key>
+			<string>Mac Knotch</string>
+			<key>NSSendFileTypes</key>
+			<array>
+				<string>public.item</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict>
+				<key>default</key>
+				<string>Add to Floating Mac Knotch Tray</string>
+			</dict>
+			<key>NSMessage</key>
+			<string>addToFloating</string>
+			<key>NSPortName</key>
+			<string>Mac Knotch</string>
+			<key>NSSendFileTypes</key>
+			<array>
+				<string>public.item</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>
