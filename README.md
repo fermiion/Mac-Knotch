@@ -2,7 +2,7 @@
 
 <p align="center">Control playback, collect files, and check live activities from the top of your Mac screen.</p>
 
-<img src="Resources/BannerIdle@2x.png" width="100%" alt="Mac Knotch’s orange ribbons and floating playback indicator">
+<img src="Docs/notch-v1.1.gif" width="100%" alt="Mac Knotch V1.1 opens to Now Playing, switches to File Tray, Widgets, and Clipboard, then closes.">
 
 <p align="center">
   <strong><a href="https://github.com/fermiion/Mac-Knotch/releases/download/v2.3.2/Mac.Notch.V1.1.dmg">Download V1.1 for Apple Silicon</a></strong>
@@ -31,7 +31,7 @@ Choose up to four widgets, then drag them into place. The preview updates as you
 
 </details>
 
-*Screenshots from V1.1 (app version 2.3.2) use sample media and files.*
+*The animation and screenshots show V1.1 (app version 2.3.2) with sample media and files.*
 
 ## Install
 
