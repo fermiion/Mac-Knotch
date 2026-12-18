@@ -5,12 +5,12 @@
 <img src="Docs/Mac%20Knotch%20V1.2.2/Preview.gif" width="100%" alt="Mac Knotch V1.2.2 opens to Now Playing, switches to File Tray, Widgets, and Clipboard, then closes.">
 
 <p align="center">
-  <strong><a href="https://github.com/fermiion/Mac-Knotch/releases/download/v2.4.2/Mac.Knotch.V1.2.2.dmg">Download V1.2.2 for Apple Silicon</a></strong>
+  <strong><a href="https://github.com/fermiion/Mac-Knotch/releases/download/v2.4.2/Mac.Knotch.V1.2.2.dmg">Download 2.4.2 for Apple Silicon</a></strong>
   · <a href="https://github.com/fermiion/Mac-Knotch/releases/tag/v2.4.2">Release notes</a>
   · <a href="Docs/Guide.md">User guide</a>
 </p>
 
-**New in V1.2.2** · The shelf hides when idle. Adjusting volume temporarily hides side badges, and buttons respond without a white flash. [Version history](Docs/Releases.md)
+**New in 2.4.2** · The shelf hides when idle. Adjusting volume temporarily hides side badges, and buttons respond without a white flash. [Version history](Docs/Releases.md)
 
 ## Inside Mac Knotch
 
@@ -47,7 +47,7 @@ Closing the main window keeps the shelf active. Press **⌘Q** to quit.
 
 The build is locally signed and has no Apple notarization. macOS may display a warning or block it. You can also build from source.
 
-[V1.2](https://github.com/fermiion/Mac-Knotch/releases/tag/v2.4.0) · [V1.1](https://github.com/fermiion/Mac-Knotch/releases/tag/v2.3.2) · [V1](https://github.com/fermiion/Mac-Knotch/releases/tag/v2.2.0) · [All releases](https://github.com/fermiion/Mac-Knotch/releases)
+[2.4.0](https://github.com/fermiion/Mac-Knotch/releases/tag/v2.4.0) · [2.3.2](https://github.com/fermiion/Mac-Knotch/releases/tag/v2.3.2) · [2.1.1](https://github.com/fermiion/Mac-Knotch/releases/tag/v2.1.1) · [All releases](https://github.com/fermiion/Mac-Knotch/releases)
 
 ## Build from source
 

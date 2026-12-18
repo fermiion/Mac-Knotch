@@ -2,15 +2,15 @@
 
 [Published installers](https://github.com/fermiion/Mac-Knotch/releases)
 
-## Mac Knotch V1.2.2 (2.4.2)
+## Mac Knotch 2.4.2
+
+Installer **Mac Knotch V1.2.2.dmg**
 
 Build 14 hides the shelf when idle. Pausing music hides its badge immediately, and files saved in the tray no longer keep the notch visible. Hover, click or drag to the top center to reopen it. [Verification results](Verification.md)
 
-## Mac Knotch V1.2.1 (2.4.1)
+This release also includes the changes from build 13. The compact volume control hides companion badges during adjustment. Shelf buttons respond to clicks without a white background.
 
-Build 13 keeps volume changes compact and hides companion badges during adjustment. Shelf buttons respond to clicks without a white background.
-
-## Mac Knotch V1.2 (2.4.0)
+## Mac Knotch 2.4.0
 
 Build 12 for Apple Silicon and macOS 14 or later. The installer is **Mac Knotch V1.2.dmg**. It is locally signed and has no Apple notarization.
 
@@ -26,7 +26,7 @@ Build 12 for Apple Silicon and macOS 14 or later. The installer is **Mac Knotch 
 
 SHA-256 `39f819199818ccc23c54446523ed4bd3a73a9720a668260328525a63087759f2`
 
-## Mac Knotch V1.1 (2.3.2)
+## Mac Knotch 2.3.2
 
 Mac Knotch V1.1 contains Mac Knotch 2.3.2 for Apple Silicon Macs running macOS 14 or later.
 
@@ -34,10 +34,12 @@ Mac Knotch V1.1 contains Mac Knotch 2.3.2 for Apple Silicon Macs running macOS 1
 - Buttons respond across their full area with a brief highlight and spring animation. Reduce Motion keeps the highlight.
 - The new orange icon and banner accompany a redesigned dashboard with Liquid Glass on macOS 26 and later. The notch keeps its black fade and frosted controls.
 
-[Mac Knotch V1 remains available here.](https://github.com/fermiion/Mac-Knotch/releases/tag/v2.2.0)
-
 Download **Mac Knotch V1.1.dmg**, drag Mac Knotch to Applications and eject the disk image. If you are updating an existing copy, quit the app first.
 
 This build is locally signed and has no Apple notarization. macOS may block opening it. Automatic playback uses a private macOS interface and depends on the active player.
 
 The SHA-256 checksum of the disk image is `e8d1e7ace3e9fd6e7c38bf8bbf079371e26cdf53528f9be76c7c35f46e8e9ede`.
+
+## Mac Knotch 2.1.1
+
+The [first release](https://github.com/fermiion/Mac-Knotch/releases/tag/v2.1.1) includes the compact Now Playing shelf, drag-and-drop file trays and customizable widgets.
