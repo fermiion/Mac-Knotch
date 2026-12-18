@@ -2,7 +2,7 @@
 
 <p align="center">Control playback, collect files, and check live activities from the top of your Mac screen.</p>
 
-<img src="Docs/Mac%20Knotch%20V1.2.2/Preview.gif" width="100%" alt="Mac Knotch 2.4.2 opens to Now Playing, switches to File Tray, Widgets, and Clipboard, then closes.">
+<img src="Docs/Mac%20Knotch%202.4.2/Preview.gif" width="100%" alt="Mac Knotch 2.4.2 opens to Now Playing, switches to File Tray, Widgets, and Clipboard, then closes.">
 
 <p align="center">
   <strong><a href="https://github.com/fermiion/Mac-Knotch/releases/download/v2.4.2/Mac-Knotch-2.4.2.dmg">Download 2.4.2 for Apple Silicon</a></strong>
@@ -18,18 +18,18 @@ Hover at the top center of the screen to pause a song, skip ahead, or switch aud
 
 | Now Playing | File Tray |
 | :---: | :---: |
-| [![Expanded player with track progress and playback controls](Docs/Mac%20Knotch%20V1.2.2/now-playing.png)](Docs/Mac%20Knotch%20V1.2.2/now-playing.png) | [![File Tray holding artwork, a color, a link, and a note](Docs/Mac%20Knotch%20V1.2.2/file-tray.png)](Docs/Mac%20Knotch%20V1.2.2/file-tray.png) |
+| [![Expanded player with track progress and playback controls](Docs/Mac%20Knotch%202.4.2/now-playing.png)](Docs/Mac%20Knotch%202.4.2/now-playing.png) | [![File Tray holding artwork, a color, a link, and a note](Docs/Mac%20Knotch%202.4.2/file-tray.png)](Docs/Mac%20Knotch%202.4.2/file-tray.png) |
 
 Open **Live Activities** to check which app is playing audio, start a focus timer, or choose what appears in the notch.
 
-[![Mac Knotch 2.4.2 dashboard with playback controls, a focus timer, and live activity settings](Docs/Mac%20Knotch%20V1.2.2/live-activities.png)](Docs/Mac%20Knotch%20V1.2.2/live-activities.png)
+[![Mac Knotch 2.4.2 dashboard with playback controls, a focus timer, and live activity settings](Docs/Mac%20Knotch%202.4.2/live-activities.png)](Docs/Mac%20Knotch%202.4.2/live-activities.png)
 
 <details>
 <summary><strong>Customize the shelf with Home widgets</strong></summary>
 
 Choose up to four widgets, then drag them into place. The preview updates as you edit.
 
-[![Widget gallery with a live shelf preview and choices including Now Playing, File Tray, Pomodoro, and Calendar](Docs/Mac%20Knotch%20V1.2.2/widget-gallery.png)](Docs/Mac%20Knotch%20V1.2.2/widget-gallery.png)
+[![Widget gallery with a live shelf preview and choices including Now Playing, File Tray, Pomodoro, and Calendar](Docs/Mac%20Knotch%202.4.2/widget-gallery.png)](Docs/Mac%20Knotch%202.4.2/widget-gallery.png)
 
 </details>
 

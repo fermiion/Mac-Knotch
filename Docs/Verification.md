@@ -10,7 +10,7 @@ The local disk image passed checksum verification. The decompressed filesystem m
 
 ## Desktop limitations
 
-The test session reported zero visible displays and Launch Services errors. In the V1.2 test, running the extracted app bundle with the render flag aborted in macOS application registration during NSApplication initialization. Its identical executable outside the bundle rendered the shelf at 782 × 332. This leaves normal Finder launch and Apps grid registration unverified. A desktop test should also cover Music, Spotify, browser playback, live recording, permission dialogs, clipboard switches, VoiceOver, sleep and wake, multiple displays, glass contrast and animation smoothness.
+The test session reported zero visible displays and Launch Services errors. In the 2.4.0 test, running the extracted app bundle with the render flag aborted in macOS application registration during NSApplication initialization. Its identical executable outside the bundle rendered the shelf at 782 × 332. This leaves normal Finder launch and Apps grid registration unverified. A desktop test should also cover Music, Spotify, browser playback, live recording, permission dialogs, clipboard switches, VoiceOver, sleep and wake, multiple displays, glass contrast and animation smoothness.
 
 ## Passed checks
 

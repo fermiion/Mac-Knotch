@@ -56,7 +56,9 @@ struct SettingsView: View {
                     Emblem(side: 37)
                     VStack(alignment: .leading) {
                         Text("Mac Knotch").font(.system(size: 18, weight: .bold)).lineLimit(1)
-                        Text(Release.display).font(.caption).foregroundStyle(.secondary)
+                        if let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String {
+                            Text("Version \(version)").font(.caption).foregroundStyle(.secondary)
+                        }
                     }
                 }.padding(.bottom, 25).padding(.leading, 8)
                 ForEach(SectionName.allCases, id: \.self) { section in
