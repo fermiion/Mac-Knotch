@@ -343,6 +343,8 @@ final class Archive {
     }
     @Published var clips: [Entry] = []
     @Published var notice: Notice?
+    @Published private(set) var volumeNotice: Notice?
+    private var volumeExpiry: DispatchWorkItem?
     @Published var busy = 0
     @Published var noticeError = ""
     @Published var currentNote: UUID?
@@ -427,11 +429,29 @@ final class Archive {
         currentNote = n.id
         route(.notes)
     }
-    func tell(_ icon: String, _ text: String, _ level: Double? = nil) {
-        let n = Notice(icon: icon, text: text, level: level)
+    func showVolume(_ value: Double, muted: Bool) {
+        guard prefs.hud else { return }
+        let level = muted ? 0 : max(0, min(1, value))
+        let icon = level == 0 ? "speaker.slash.fill"
+            : level < 0.34 ? "speaker.wave.1.fill"
+            : level < 0.67 ? "speaker.wave.2.fill" : "speaker.wave.3.fill"
+        let label = muted ? "Muted" : "Volume \(Int((level * 100).rounded()))%"
+        volumeNotice = Notice(icon: icon, text: label, level: level)
+        volumeExpiry?.cancel()
+        let work = DispatchWorkItem { [weak self] in self?.dismissVolume() }
+        volumeExpiry = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.95, execute: work)
+    }
+    func dismissVolume() {
+        volumeExpiry?.cancel()
+        volumeExpiry = nil
+        volumeNotice = nil
+    }
+    func tell(_ icon: String, _ text: String) {
+        let n = Notice(icon: icon, text: text)
         notice = n
 
-        DispatchQueue.main.asyncAfter(deadline: .now() + (level == nil ? 2.3 : 1.4)) { [weak self] in
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2.3) { [weak self] in
             if self?.notice?.id == n.id { self?.notice = nil }
         }
     }

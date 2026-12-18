@@ -2,9 +2,9 @@ import AppKit
 import SwiftUI
 
 enum Release {
-    static let label = Bundle.main.object(forInfoDictionaryKey: "MacKnotchRelease") as? String ?? "V1.2"
+    static let label = Bundle.main.object(forInfoDictionaryKey: "MacKnotchRelease") as? String ?? "V1.2.2"
     static let version =
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "2.4.0"
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "2.4.2"
     static let display = "\(label) (\(version))"
 }
 

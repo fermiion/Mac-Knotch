@@ -12,7 +12,7 @@ function chunk(type, payload) {
 }
 
 async function build() {
-    const source = path.join(__dirname, 'Mac_Knotch_3D_Subtle_Glow.svg')
+    const source = path.join(__dirname, 'Mac Knotch Icon.svg')
     const png = await sharp(source).png().toBuffer()
     const icons = []
     for (const [size, standard, retina] of [

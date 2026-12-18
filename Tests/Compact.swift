@@ -62,11 +62,17 @@ import Combine
             && !model.containsExpanded(x: 130, depth: depth + 18, compact: true)
             && !model.containsExpanded(x: 0, depth: depth + 50, compact: true),
         "Page controls stay reachable and clicks pass through beside and below them")
-    let idle = ActivityLayout(clean, model: model)
+    model.over = true
+    try check(ActivityLayout(clean, model: model).width == 0,
+        "No blank bar during idle hover delay")
+    model.over = false
+    clean.trialUntil = Date().addingTimeInterval(6)
+    let activeLayout = ActivityLayout(clean, model: model)
     model.over = true
     try check(
-        ActivityLayout(clean, model: model).width - idle.width == 4 && model.hoverLift == 1,
-        "Smaller hover expansion")
+        ActivityLayout(clean, model: model).width - activeLayout.width == 4 && model.hoverLift == 1,
+        "Smaller hover expansion for visible activities")
+    clean.trialUntil = nil
     model.pill = true
     try check(
         model.span(for: .home) == 348 && model.containsExpanded(x: 160, depth: 60, compact: true),

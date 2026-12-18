@@ -1,8 +1,8 @@
-<h1 align="center"><img src="Docs/logo.png" width="64" align="middle" alt=""> Mac Knotch</h1>
+<h1 align="center"><img src="Artwork/Mac%20Knotch%20Logo.png" width="64" align="middle" alt=""> Mac Knotch</h1>
 
 <p align="center">Control playback, collect files, and check live activities from the top of your Mac screen.</p>
 
-<img src="Docs/notch-v1.2.gif" width="100%" alt="Mac Knotch V1.2 opens to Now Playing, switches to File Tray, Widgets, and Clipboard, then closes.">
+<img src="Docs/Mac%20Knotch%20V1.2.2/Preview.gif" width="100%" alt="Mac Knotch V1.2.2 opens to Now Playing, switches to File Tray, Widgets, and Clipboard, then closes.">
 
 <p align="center">
   <strong><a href="https://github.com/fermiion/Mac-Knotch/releases/download/v2.4.0/Mac.Knotch.V1.2.dmg">Download V1.2 for Apple Silicon</a></strong>
@@ -10,30 +10,30 @@
   · <a href="Docs/Guide.md">User guide</a>
 </p>
 
-**New in V1.2** · Rapid playback clicks wait for confirmation, parallel exports keep separate files, and the compact dashboard keeps shortcuts and playback settings in view. [See all changes](Docs/Release.md)
+**Source version · Mac Knotch V1.2.2** (2.4.2, build 14) hides the shelf when idle and uses a compact volume display. [Build from source](#build-from-source) for these changes. The latest published installer is **V1.2** (2.4.0). [Version history](Docs/Releases.md)
 
 ## Inside Mac Knotch
 
-Hover over the notch to pause a song, skip ahead, or switch audio outputs. Drag files onto the shelf to keep them handy while you move between apps.
+Hover at the top center of the screen to pause a song, skip ahead, or switch audio outputs. Drag files onto the shelf to keep them handy while you move between apps.
 
 | Now Playing | File Tray |
 | :---: | :---: |
-| [![Expanded player with track progress and playback controls](Docs/screenshots/now-playing.png)](Docs/screenshots/now-playing.png) | [![File Tray holding artwork, a color, a link, and a note](Docs/screenshots/file-tray.png)](Docs/screenshots/file-tray.png) |
+| [![Expanded player with track progress and playback controls](Docs/Mac%20Knotch%20V1.2.2/now-playing.png)](Docs/Mac%20Knotch%20V1.2.2/now-playing.png) | [![File Tray holding artwork, a color, a link, and a note](Docs/Mac%20Knotch%20V1.2.2/file-tray.png)](Docs/Mac%20Knotch%20V1.2.2/file-tray.png) |
 
 Open **Live Activities** to check which app is playing audio, start a focus timer, or choose what appears in the notch.
 
-[![Mac Knotch 2.4.0 dashboard with playback controls, a focus timer, and live activity settings](Docs/screenshots/live-activities.png)](Docs/screenshots/live-activities.png)
+[![Mac Knotch V1.2.2 dashboard with playback controls, a focus timer, and live activity settings](Docs/Mac%20Knotch%20V1.2.2/live-activities.png)](Docs/Mac%20Knotch%20V1.2.2/live-activities.png)
 
 <details>
 <summary><strong>Customize the shelf with Home widgets</strong></summary>
 
 Choose up to four widgets, then drag them into place. The preview updates as you edit.
 
-[![Widget gallery with a live shelf preview and choices including Now Playing, File Tray, Pomodoro, and Calendar](Docs/screenshots/widget-gallery.png)](Docs/screenshots/widget-gallery.png)
+[![Widget gallery with a live shelf preview and choices including Now Playing, File Tray, Pomodoro, and Calendar](Docs/Mac%20Knotch%20V1.2.2/widget-gallery.png)](Docs/Mac%20Knotch%20V1.2.2/widget-gallery.png)
 
 </details>
 
-*The animation and screenshots show Mac Knotch V1.2 (2.4.0) with sample media and files.*
+*The animation and screenshots show Mac Knotch V1.2.2 (2.4.2) with sample media and files.*
 
 ## Install
 
@@ -56,7 +56,7 @@ Use a Mac with Apple Silicon and the Xcode Command Line Tools. From the reposito
     ./build.sh
     open "build.noindex/Mac Knotch.app"
 
-The build compiles the bundled media adapter, copies the app icon and signs the app locally. No package download is required. The [original SVG](Artwork/Mac_Knotch_3D_Subtle_Glow.svg) supplies the app and menu bar icons. To regenerate the bundled icon with Node.js and sharp installed, run `node Artwork/build-icon.cjs`. The [orange banner](Artwork/Mac_Knotch_Orange_Liquid_Banner.svg) has idle and live versions. Regenerate both with `node Artwork/build-banner.cjs` using the same tools. The widget and settings tiles use built-in macOS symbols.
+The build compiles the bundled media adapter, copies the app icon and signs the app locally. No package download is required. The [original SVG](Artwork/Mac%20Knotch%20Icon.svg) supplies the app and menu bar icons. To regenerate the bundled icon with Node.js and sharp installed, run `node Artwork/build-icon.cjs`. The [orange banner](Artwork/Mac%20Knotch%20Banner.svg) has idle and live versions. Regenerate both with `node Artwork/build-banner.cjs` using the same tools. The widget and settings tiles use built-in macOS symbols.
 
 ## Test
 
@@ -64,7 +64,7 @@ Run the checks in a temporary library with simulated playback and export the pre
 
     CHECK_LIFECYCLE=1 RENDER_MOTION=1 ./build.sh test "$PWD/build.noindex/previews"
 
-The lifecycle check runs a separate process that opens the main window, closes and reopens it, and sends Command-Q. See [verification results](Verification.md) for the checks and their limitations.
+The lifecycle check runs a separate process that opens the main window, closes and reopens it, and sends Command-Q. See [verification results](Docs/Verification.md) for the checks and their limitations.
 
 ## Privacy and dependencies
 

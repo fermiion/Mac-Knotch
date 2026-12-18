@@ -187,11 +187,7 @@ struct MetricsSubscription: ViewModifier {
                 if self.counter % 180 == 0 && store.prefs.calendars { self.refreshEvents() }
                 if let (v, m) = Output.read() {
                     if abs(self.volume - v) > 0.001 || self.muted != m {
-                        if self.volume >= 0 && store.prefs.hud {
-                            store.tell(
-                                m || v < 0.01 ? "speaker.slash.fill" : "speaker.wave.2.fill",
-                                m ? "Muted" : "\(Int((v*100).rounded()))%", m ? 0 : v)
-                        }
+                        if self.volume >= 0 { store.showVolume(v, muted: m) }
                         self.volume = v
                         self.muted = m
                     }

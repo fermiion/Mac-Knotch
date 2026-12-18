@@ -58,7 +58,6 @@ struct ProgressReader<Content: View>: View {
     @Published var application = "Now Playing"
     @Published var connection = "Waiting for playback"
     @Published var banner = false
-    @Published var pausedVisible = false
     var audio: AVAudioPlayer?
     var timer: Timer?
     var autoEnabled = true
@@ -67,7 +66,6 @@ struct ProgressReader<Content: View>: View {
     var failure: (String) -> Void = { _ in }
     var observers = [(NotificationCenter, NSObjectProtocol)]()
     var expiry: DispatchWorkItem?
-    var pauseExpiry: DispatchWorkItem?
     var clearJob: DispatchWorkItem?
     var lastFeed = Date.distantPast
     var lastCheck = Date.distantPast
@@ -118,7 +116,7 @@ struct ProgressReader<Content: View>: View {
         let line = low > 0 ? lyrics[low - 1].text : ""
         if line != currentLine { currentLine = line }
     }
-    var visible: Bool { active || pausedVisible }
+    var visible: Bool { active }
     var manual: Bool { source == "Music" || source == "Spotify" }
 
     func start(automatic: Bool) {
@@ -221,7 +219,6 @@ struct ProgressReader<Content: View>: View {
     func cancelPending() {
         cancelTransport()
         expiry?.cancel()
-        pauseExpiry?.cancel()
         clearJob?.cancel()
         clearJob = nil
         if let task = manualTask, task.isRunning { task.terminate() }
@@ -260,14 +257,9 @@ struct ProgressReader<Content: View>: View {
         expiry = job
         DispatchQueue.main.asyncAfter(deadline: .now() + 3.2, execute: job)
     }
-    func pauseGrace() {
+    func hideSongBanner() {
         expiry?.cancel()
         banner = false
-        pauseExpiry?.cancel()
-        pausedVisible = true
-        let task = DispatchWorkItem { [weak self] in self?.pausedVisible = false }
-        pauseExpiry = task
-        DispatchQueue.main.asyncAfter(deadline: .now() + 8, execute: task)
     }
     func lost() {
         if clearJob != nil { return }
@@ -283,7 +275,6 @@ struct ProgressReader<Content: View>: View {
     }
     func clear() {
         cancelTransport()
-        pauseExpiry?.cancel()
         expiry?.cancel()
         sample = nil
         title = "Not playing"
@@ -291,7 +282,6 @@ struct ProgressReader<Content: View>: View {
         application = manual ? source : source == "Local" ? "Local audio" : "Now Playing"
         active = false
         banner = false
-        pausedVisible = false
         progress = 0
         duration = 0
         cover = nil
@@ -326,11 +316,9 @@ struct ProgressReader<Content: View>: View {
         let status = (active ? "Playing · " : "Paused · ") + application
         if status != connection { connection = status }
         if active {
-            pauseExpiry?.cancel()
-            if pausedVisible { pausedVisible = false }
             if different || !wasPlaying { changed() }
         } else if wasPlaying {
-            pauseGrace()
+            hideSongBanner()
         }
         confirmTransport(changedTrack: hadTrack && different)
     }
@@ -404,7 +392,7 @@ struct ProgressReader<Content: View>: View {
             if autoEnabled {
                 select("Auto")
             } else {
-                pauseGrace()
+                hideSongBanner()
                 connection = "Local queue finished"
             }
         }
@@ -477,7 +465,7 @@ struct ProgressReader<Content: View>: View {
         }
         active = audio.isPlaying
         connection = active ? "Playing · Local audio" : "Paused · Local audio"
-        if active { changed() } else { pauseGrace() }
+        if active { changed() } else { hideSongBanner() }
     }
     func skip(_ direction: Int) {
         if source == "Auto" {

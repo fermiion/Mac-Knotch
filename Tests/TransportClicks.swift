@@ -11,7 +11,7 @@ import SwiftUI
         done(true)
     }
     let panel = Panel(size: CGSize(width: 315, height: 100), tool: nil)
-    let view = MediaStrip(p: player, width: 315, compact: true).environmentObject(store).knotchStyle()
+    let view = MediaStrip(p: player, width: 315, compact: true).environmentObject(store).knotchStyle().environment(\.shelfControls, true).background(Color.black)
     let host = panel.install(view)
     panel.orderFrontRegardless()
     host.layoutSubtreeIfNeeded()
@@ -24,7 +24,18 @@ import SwiftUI
                 context: nil, eventNumber: 1, clickCount: 1, pressure: 1)!
         }
         let up = event(.leftMouseUp)
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.06) { panel.sendEvent(up) }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) {
+            if let rep = host.bitmapImageRepForCachingDisplay(in: host.bounds) {
+                host.cacheDisplay(in: host.bounds, to: rep)
+                let x = rep.pixelsWide * 140 / 315
+                let y = rep.pixelsHigh * 16 / 100
+                guard let color = rep.colorAt(x: x, y: y)?.usingColorSpace(.sRGB), color.redComponent < 0.06 else {
+                    print("FAIL · Unexpected light background on pressed transport")
+                    exit(1)
+                }
+            } else { exit(1) }
+            panel.sendEvent(up)
+        }
         panel.sendEvent(event(.leftMouseDown))
     }
     for (idx, point) in points.enumerated() {

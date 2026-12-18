@@ -1,11 +1,19 @@
 import AppKit
 import SwiftUI
 
+private struct ShelfControls: EnvironmentKey {
+    static let defaultValue = false
+}
+
 private struct ReducedPressMotion: EnvironmentKey {
     static let defaultValue = false
 }
 
 extension EnvironmentValues {
+    var shelfControls: Bool {
+        get { self[ShelfControls.self] }
+        set { self[ShelfControls.self] = newValue }
+    }
     var reducedPressMotion: Bool {
         get { self[ReducedPressMotion.self] }
         set { self[ReducedPressMotion.self] = newValue }
@@ -13,16 +21,20 @@ extension EnvironmentValues {
 }
 
 struct Press: ButtonStyle {
+    @Environment(\.shelfControls) private var shelf
     @Environment(\.accessibilityReduceMotion) private var reduce
     @Environment(\.reducedPressMotion) private var appReduce
     func makeBody(configuration: Configuration) -> some View {
         let down = configuration.isPressed
         let still = reduce || appReduce
         return configuration.label
+            .opacity(shelf && down ? 0.62 : 1)
             .overlay {
-                RoundedRectangle(cornerRadius: 11, style: .continuous)
-                    .fill(.white.opacity(down ? 0.14 : 0))
-                    .allowsHitTesting(false)
+                if !shelf {
+                    RoundedRectangle(cornerRadius: 11, style: .continuous)
+                        .fill(.white.opacity(down ? 0.14 : 0))
+                        .allowsHitTesting(false)
+                }
             }
             .scaleEffect(down && !still ? 0.90 : 1)
             .animation(
@@ -37,6 +49,7 @@ struct Press: ButtonStyle {
     }
 }
 struct Glyph: View {
+    @Environment(\.shelfControls) private var shelf
     let icon: String
     let hint: String
     var color: Color
@@ -59,7 +72,7 @@ struct Glyph: View {
         Button(action: action) {
             Image(systemName: icon).font(.system(size: size * 0.45, weight: .semibold))
                 .foregroundStyle(color).frame(width: size, height: size)
-                .background(hover ? .white.opacity(0.18) : bg, in: Circle())
+                .background(hover && !shelf ? .white.opacity(0.18) : bg, in: Circle())
                 .contentShape(Rectangle())
         }.buttonStyle(Press()).help(hint).accessibilityLabel(hint)
             .onHover { hover = $0 }.animation(.easeOut(duration: 0.13), value: hover)

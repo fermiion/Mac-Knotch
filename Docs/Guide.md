@@ -1,8 +1,8 @@
-# Mac Knotch user guide
+# Mac Knotch V1.2.2 user guide
 
 ## Open and quit
 
-1. Quit the old app with Command-Q. Open **Mac Knotch V1.2.dmg**, drag **Mac Knotch** onto **Applications** and choose **Replace** if asked. Eject the disk image. Open **Finder → Applications → Mac Knotch**. Only one installed copy is needed.
+1. Quit the old app with Command-Q. Open the downloaded Mac Knotch disk image, drag **Mac Knotch** onto **Applications** and choose **Replace** if asked. Eject the disk image. Open **Finder → Applications → Mac Knotch**. Only one installed copy is needed.
 2. The main window opens to **Live Activities**. Select **Test notch** for a six-second check at the top of each enabled display. Start a focus timer to try a continuing activity.
 3. Closing the window keeps the shelf and Dock icon available. Click the Dock icon or use **File → Open Mac Knotch** to get the window back. Click the small menu bar symbol to open Command Center. Right-click it for app commands.
 4. To stop the entire app, use **Quit Mac Knotch** in the sidebar, app menu or menu bar shortcut menu, or press **⌘Q** while the app is active. If screen recording is in progress, quit waits for the recorder. If it takes more than ten seconds, the app stays open. Stop recording from the menu bar and quit again.
@@ -17,7 +17,7 @@ On the first launch of an installed build from Applications, Mac Knotch asks mac
 
 ## Playback
 
-**Follow Mac playback** starts enabled. Play a song or video in an app that publishes to macOS Now Playing. A track change shows a short title banner, then the small artwork and animated bars. A paused track stays in the notch for eight seconds. The bars indicate playback state and do not measure the sound. Recording and timer badges can appear beside the player.
+**Follow Mac playback** starts enabled. Play a song or video in an app that publishes to macOS Now Playing. A track change shows a short title banner, then the small artwork and animated bars. Pausing hides the song badge immediately. When no activity is running, the shelf disappears even if the tray contains files. Hover, click or drag files to the camera cutout or the top center edge to open it again. The bars indicate playback state and do not measure the sound. Recording and timer badges can appear beside the player.
 
 If the shelf is expanded, click its Home button to collapse it. If another source is selected, click **Use Auto** in Live Activities. **Reconnect** restarts detection. When you click twice quickly, the player waits for confirmation before applying the second change. Check that macOS itself shows the track in Now Playing. The app cannot show a browser tab or player that supplies no playback information.
 

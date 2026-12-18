@@ -74,6 +74,25 @@ import SwiftUI
         player.source == "Auto" && s.prefs.automaticMedia != false, "Automatic playback is on by default")
     try verify(Keys.reserved(12, 256) && Keys.reserved(13, 256), "Shortcuts reserve Command-Q and Command-W")
     try render("Idle Dashboard", SettingsView().frame(width: 888, height: 650).surface(13))
+    try verify(layout().primary == .quiet && layout().width == 0 && layout().extraWidth == 0,
+        "Idle shelf reserves no visible space")
+    try render("Idle hidden", island)
+    model.pill = true
+    try verify(model.containsIdle(x: 0, depth: 1) && !model.containsIdle(x: 0, depth: 10),
+        "Idle pill only activates at the top edge")
+    try render("Idle pill hidden", island)
+    model.pill = false
+    model.cutoutSize = CGSize(width: 164, height: 32)
+    try verify(model.containsIdle(x: 80, depth: 31) && !model.containsIdle(x: 84, depth: 20),
+        "Idle pointer target stays within the physical cutout")
+    s.add([.text("Saved")], to: s.main)
+    try verify(layout().primary == .quiet && s.tray(s.main).items.count == 1,
+        "Stored tray items remain accessible without a persistent badge")
+    s.showVolume(0.4, muted: false)
+    try verify(layout().showingVolume, "Volume wakes the hidden shelf")
+    s.dismissVolume()
+    try verify(layout().width == 0, "Volume dismissal returns to hidden idle")
+    s.change(s.main) { $0.items.removeAll() }
     let oldGlass = s.prefs.solidGlass
     s.prefs.solidGlass = true
     try render("Solid Dashboard", SettingsView().frame(width: 760, height: 570).surface(13))
@@ -121,6 +140,27 @@ import SwiftUI
         layout().extras.contains(.voice) && layout().extras.contains(.timer),
         "Recording, music and timer fit together")
     try render("Simultaneous activities", island)
+    let previous = layout()
+    s.showVolume(0.63, muted: false)
+    try verify(layout().showingVolume && layout().width == model.safeWidth + 108
+        && layout().extras.isEmpty && layout().extraWidth == 0,
+        "Compact volume hides every companion and its hit area")
+    try render("Volume", island)
+    s.showVolume(0.9, muted: true)
+    try verify(s.volumeNotice?.level == 0 && layout().extras.isEmpty, "Mute keeps the volume display exclusive")
+    try render("Muted", island)
+    s.dismissVolume()
+    try verify(layout() == previous, "Music, timer and recording return after volume changes")
+    s.tell("capslock.fill", "Caps Lock on")
+    let alert = layout()
+    s.showVolume(1, muted: false)
+    s.dismissVolume()
+    try verify(layout() == alert && !alert.extras.isEmpty, "Other alerts retain normal companion behavior")
+    s.notice = nil
+    s.prefs.hud = false
+    s.showVolume(0.5, muted: false)
+    try verify(layout() == previous, "Disabled volume alerts leave playback alone")
+    s.prefs.hud = true
     s.recording = false
     s.timer.reset(25)
     player.tick(now: now.addingTimeInterval(4))
@@ -130,8 +170,8 @@ import SwiftUI
     player.apply(PlaybackSample.decode(packet)!, now: now)
     player.tick(now: now.addingTimeInterval(6))
     try verify(
-        !player.active && player.pausedVisible && player.progress == 71,
-        "Pause freezes progress with brief visibility")
+        !player.active && layout().primary == .quiet && player.progress == 71,
+        "Pause hides the idle notch and preserves position")
     player.lost()
     packet["playing"] = true
     packet["title"] = "City Lights"

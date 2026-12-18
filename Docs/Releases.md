@@ -1,4 +1,16 @@
-# Mac Knotch V1.2 (2.4.0)
+# Mac Knotch version history
+
+[Published installers](https://github.com/fermiion/Mac-Knotch/releases)
+
+## Mac Knotch V1.2.2 (2.4.2)
+
+Build 14 hides the shelf when idle. Pausing music hides its badge immediately, and files saved in the tray no longer keep the notch visible. Hover, click or drag to the top center to reopen it. [Verification results](Verification.md)
+
+## Mac Knotch V1.2.1 (2.4.1)
+
+Build 13 keeps volume changes compact and hides companion badges during adjustment. Shelf buttons respond to clicks without a white background.
+
+## Mac Knotch V1.2 (2.4.0)
 
 Build 12 for Apple Silicon and macOS 14 or later. The installer is **Mac Knotch V1.2.dmg**. It is locally signed and has no Apple notarization.
 
@@ -8,15 +20,15 @@ Build 12 for Apple Silicon and macOS 14 or later. The installer is **Mac Knotch 
 - Quit waits for screen recording to finish. Pomodoro reset preserves the current mode. Tray names stay distinct after a deletion and the calculator rejects split numbers.
 - The compact dashboard fits all playback settings and shortcuts. The gallery signals more widgets below. The shelf respects increased contrast and reduced transparency.
 
-**Testing** · 102 automated checks passed. The packaged app’s render check stopped during macOS registration in a session with no visible displays. Finder launch and real media playback still need desktop verification. [Full test results](../Verification.md)
+**Testing** · 102 automated checks passed. The packaged app’s render check stopped during macOS registration in a session with no visible displays. Finder launch and real media playback still need desktop verification. [Full test results](https://github.com/fermiion/Mac-Knotch/blob/v2.4.0/Verification.md)
 
 **Install** · Quit Mac Knotch, open the disk image and drag the app to Applications. Choose Replace to update, eject the disk image and open Mac Knotch from Applications.
 
 SHA-256 `39f819199818ccc23c54446523ed4bd3a73a9720a668260328525a63087759f2`
 
-## Previous release
+## Mac Knotch V1.1 (2.3.2)
 
-Mac Notch V1.1 contains Mac Knotch 2.3.2 for Apple Silicon Macs running macOS 14 or later.
+Mac Knotch V1.1 contains Mac Knotch 2.3.2 for Apple Silicon Macs running macOS 14 or later.
 
 - Play and pause now use the commands the player supports. Reconnecting no longer drops the first click.
 - Buttons respond across their full area with a brief highlight and spring animation. Reduce Motion keeps the highlight.
@@ -24,7 +36,7 @@ Mac Notch V1.1 contains Mac Knotch 2.3.2 for Apple Silicon Macs running macOS 14
 
 [Mac Knotch V1 remains available here.](https://github.com/fermiion/Mac-Knotch/releases/tag/v2.2.0)
 
-Download **Mac Notch V1.1.dmg**, drag Mac Knotch to Applications and eject the disk image. If you are updating an existing copy, quit the app first.
+Download **Mac Knotch V1.1.dmg**, drag Mac Knotch to Applications and eject the disk image. If you are updating an existing copy, quit the app first.
 
 This build is locally signed and has no Apple notarization. macOS may block opening it. Automatic playback uses a private macOS interface and depends on the active player.
 

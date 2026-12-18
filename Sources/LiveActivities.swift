@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum ActivityKind: String, Identifiable {
-    case test, notice, song, timer, voice, screen, power, transfer, tray, quiet
+    case test, notice, song, timer, voice, screen, power, transfer, quiet
     var id: Self { self }
     var label: String {
         switch self {
@@ -13,7 +13,6 @@ enum ActivityKind: String, Identifiable {
         case .screen: "Screen recording"
         case .power: "Charging"
         case .transfer: "File activity"
-        case .tray: "File Tray"
         case .quiet: "Open shelf"
         }
     }
@@ -26,8 +25,18 @@ struct ActivityLayout: Equatable {
     var extras: [ActivityKind]
     var width: CGFloat
     var detailed: Bool
+    var showingVolume: Bool
     var extraWidth: CGFloat { CGFloat(extras.count) * 86 }
     @MainActor init(_ s: Store, model: IslandState) {
+        // The volume display owns both sides of the cutout, including hit testing.
+        showingVolume = s.volumeNotice != nil
+        if showingVolume {
+            primary = .notice
+            detailed = false
+            width = min(model.width, model.safeWidth + 108)
+            extras = []
+            return
+        }
         var active = [ActivityKind]()
         if s.trialUntil != nil { active.append(.test) }
         if s.notice != nil { active.append(.notice) }
@@ -39,7 +48,6 @@ struct ActivityLayout: Equatable {
         if s.prefs.showPowerActivity == true && s.system.plugged && s.system.charge >= 0 {
             active.append(.power)
         }
-        if active.isEmpty && !s.data.trays[0].items.isEmpty { active.append(.tray) }
         primary = active.first ?? .quiet
         detailed = primary == .song && s.player.banner && s.prefs.showSongBanner != false
         let add: CGFloat
@@ -49,7 +57,10 @@ struct ActivityLayout: Equatable {
         case .song: add = detailed ? 300 : 88
         case .timer, .voice, .screen: add = 132
         case .power, .transfer: add = 114
-        default: add = 88
+        case .quiet:
+            width = 0
+            extras = []
+            return
         }
         width = min(model.width, model.safeWidth + add + (model.over ? 4 : 0))
         let capacity = max(0, Int((model.width - width + 32) / 172))
@@ -64,6 +75,7 @@ struct ActivityStrip: View {
     @ObservedObject var sys: SystemInfo
     let layout: ActivityLayout
     let safe: CGFloat
+    var notice: Notice? { layout.showingVolume ? s.volumeNotice : s.notice }
     var stampText: String { stamp(Double(timer.left)) }
     var body: some View {
         HStack(spacing: 0) {
@@ -72,7 +84,7 @@ struct ActivityStrip: View {
             right.frame(maxWidth: .infinity)
         }.padding(.horizontal, 10).lineLimit(1).contentShape(Rectangle())
             .animation(s.quick, value: layout.primary).animation(s.quick, value: layout.detailed)
-            .accessibilityElement(children: .combine).accessibilityLabel(layout.primary.label)
+            .accessibilityElement(children: .combine).accessibilityLabel(layout.primary == .notice ? notice?.text ?? "Alert" : layout.primary.label)
     }
     @ViewBuilder var left: some View {
         switch layout.primary {
@@ -82,7 +94,9 @@ struct ActivityStrip: View {
                 Text("Mac Knotch").font(.system(size: 12, weight: .bold))
             }
         case .notice:
-            Image(systemName: s.notice?.icon ?? "checkmark").font(.system(size: 15, weight: .semibold))
+            Image(systemName: notice?.icon ?? "checkmark")
+                .font(.system(size: layout.showingVolume ? 13 : 15, weight: .medium))
+                .contentTransition(s.reduce ? .identity : .symbolEffect(.replace))
         case .song:
             HStack(spacing: 8) {
                 Album(player: p, size: 22).id(p.title).transition(
@@ -104,10 +118,12 @@ struct ActivityStrip: View {
             Label("Notch test", systemImage: "checkmark.circle.fill").foregroundStyle(Color.sea).font(
                 .system(size: 12, weight: .bold))
         case .notice:
-            if let level = s.notice?.level {
-                Meter(value: level, tint: .white, height: 5).frame(width: 86)
+            if let level = notice?.level {
+                Meter(value: level, tint: .white.opacity(0.94), height: 4)
+                    .frame(width: 40)
+                    .animation(s.reduce ? nil : .easeOut(duration: 0.13), value: level)
             } else {
-                Text(s.notice?.text ?? "").font(.caption.bold()).minimumScaleFactor(0.82)
+                Text(notice?.text ?? "").font(.caption.bold()).minimumScaleFactor(0.82)
             }
         case .song:
             HStack(spacing: 9) {
@@ -143,7 +159,6 @@ struct ActivitySymbol: View {
             case .timer: Image(systemName: "timer").foregroundStyle(Color.orange)
             case .power: Image(systemName: "battery.100percent.bolt").foregroundStyle(Color.sea)
             case .transfer: Image(systemName: "arrow.down.circle.fill").foregroundStyle(Color.sky)
-            case .tray: Image(systemName: "tray.full.fill")
             default: EmptyView()
             }
         }.font(.system(size: 14, weight: .semibold))
@@ -165,7 +180,6 @@ struct ActivityNumber: View {
                 }
             case .power: Text("\(sys.charge)%").foregroundStyle(Color.sea)
             case .transfer: Text("\(s.busy)").foregroundStyle(Color.sky)
-            case .tray: Text("\(s.tray(s.main).items.count)")
             default: EmptyView()
             }
         }.font(.system(size: 11.5, weight: .bold, design: .rounded)).monospacedDigit().lineLimit(1)

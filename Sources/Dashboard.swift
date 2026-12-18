@@ -67,7 +67,7 @@ struct ActivityOverview: View {
     @LocalState private var model = IslandState()
     var active: Bool {
         player.visible || timer.running || s.recording || s.screencasting || s.trialUntil != nil || s.busy > 0
-            || s.notice != nil
+            || s.notice != nil || s.volumeNotice != nil
     }
     var body: some View {
         VStack(alignment: .leading, spacing: compact ? 9 : 16) {
@@ -181,7 +181,7 @@ struct ActivityOverview: View {
         if player.visible { return player.application + "  ·  " + player.title }
         if timer.running { return "Your countdown is visible in the notch." }
         if s.busy > 0 { return "Working on your tray files." }
-        if let notice = s.notice { return notice.text }
+        if let notice = s.volumeNotice ?? s.notice { return notice.text }
         if player.source == "Local" {
             return "Add a local audio file or switch to Auto to follow other apps."
         }

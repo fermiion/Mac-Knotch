@@ -258,7 +258,6 @@ struct IslandView: View {
     @Namespace private var tabs
     var editor = false
     var open: Bool { model.expanded }
-    var notice: Notice? { s.notice }
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.colorSchemeContrast) private var contrast
     var solidShelf: Bool {
@@ -275,7 +274,7 @@ struct IslandView: View {
         var sample: MotionSample? = nil
     #endif
     var body: some View {
-        shelfContent.environment(\.reducedPressMotion, s.reduce)
+        shelfContent.environment(\.reducedPressMotion, s.reduce).environment(\.shelfControls, true)
     }
     @ViewBuilder private var shelfContent: some View {
         if editor {
@@ -295,6 +294,22 @@ struct IslandView: View {
         }
     }
     var live: some View {
+        let hidden = !open && activity.primary == .quiet
+        return ZStack(alignment: .top) {
+            if hidden {
+                Color.clear.frame(width: model.idleTarget.width, height: model.idleTarget.height)
+                    .contentShape(Rectangle())
+                    .onTapGesture { model.select(s.prefs.startPage) }
+                    .accessibilityLabel("Open shelf")
+            } else {
+                visibleShelf.transition(.opacity)
+            }
+        }
+        .frame(width: model.width + 48, height: model.windowHeight, alignment: .top)
+        .animation(s.reduce ? nil : .easeOut(duration: 0.14), value: hidden)
+        .onChange(of: hidden) { _, _ in model.refreshPointer() }
+    }
+    private var visibleShelf: some View {
         ZStack(alignment: .top) {
             ZStack(alignment: .top) {
                 Glass(solid: !open || solidShelf)
@@ -344,7 +359,9 @@ struct IslandView: View {
                     .offset(
                         x: activity.width / 2 + activity.extraWidth / 2 + 3, y: max(0, (model.bar - 30) / 2)
                     )
-                    .transition(.opacity.combined(with: .scale(scale: 0.85, anchor: .leading)))
+                    .transition(.asymmetric(
+                        insertion: .opacity.combined(with: .scale(scale: 0.85, anchor: .leading)),
+                        removal: .identity))
             }
             if open {
                 dock.offset(y: pageHeight(model.page) + model.dockGap)

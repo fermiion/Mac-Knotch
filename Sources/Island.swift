@@ -34,6 +34,15 @@ struct IslandShape: Shape {
     @Published var over = false
     var pill = false
     var safeWidth: CGFloat = 172
+    // Only the cutout, or a thin top-edge strip on displays without one.
+    var cutoutSize: CGSize = .zero
+    var idleTarget: CGSize {
+        cutoutSize.width > 0 ? cutoutSize : CGSize(width: min(120, width), height: 5)
+    }
+    func containsIdle(x: CGFloat, depth: CGFloat) -> Bool {
+        depth >= 0 && depth <= idleTarget.height && abs(x) <= idleTarget.width / 2
+    }
+    var refreshPointer: () -> Void = {}
     var bar: CGFloat = 34
     var width: CGFloat = 734
     var top: CGFloat { pill ? 6 : 0 }
@@ -119,6 +128,7 @@ struct TimerDial: View {
     }
 }
 struct VolumeView: View {
+    @EnvironmentObject var store: Store
     @ObservedObject var sys: SystemInfo
     var body: some View {
         HStack(spacing: 7) {
@@ -134,8 +144,9 @@ struct VolumeView: View {
                         set: { value in
                             sys.volume = value
                             Output.set(value)
+                            store.showVolume(value, muted: sys.muted)
                         }), in: 0...1
-                ).tint(Color.sky).controlSize(.small)
+                ).tint(.white.opacity(0.9)).controlSize(.mini).frame(maxWidth: 150).accessibilityLabel("Volume")
             }
         }
     }

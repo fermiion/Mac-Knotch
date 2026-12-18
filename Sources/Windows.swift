@@ -165,6 +165,7 @@ struct Jiggle {
         model.bar = max(model.pill ? 30 : 32, bar + 1)
         if cutout, let left = screen.auxiliaryTopLeftArea, let right = screen.auxiliaryTopRightArea {
             model.safeWidth = max(146, right.minX - left.maxX + 5)
+            model.cutoutSize = CGSize(width: max(0, right.minX - left.maxX), height: bar)
         } else {
             model.safeWidth = model.pill ? 24 : 112
         }
@@ -175,6 +176,12 @@ struct Jiggle {
             CGPoint(x: (screen.frame.midX - size.width / 2).rounded(), y: screen.frame.maxY - size.height))
         model.openAction = { [weak self] page in self?.show(page) }
         model.closeAction = { [weak self] in self?.hide() }
+        model.refreshPointer = { [weak self] in
+            DispatchQueue.main.async { [weak self] in
+                guard let self, !self.model.expanded else { return }
+                self.track(NSEvent.mouseLocation)
+            }
+        }
         let content = IslandView(model: model, p: store.player, timer: store.timer, sys: store.system)
             .environmentObject(store)
         let root = panel.install(content, drop: true)
@@ -226,6 +233,9 @@ struct Jiggle {
             return false
         }
         let layout = ActivityLayout(s, model: model)
+        if layout.primary == .quiet {
+            return model.containsIdle(x: x, depth: frame.maxY - p.y)
+        }
         return x >= -layout.width / 2 && x <= layout.width / 2 + layout.extraWidth
     }
     func track(_ p: CGPoint, drag: Bool = false) {
