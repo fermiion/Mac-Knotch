@@ -6,7 +6,7 @@
 
 Installer [Mac Knotch 2.4.2.dmg](https://github.com/fermiion/Mac-Knotch/releases/download/v2.4.2/Mac-Knotch-2.4.2.dmg)
 
-Build 14 hides the shelf when idle. Pausing music hides its badge immediately, and files saved in the tray no longer keep the notch visible. Hover, click or drag to the top center to reopen it. [Verification results](Verification.md)
+Build 14 hides the shelf when idle. Pausing music hides its badge immediately, and files saved in the tray no longer keep the notch visible. Hover, click or drag to the top center to reopen it. The shelf now expands from the idle notch and carries the controls with it as it closes. [Verification results](Verification.md)
 
 This release also includes the changes from build 13. The compact volume control hides companion badges during adjustment. Shelf buttons respond to clicks without a white background.
 

@@ -85,6 +85,27 @@ import SwiftUI
     model.cutoutSize = CGSize(width: 164, height: 32)
     try verify(model.containsIdle(x: 80, depth: 31) && !model.containsIdle(x: 84, depth: 20),
         "Idle pointer target stays within the physical cutout")
+    // Exercise the live view, not the GIF renderer. A fade-only insertion has
+    // no collapsed geometry to interpolate from on the first hover.
+    var measurements: [(CGSize, Animation?)] = []
+    let shelf = IslandView(model: model, p: player, timer: s.timer, sys: s.system,
+        measureShelf: { measurements.append(($0, $1)) }).environmentObject(s)
+    let host = NSHostingView(rootView: shelf)
+    host.frame = NSRect(origin: .zero, size: host.fittingSize)
+    host.layoutSubtreeIfNeeded()
+    try verify(measurements.first?.0 == model.idleTarget, "Hidden shelf retains cutout geometry before hover")
+    let expanded = CGSize(width: model.span(for: .home), height: model.height(for: .home))
+    for opening in [true, false] {
+        measurements.removeAll()
+        model.expanded = opening
+        host.layoutSubtreeIfNeeded()
+        RunLoop.main.run(until: Date().addingTimeInterval(0.05))
+        host.layoutSubtreeIfNeeded()
+        let target = opening ? expanded : model.idleTarget
+        let expected: Animation? = s.reduce ? nil : s.spring
+        try verify(measurements.contains { $0.0 == target && $0.1 == expected },
+            opening ? "Hover expands with the configured spring" : "Closing returns to the cutout with the configured spring")
+    }
     s.add([.text("Saved")], to: s.main)
     try verify(layout().primary == .quiet && s.tray(s.main).items.count == 1,
         "Stored tray items remain accessible without a persistent badge")

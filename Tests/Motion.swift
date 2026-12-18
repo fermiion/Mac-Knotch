@@ -9,6 +9,13 @@ struct MotionSample {
     let time: Double
     var page: Page { time < 1.74 ? .home : time < 3.06 ? .tray : time < 4.30 ? .widgets : .clipboard }
     var previous: Page? { page == .home ? nil : page == .tray ? .home : page == .widgets ? .tray : .widgets }
+    // Sample the idle hover at default speed, including the independent
+    // shelf fade and the delayed appearance of the controls.
+    func fade(inAt start: Double, over duration: Double, outOver exit: Double) -> Double {
+        let enter = min(1, max(0, (time - start) / duration))
+        let leave = min(1, max(0, (time - 5.64) / exit))
+        return UnitCurve.easeOut.value(at: enter) * (1 - UnitCurve.easeIn.value(at: leave))
+    }
     var progress: Double {
         let spring = Spring(response: 0.34, dampingRatio: 0.90)
         let closing = time >= 5.64
@@ -26,13 +33,17 @@ struct MotionSample {
 extension IslandView {
     func preview(_ v: MotionSample) -> some View {
         let fraction = v.progress
-        let alpha = min(1, max(0, (v.time - 0.55) / 0.15)) * min(1, max(0, (5.72 - v.time) / 0.08))
+        let alpha = v.fade(inAt: 0.55, over: 0.15, outOver: 0.07)
+        let controls = v.fade(inAt: 0.55, over: 0.15, outOver: 0.06)
+        let visibility = v.fade(inAt: 0.45, over: 0.09, outOver: 0.24)
         let prev = v.previous ?? v.page
         let width = pageWidth(prev) + (pageWidth(v.page) - pageWidth(prev)) * v.swap
         let height = pageHeight(prev) + (pageHeight(v.page) - pageHeight(prev)) * v.swap
-        let w = activity.width + (width - activity.width) * fraction
-        let h = model.bar + (height - model.bar) * fraction
+        let w = model.idleTarget.width + (width - model.idleTarget.width) * fraction
+        let h = model.idleTarget.height + (height - model.idleTarget.height) * fraction
         return ZStack(alignment: .top) {
+            // The physical camera cutout remains when the shelf is invisible.
+            shape.fill(.black).frame(width: model.idleTarget.width, height: model.idleTarget.height)
             ZStack(alignment: .top) {
                 Glass(solid: fraction < 0.04)
                 if alpha > 0.001 {
@@ -44,12 +55,12 @@ extension IslandView {
                             0.96 + 0.04 * v.swap, anchor: .top)
                     }.opacity(alpha).scaleEffect(0.97 + 0.03 * alpha, anchor: .top)
                 }
-                if fraction < 0.65 { idle.frame(height: model.bar).opacity(1 - fraction / 0.65) }
             }.frame(width: w, height: h, alignment: .top).clipShape(shape)
                 .overlay(shape.stroke(.white.opacity(0.10), lineWidth: 0.8))
                 .shadow(color: .black.opacity(0.2), radius: 10, y: 5)
-            if alpha > 0.01 {
-                dock.opacity(alpha).scaleEffect(0.76 + 0.24 * alpha).offset(y: h + model.dockGap)
+                .opacity(visibility)
+            if controls > 0.001 {
+                dock.opacity(controls).scaleEffect(0.94 + 0.06 * controls).offset(y: h + model.dockGap)
             }
         }.frame(width: 882, height: 336, alignment: .top).background(KnotchBackdrop()).knotchStyle()
     }
@@ -94,6 +105,7 @@ struct SampleCover: View {
         try autoreleasepool {
             let sample = MotionSample(time: Double(frame) / 50)
             let m = IslandState()
+            m.cutoutSize = CGSize(width: 164, height: 32)
             m.page = sample.page
             m.expanded = true
             let view = IslandView(model: m, p: s.player, timer: s.timer, sys: s.system, sample: sample)
@@ -114,7 +126,7 @@ struct SampleCover: View {
                         kCGImagePropertyGIFDelayTime: delay, kCGImagePropertyGIFUnclampedDelayTime: delay,
                     ]
                 ] as CFDictionary)
-            if [0, 32, 54, 108, 175, 237].contains(frame) {
+            if [0, 26, 32, 54, 108, 175, 237, 287, 310].contains(frame) {
                 try rep.representation(using: .png, properties: [:])!.write(
                     to: out.appendingPathComponent("Motion-\(frame).png"))
             }

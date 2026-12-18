@@ -267,11 +267,18 @@ struct IslandView: View {
     var playerOnly: Bool { s.prefs.playerOnly }
     func pageWidth(_ page: Page) -> CGFloat { model.span(for: page, compact: playerOnly) }
     func pageHeight(_ page: Page) -> CGFloat { model.height(for: page, compact: playerOnly) }
-    var currentWidth: CGFloat { open ? pageWidth(model.page) : activity.width }
-    var currentHeight: CGFloat { open ? pageHeight(model.page) : model.bar + model.hoverLift }
+    var currentWidth: CGFloat {
+        if open { return pageWidth(model.page) }
+        return activity.primary == .quiet ? model.idleTarget.width : activity.width
+    }
+    var currentHeight: CGFloat {
+        if open { return pageHeight(model.page) }
+        return activity.primary == .quiet ? model.idleTarget.height : model.bar + model.hoverLift
+    }
     var quick: Bool { s.prefs.quickIcons == true && s.prefs.home.count <= 2 && model.width > 575 }
     #if VERIFY
         var sample: MotionSample? = nil
+        var measureShelf: ((CGSize, Animation?) -> Void)? = nil
     #endif
     var body: some View {
         shelfContent.environment(\.reducedPressMotion, s.reduce).environment(\.shelfControls, true)
@@ -295,18 +302,25 @@ struct IslandView: View {
     }
     var live: some View {
         let hidden = !open && activity.primary == .quiet
+        // Keep the same frame alive at both ends so a hover reversal retargets
+        // the in-flight spring instead of inserting a fully expanded shelf.
+        let fade: Animation? = s.reduce ? nil : hidden
+            ? .easeIn(duration: 0.24 / s.prefs.speed)
+            : .easeOut(duration: 0.09 / s.prefs.speed)
         return ZStack(alignment: .top) {
+            visibleShelf
+                .opacity(hidden ? 0 : 1)
+                .animation(fade, value: hidden)
+                .allowsHitTesting(!hidden)
+                .accessibilityHidden(hidden)
             if hidden {
                 Color.clear.frame(width: model.idleTarget.width, height: model.idleTarget.height)
                     .contentShape(Rectangle())
                     .onTapGesture { model.select(s.prefs.startPage) }
                     .accessibilityLabel("Open shelf")
-            } else {
-                visibleShelf.transition(.opacity)
             }
         }
         .frame(width: model.width + 48, height: model.windowHeight, alignment: .top)
-        .animation(s.reduce ? nil : .easeOut(duration: 0.14), value: hidden)
         .onChange(of: hidden) { _, _ in model.refreshPointer() }
     }
     private var visibleShelf: some View {
@@ -326,10 +340,22 @@ struct IslandView: View {
                                 insertion: .opacity.combined(with: .scale(scale: 0.97, anchor: .top))
                                     .animation(appear), removal: .opacity.animation(.easeOut(duration: 0.07)))
                         )
-                } else {
+                } else if activity.primary != .quiet {
                     idle.frame(height: model.bar).transition(.opacity.animation(.easeOut(duration: 0.07)))
                 }
             }.frame(width: currentWidth, height: currentHeight, alignment: .top)
+                #if VERIFY
+                .background {
+                    if let measureShelf {
+                        GeometryReader { proxy in
+                            Color.clear.onChange(of: proxy.size, initial: true) { _, size in measureShelf(size, nil) }
+                        }
+                    }
+                }
+                .transaction { transaction in
+                    measureShelf?(CGSize(width: currentWidth, height: currentHeight), transaction.animation)
+                }
+                #endif
                 .clipShape(shape)
                 .overlay(
                     shape.stroke(
@@ -363,15 +389,16 @@ struct IslandView: View {
                         insertion: .opacity.combined(with: .scale(scale: 0.85, anchor: .leading)),
                         removal: .identity))
             }
-            if open {
-                dock.offset(y: pageHeight(model.page) + model.dockGap)
-                    .transition(
-                        .asymmetric(
-                            insertion: .opacity.combined(with: .scale(scale: 0.76)).animation(appear),
-                            removal: .opacity.animation(.easeOut(duration: 0.06))))
+            ZStack {
+                if open {
+                    dock.transition(.asymmetric(
+                        insertion: .opacity.combined(with: .scale(scale: 0.94)).animation(appear),
+                        removal: .opacity.animation(.easeOut(duration: 0.06))))
+                }
             }
+            .offset(y: currentHeight + model.dockGap)
         }
-        .animation(s.spring, value: open).animation(s.quick, value: model.page)
+        .animation(s.reduce ? nil : s.spring, value: open).animation(s.quick, value: model.page)
         .animation(s.quick, value: playerOnly).animation(s.quick, value: model.over).animation(
             s.spring, value: activity
         )

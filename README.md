@@ -2,7 +2,7 @@
 
 <p align="center">Control playback, collect files, and check live activities from the top of your Mac screen.</p>
 
-<img src="Docs/Mac%20Knotch%202.4.2/Preview.gif" width="100%" alt="Mac Knotch 2.4.2 opens to Now Playing, switches to File Tray, Widgets, and Clipboard, then closes.">
+<img src="Docs/Mac%20Knotch%202.4.2/Preview.gif" width="100%" alt="The shelf expands from the notch to show Now Playing, switches to File Tray, Widgets, and Clipboard, then folds back into the notch.">
 
 <p align="center">
   <strong><a href="https://github.com/fermiion/Mac-Knotch/releases/download/v2.4.2/Mac-Knotch-2.4.2.dmg">Download 2.4.2 for Apple Silicon</a></strong>
@@ -10,7 +10,7 @@
   · <a href="Docs/Guide.md">User guide</a>
 </p>
 
-**New in 2.4.2** · The shelf hides when idle. Adjusting volume temporarily hides side badges, and buttons respond without a white flash. [Version history](Docs/Releases.md)
+**New in 2.4.2** · Hover over the notch to open the shelf. The controls move with it as it expands and folds away. Adjusting volume temporarily hides side badges, and buttons respond without a white flash. [Version history](Docs/Releases.md)
 
 ## Inside Mac Knotch
 
