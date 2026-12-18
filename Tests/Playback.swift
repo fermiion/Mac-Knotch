@@ -46,6 +46,10 @@ import SwiftUI
         requests.count == 5 && requests.last?.last == "2", "Toggle-only player receives one supported command"
     )
     controls.toggle()
+    try verify(requests.count == 5, "Rapid click waits for the first playback confirmation")
+    controls.apply(PlaybackSample.decode(paused)!)
+    try verify(
+        requests.count == 6 && requests.last?.last == "0", "Second click resumes after pause confirmation")
     controls.setAutomatic(false)
     answer?(false)
     try verify(requests.count == 6, "Changing source discards an in-flight retry")

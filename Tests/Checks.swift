@@ -63,6 +63,7 @@ import SwiftUI
             if !check { throw KnotchError.message("Check failed: " + message) }
             print("PASS · " + message)
         }
+        try verifyReliability(tmp, expect)
         try verifyCompactShelf(tmp)
         let installed = URL(fileURLWithPath: "/Applications/Mac Knotch.app")
         let personal = tmp.appendingPathComponent("Applications/Mac Knotch.app")

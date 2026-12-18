@@ -1,12 +1,23 @@
 import AppKit
 import SwiftUI
 
+enum Release {
+    static let label = Bundle.main.object(forInfoDictionaryKey: "MacKnotchRelease") as? String ?? "V1.2"
+    static let version =
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "2.4.0"
+    static let display = "\(label) (\(version))"
+}
+
 extension Desktop {
     @objc func openMain() { presentMain(.overview) }
     @objc func openPreferences() { presentMain(.general) }
     @objc func openShelf() { run(.home) }
     @objc func openCenter() { run(.center) }
-    @objc func about() { NSApp.orderFrontStandardAboutPanel(nil) }
+    @objc func about() {
+        NSApp.orderFrontStandardAboutPanel(options: [
+            .applicationVersion: Release.label, .version: Release.version,
+        ])
+    }
     func presentMain(_ section: SectionName? = nil) {
         let window: NSWindow
         if let existing = mainWindow {

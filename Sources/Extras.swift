@@ -3,9 +3,43 @@ import SwiftUI
 
 @MainActor final class ScreenRecorder {
     var process: Process?
+    private var onFinish: ((Bool) -> Void)?
+    private var stopping = false
+
+    func finishForQuit(_ reply: @escaping (Bool) -> Void, timeout: Double = 10) {
+        guard let current = process else {
+            reply(true)
+            return
+        }
+        onFinish = reply
+        stop()
+        DispatchQueue.main.asyncAfter(deadline: .now() + timeout) { [weak self] in
+            guard let self, self.process === current, let callback = self.onFinish else { return }
+            self.onFinish = nil
+            self.stopping = false
+            callback(false)
+        }
+    }
+    private func stop() {
+        guard !stopping, let process, process.isRunning else { return }
+        stopping = true
+        process.interrupt()
+    }
+    func finished(_ s: Store, path: URL) {
+        process = nil
+        stopping = false
+        s.files.release(path)
+        let reply = onFinish
+        onFinish = nil
+        s.screencasting = false
+        if let size = (try? path.resourceValues(forKeys: [.fileSizeKey]))?.fileSize, size > 0 {
+            s.add([.item(path)], to: s.main, reveal: reply == nil)
+        }
+        reply?(true)
+    }
     func toggle(_ s: Store) {
-        if let process {
-            if process.isRunning { process.interrupt() }
+        if process != nil {
+            stop()
             return
         }
         do {
@@ -16,14 +50,13 @@ import SwiftUI
             command.terminationHandler = { [weak self, weak s] _ in
                 DispatchQueue.main.async {
                     guard let self, let s else { return }
-                    self.process = nil
-                    s.screencasting = false
-                    if let size = (try? path.resourceValues(forKeys: [.fileSizeKey]))?.fileSize, size > 0 {
-                        s.add([.item(path)], to: s.main, reveal: true)
-                    }
+                    self.finished(s, path: path)
                 }
             }
-            try command.run()
+            do { try command.run() } catch {
+                s.files.release(path)
+                throw error
+            }
             process = command
             s.screencasting = true
         } catch { s.problem(error) }

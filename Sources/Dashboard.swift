@@ -4,8 +4,9 @@ import SwiftUI
 struct PlaybackSettings: View {
     @EnvironmentObject var s: Store
     @ObservedObject var player: Player
+    var compact = false
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: compact ? 7 : 12) {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Follow Mac playback").font(.system(size: 13, weight: .semibold))
@@ -53,7 +54,7 @@ struct PlaybackSettings: View {
                         get: { s.prefs.showPowerActivity == true }, set: { s.prefs.showPowerActivity = $0 })
                 ).labelsHidden().accessibilityLabel("Show battery while plugged in")
             }
-        }.padding(15).plate(18)
+        }.padding(.horizontal, 15).padding(.vertical, compact ? 9 : 15).plate(18)
     }
 }
 
@@ -62,13 +63,14 @@ struct ActivityOverview: View {
     @ObservedObject var player: Player
     @ObservedObject var timer: FocusTimer
     @ObservedObject var sys: SystemInfo
+    var compact = false
     @LocalState private var model = IslandState()
     var active: Bool {
         player.visible || timer.running || s.recording || s.screencasting || s.trialUntil != nil || s.busy > 0
             || s.notice != nil
     }
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: compact ? 9 : 16) {
             ZStack(alignment: .top) {
                 let layout = ActivityLayout(s, model: model)
                 KnotchBackdrop(idle: layout.primary == .quiet)
@@ -78,7 +80,7 @@ struct ActivityOverview: View {
                         .background(.black, in: IslandShape(pill: false)).clipShape(IslandShape(pill: false))
                         .scaleEffect(0.83, anchor: .top).animation(s.spring, value: layout)
                 }
-                VStack(spacing: 9) {
+                VStack(spacing: compact ? 4 : 9) {
                     Text(
                         s.trialUntil != nil
                             ? "Look at the top of your screen"
@@ -86,15 +88,17 @@ struct ActivityOverview: View {
                                 ? "Activity in progress"
                                 : player.source == "Auto" ? "Your music, up top" : player.application
                     )
-                    .font(.system(size: 20, weight: .bold))
+                    .font(.system(size: compact ? 17 : 20, weight: .bold))
                     Text(detail).font(.system(size: 12, weight: .medium)).foregroundStyle(
                         .white.opacity(0.88)
                     )
                     .lineLimit(2).multilineTextAlignment(.center)
-                }.shadow(color: .black.opacity(0.44), radius: 5, y: 1).padding(.top, 56).padding(
-                    .horizontal, 24
-                ).frame(maxWidth: 320)
-            }.frame(height: 138).clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                }.shadow(color: .black.opacity(0.44), radius: 5, y: 1).padding(.top, compact ? 39 : 56)
+                    .padding(
+                        .horizontal, 24
+                    ).frame(maxWidth: 320)
+            }.frame(height: compact ? 102 : 138).clipShape(
+                RoundedRectangle(cornerRadius: 22, style: .continuous))
             HStack(spacing: 11) {
                 VStack(alignment: .leading, spacing: 12) {
                     HStack(spacing: 10) {
@@ -130,9 +134,10 @@ struct ActivityOverview: View {
                 VStack(alignment: .leading, spacing: 10) {
                     HStack {
                         Image(systemName: "timer").foregroundStyle(Color.apricot)
-                        Text(timer.resting ? "Break" : "Focus").fontWeight(.semibold)
+                        Text(timer.resting ? "Break" : "Focus").fontWeight(.semibold).help("Pomodoro")
+                            .accessibilityLabel(timer.resting ? "Pomodoro break" : "Pomodoro focus")
                         Spacer()
-                        Glyph("arrow.up.left.and.arrow.down.right", "Open timer", size: 24, bg: .tracery) {
+                        Glyph("arrow.up.left.and.arrow.down.right", "Open Pomodoro", size: 24, bg: .tracery) {
                             s.route(.focus)
                         }
                     }
@@ -145,11 +150,10 @@ struct ActivityOverview: View {
                         ) { timer.toggle() }
                         Glyph(
                             "arrow.counterclockwise", "Reset timer", color: .subtle, size: 28, bg: .tracery
-                        ) { timer.reset(s.prefs.focusMinutes) }
+                        ) { timer.resetCurrent(s.prefs) }
                     }
                 }.padding(14).frame(width: 166, height: 136).plate(18)
             }
-            PlaybackSettings(player: player)
             HStack(spacing: 8) {
                 ForEach([Tool.files, .clipboard, .launcher, .notes, .center]) { tool in
                     Button {
@@ -168,6 +172,7 @@ struct ActivityOverview: View {
                     GlassSurface(
                         shape: RoundedRectangle(cornerRadius: 20, style: .continuous),
                         solid: s.prefs.solidGlass == true))
+            PlaybackSettings(player: player, compact: compact)
         }
     }
     var detail: String {

@@ -328,8 +328,9 @@ struct TimerView: View {
     var body: some View {
         VStack(spacing: 18) {
             HStack {
-                Text("\(t.completed) sessions").font(.system(size: 12, weight: .medium)).foregroundStyle(
-                    .secondary)
+                Text("Pomodoro · \(t.completed) sessions").font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(
+                        .secondary)
                 Spacer()
                 Glyph("plus", "Add one minute", size: 26, bg: .tracery) {
                     t.left += 60

@@ -181,6 +181,18 @@ import UniformTypeIdentifiers
         return false
     }
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        guard s.screenRecorder.process != nil else { return .terminateNow }
+        s.screenRecorder.finishForQuit { [weak self] finished in
+            if finished { self?.s.archive.flush() }
+            sender.reply(toApplicationShouldTerminate: finished)
+            if !finished {
+                self?.s.showProblem(
+                    "The screen recording is still finishing. Stop it in the menu bar, then quit again.")
+            }
+        }
+        return .terminateLater
+    }
     func applicationWillTerminate(_ notification: Notification) {
         reposition?.cancel()
         s.player.stop()
@@ -191,13 +203,13 @@ import UniformTypeIdentifiers
         if let status { NSStatusBar.system.removeStatusItem(status) }
         Keys.shared.uninstall()
         if s.recording { s.system.record(s) }
-        if s.screencasting { s.screenRecorder.toggle(s) }
         s.archive.flush()
         s.clipboard.queue.sync {}
         monitors.forEach { NSEvent.removeMonitor($0) }
         for island in islands { island.stop() }
     }
     @objc func activated(_ n: Notification) {
+        s.clipboard.switchedApps()
         if let a = n.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication,
             a.processIdentifier != ProcessInfo.processInfo.processIdentifier, a.activationPolicy == .regular
         {

@@ -89,6 +89,21 @@ enum Vault {
     unowned let store: Store
     var timer: Timer?
     var counter = -1
+    private var frontPID: pid_t?
+    func switchedApps() {
+        guard store.prefs.clipboard else { return }
+        frontPID = NSWorkspace.shared.frontmostApplication?.processIdentifier
+        counter = NSPasteboard.general.changeCount
+    }
+    func allows(name: String, bundle: String, stable: Bool) -> Bool {
+        guard stable, !name.isEmpty else { return false }
+        return !store.prefs.excluded.split(separator: ",").contains {
+            let rule = $0.trimmingCharacters(in: .whitespacesAndNewlines)
+            return !rule.isEmpty
+                && (name.localizedCaseInsensitiveContains(rule)
+                    || (!bundle.isEmpty && bundle.localizedCaseInsensitiveContains(rule)))
+        }
+    }
     var key: SymmetricKey?
     let file: URL
     let queue = DispatchQueue(label: "knotch.clipboard", qos: .utility)
@@ -100,32 +115,39 @@ enum Vault {
     func monitor() {
         timer?.invalidate()
         guard store.prefs.clipboard else { return }
-        counter = NSPasteboard.general.changeCount
+        switchedApps()
         timer = Timer.scheduledTimer(withTimeInterval: 0.55, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { self?.poll() }
         }
         timer?.tolerance = 0.1
     }
-    func persistence(_ on: Bool) {
+    func persistence(
+        _ on: Bool, delete: (URL) throws -> Void = { try FileManager.default.removeItem(at: $0) }
+    ) {
         do {
             if on {
                 let exists = FileManager.default.fileExists(atPath: file.path)
                 let key = try Vault.key(create: !exists)
-                if exists { store.clips = try Vault.open(Data(contentsOf: file), key: key) }
+                if exists {
+                    let restored = try Vault.open(Data(contentsOf: file), key: key)
+                    var merged = Tray(items: restored)
+                    merged.insert(store.clips)
+                    store.clips = limited(merged.items, capacity: store.prefs.capacity)
+                }
                 self.key = key
                 store.prefs.savedClips = true
                 save()
             } else {
                 pending?.cancel()
                 queue.sync {}
-                if FileManager.default.fileExists(atPath: file.path) {
-                    try FileManager.default.removeItem(at: file)
-                }
                 key = nil
                 store.prefs.savedClips = false
+                do { try delete(file) } catch let error as CocoaError where error.code == .fileNoSuchFile {}
+                store.prefs.pendingClipDeletion = nil
             }
         } catch {
             store.prefs.savedClips = false
+            if !on { store.prefs.pendingClipDeletion = true }
             store.problem(error)
         }
     }
@@ -147,33 +169,47 @@ enum Vault {
         let pb = NSPasteboard.general
         guard counter != pb.changeCount else { return }
         counter = pb.changeCount
-        let source = NSWorkspace.shared.frontmostApplication?.localizedName ?? ""
-        let excluded = store.prefs.excluded.split(separator: ",").map {
-            $0.trimmingCharacters(in: .whitespaces)
-        }
-        guard !excluded.contains(where: { !$0.isEmpty && source.localizedCaseInsensitiveContains($0) }) else {
+        guard let app = NSWorkspace.shared.frontmostApplication else {
+            frontPID = nil
             return
         }
-        record(Paste.read(pb, history: true), source: source)
+        let name = app.localizedName ?? ""
+        let stable = app.processIdentifier == frontPID
+        frontPID = app.processIdentifier
+        guard allows(name: name, bundle: app.bundleIdentifier ?? "", stable: stable) else { return }
+        let entries = Paste.read(pb, history: true)
+        guard counter == pb.changeCount,
+            NSWorkspace.shared.frontmostApplication?.processIdentifier == frontPID
+        else { return }
+        record(entries, source: name)
     }
     func record(_ entries: [Entry], source: String) {
         guard !entries.isEmpty else { return }
         var tray = Tray(items: store.clips)
         for var item in entries.reversed() {
-            item.source = source
             if let i = tray.items.firstIndex(where: { $0.same(as: item) }) {
                 item = tray.items.remove(at: i)
                 item.date = Date()
             }
+            item.source = source
             tray.insert([item])
         }
+        store.clips = limited(tray.items, capacity: store.prefs.capacity)
+        save()
+    }
+    func setLimit(_ capacity: Int) {
+        store.prefs.capacity = capacity
+        store.clips = limited(store.clips, capacity: capacity)
+        save()
+    }
+    func limited(_ entries: [Entry], capacity: Int) -> [Entry] {
         var bytes = 0
-        store.clips = Array(
-            tray.items.filter { entry in
+        let ordered = entries.filter(\.pinned) + entries.filter { !$0.pinned }
+        return Array(
+            ordered.filter { entry in
                 bytes += (entry.image?.count ?? 0) + entry.value.utf8.count
                 return bytes <= 64_000_000 || entry.pinned
-            }.prefix(max(store.prefs.capacity, tray.items.filter(\.pinned).count)))
-        save()
+            }.prefix(max(capacity, entries.filter(\.pinned).count)))
     }
 }
 
@@ -270,11 +306,11 @@ enum Transform {
             )
         }
     }
-    static func destination(in dir: URL, name: String) -> URL {
+    static func destination(in dir: URL, name: String, reserved: Set<URL> = []) -> URL {
         var u = dir.appendingPathComponent(name)
         let src = u
         var i = 2
-        while FileManager.default.fileExists(atPath: u.path) {
+        while reserved.contains(u) || FileManager.default.fileExists(atPath: u.path) {
             u = dir.appendingPathComponent(
                 src.deletingPathExtension().lastPathComponent + " \(i)"
                     + (src.pathExtension.isEmpty ? "" : "." + src.pathExtension))
@@ -289,13 +325,20 @@ enum Transform {
     var previewFiles: [URL] = []
     var folderMonitor: DispatchSourceFileSystemObject?
     var scanWork: DispatchWorkItem?
-    var known = Set<URL>()
+    private let scans = DispatchQueue(label: "knotch.folder", qos: .utility)
+    private var watchID = UUID()
+    private(set) var known: Set<URL>?
+    private var reportedScanError = false
     init(store: Store) { self.store = store }
     var exports: URL { store.archive.root.appendingPathComponent("Tray Files") }
+    private var reservations = Set<URL>()
+    func release(_ url: URL) { reservations.remove(url) }
     func generated(_ name: String) throws -> URL {
         try FileManager.default.createDirectory(
             at: exports, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
-        return Transform.destination(in: exports, name: name)
+        let url = Transform.destination(in: exports, name: name, reserved: reservations)
+        reservations.insert(url)
+        return url
     }
     func choose(_ id: UUID) {
         let panel = NSOpenPanel()
@@ -314,7 +357,49 @@ enum Transform {
             watch()
         }
     }
+    private func scan(_ url: URL, id: UUID, delay: Double) {
+        scanWork?.cancel()
+        let work = DispatchWorkItem { [weak self] in
+            do {
+                let urls = try FileManager.default.contentsOfDirectory(
+                    at: url, includingPropertiesForKeys: nil, options: .skipsHiddenFiles)
+                let next = Set(
+                    urls.filter {
+                        !["part", "download", "crdownload", "tmp"].contains($0.pathExtension.lowercased())
+                    })
+                DispatchQueue.main.async { [weak self] in
+                    guard let self, self.watchID == id else { return }
+                    self.reportedScanError = false
+                    let old = self.known
+                    self.known = next
+                    guard let old else { return }
+                    let items = next.subtracting(old).map(Entry.item)
+                    if !items.isEmpty {
+                        self.store.add(items, to: self.store.main)
+                        self.store.tell("tray.and.arrow.down.fill", "\(items.count) added")
+                    }
+                }
+            } catch {
+                DispatchQueue.main.async { [weak self] in
+                    guard let self, self.watchID == id, !self.reportedScanError else { return }
+                    self.reportedScanError = true
+                    self.store.problem(error)
+                }
+            }
+        }
+        // Initial snapshot must run before any debounced changes.
+        if delay == 0 {
+            scanWork = nil
+            scans.async(execute: work)
+        } else {
+            scanWork = work
+            scans.asyncAfter(deadline: .now() + delay, execute: work)
+        }
+    }
     func watch() {
+        watchID = UUID()
+        known = nil
+        reportedScanError = false
         folderMonitor?.cancel()
         folderMonitor = nil
         scanWork?.cancel()
@@ -328,26 +413,11 @@ enum Transform {
         }
         let source = DispatchSource.makeFileSystemObjectSource(
             fileDescriptor: fd, eventMask: [.write, .rename, .delete], queue: .main)
-        func snapshot() -> Set<URL> {
-            let urls =
-                (try? FileManager.default.contentsOfDirectory(
-                    at: url, includingPropertiesForKeys: nil, options: .skipsHiddenFiles)) ?? []
-            return Set(urls.filter { !["part", "download", "crdownload", "tmp"].contains($0.pathExtension) })
-        }
-        known = snapshot()
+        let id = watchID
+        scan(url, id: id, delay: 0)
         source.setEventHandler { [weak self] in
-            guard let self else { return }
-            self.scanWork?.cancel()
-            let work = DispatchWorkItem { [weak self] in
-                guard let self else { return }
-                let next = snapshot()
-                let items = next.subtracting(self.known).map(Entry.item)
-                self.known = next
-                self.store.add(items, to: self.store.main)
-                if !items.isEmpty { self.store.tell("tray.and.arrow.down.fill", "\(items.count) added") }
-            }
-            self.scanWork = work
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.55, execute: work)
+            guard let self, self.watchID == id else { return }
+            self.scan(url, id: id, delay: 0.55)
         }
         source.setCancelHandler { close(fd) }
         folderMonitor = source
@@ -389,18 +459,40 @@ enum Transform {
             try FileManager.default.moveItem(at: url, to: dest)
             var library = store.data
             for t in library.trays.indices {
-                for i in library.trays[t].items.indices where library.trays[t].items[i].file?.path == url.path
-                { library.trays[t].items[i].value = dest.path }
+                for i in library.trays[t].items.indices
+                where library.trays[t].items[i].file?.standardizedFileURL.path == url.standardizedFileURL.path
+                { library.trays[t].items[i].value = dest.standardizedFileURL.path }
             }
             store.data = library
+            updateClipPaths(from: url, to: dest)
         } catch { store.problem(error) }
     }
-    func background(_ action: @escaping () throws -> URL, _ id: UUID) {
+    func updateClipPaths(from url: URL, to dest: URL) {
+        var changed = false
+        for i in store.clips.indices
+        where store.clips[i].file?.standardizedFileURL.path == url.standardizedFileURL.path {
+            store.clips[i].value = dest.standardizedFileURL.path
+            changed = true
+        }
+        if changed { store.clipboard.save() }
+    }
+    func background(_ dest: URL, _ id: UUID, write: @escaping (URL) throws -> Void) {
         store.busy += 1
         Task {
-            defer { store.busy -= 1 }
+            defer {
+                store.busy -= 1
+                release(dest)
+            }
             do {
-                let result = try await Task.detached(priority: .userInitiated) { try action() }.value
+                let result = try await Task.detached(priority: .userInitiated) {
+                    let temporary = dest.deletingLastPathComponent().appendingPathComponent(
+                        "." + UUID().uuidString + "." + dest.pathExtension)
+                    defer { try? FileManager.default.removeItem(at: temporary) }
+                    try write(temporary)
+                    // Publish only a complete file, without replacing an external writer's output.
+                    try FileManager.default.moveItem(at: temporary, to: dest)
+                    return dest
+                }.value
                 store.add([.item(result)], to: id, reveal: true)
             } catch { store.problem(error) }
         }
@@ -409,31 +501,27 @@ enum Transform {
         do {
             let dest = try generated(
                 url.deletingPathExtension().lastPathComponent + " – " + type.rawValue + "." + type.suffix)
-            background(
-                {
-                    try Transform.convert(url, to: type, output: dest)
-                    return dest
-                }, id)
+            background(dest, id) { output in
+                try Transform.convert(url, to: type, output: output)
+            }
         } catch { store.problem(error) }
     }
     func zip(_ urls: [URL], id: UUID) {
         guard !urls.isEmpty else { return }
         do {
             let dest = try generated("Archive.zip")
-            background(
-                {
-                    let staging = FileManager.default.temporaryDirectory.appendingPathComponent(
-                        UUID().uuidString)
-                    try FileManager.default.createDirectory(at: staging, withIntermediateDirectories: true)
-                    defer { try? FileManager.default.removeItem(at: staging) }
-                    for u in urls {
-                        try FileManager.default.copyItem(
-                            at: u, to: Transform.destination(in: staging, name: u.lastPathComponent))
-                    }
-                    try Transform.run(
-                        "/usr/bin/ditto", ["-c", "-k", "--sequesterRsrc", staging.path, dest.path])
-                    return dest
-                }, id)
+            background(dest, id) { output in
+                let staging = FileManager.default.temporaryDirectory.appendingPathComponent(
+                    UUID().uuidString)
+                try FileManager.default.createDirectory(at: staging, withIntermediateDirectories: true)
+                defer { try? FileManager.default.removeItem(at: staging) }
+                for u in urls {
+                    try FileManager.default.copyItem(
+                        at: u, to: Transform.destination(in: staging, name: u.lastPathComponent))
+                }
+                try Transform.run(
+                    "/usr/bin/ditto", ["-c", "-k", "--sequesterRsrc", staging.path, output.path])
+            }
         } catch { store.problem(error) }
     }
     func recognize(_ url: URL, qr: Bool = false, temporary: Bool = false) {
@@ -463,6 +551,7 @@ enum Transform {
                 ? FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".png")
                 : try generated("Screenshot.png")
             Task {
+                defer { release(dest) }
                 try? await Task.sleep(nanoseconds: 350_000_000)
                 await Task.detached {
                     try? Transform.run("/usr/sbin/screencapture", ["-i", "-x", "-d", dest.path])
@@ -479,6 +568,7 @@ enum Transform {
     func export(_ item: Entry, to id: UUID) {
         do {
             let u = try generated(item.image == nil ? "Snippet.txt" : "Image.png")
+            defer { release(u) }
             try (item.image ?? Data(item.value.utf8)).write(to: u, options: .withoutOverwriting)
             store.add([.item(u)], to: id, reveal: true)
         } catch { store.problem(error) }

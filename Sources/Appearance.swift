@@ -54,7 +54,10 @@ struct Frost: NSViewRepresentable {
 }
 struct Glass: View {
     var solid: Bool = false
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.colorSchemeContrast) private var contrast
     var body: some View {
+        let solid = self.solid || reduceTransparency || contrast == .increased
         ZStack {
             #if !VERIFY
                 if !solid {
@@ -81,7 +84,10 @@ struct Glass: View {
 }
 struct GlassPill: View {
     var solid = false
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.colorSchemeContrast) private var contrast
     var body: some View {
+        let solid = self.solid || reduceTransparency || contrast == .increased
         ZStack {
             #if !VERIFY
                 if !solid { Frost().opacity(0.61) }
@@ -327,7 +333,7 @@ struct FocusStrip: View {
                 Glyph(
                     "stopwatch.fill", "Reset timer", color: .white.opacity(0.76), size: 27,
                     bg: .white.opacity(0.13)
-                ) { t.reset(t.resting ? s.prefs.breakMinutes : s.prefs.focusMinutes, rest: t.resting) }
+                ) { t.resetCurrent(s.prefs) }
                 Spacer(minLength: 1)
                 Button {
                     s.route(.focus)

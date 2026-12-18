@@ -29,7 +29,7 @@ import SwiftUI
     }
     for (idx, point) in points.enumerated() {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.6 + 0.4 * Double(idx)) {
-            player.active = idx == 1
+            player.apply(PlaybackSample.decode(["title": "Click test", "playing": idx == 1])!)
             click(point)
         }
     }

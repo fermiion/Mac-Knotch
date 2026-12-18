@@ -2,10 +2,10 @@
 
 ## Open and quit
 
-1. Quit the old app with Command-Q. Open **Mac Notch V1.1.dmg**, drag **Mac Knotch** onto **Applications** and choose **Replace** if asked. Eject the disk image. Open **Finder → Applications → Mac Knotch**. Only one installed copy is needed.
+1. Quit the old app with Command-Q. Open **Mac Knotch V1.2.dmg**, drag **Mac Knotch** onto **Applications** and choose **Replace** if asked. Eject the disk image. Open **Finder → Applications → Mac Knotch**. Only one installed copy is needed.
 2. The main window opens to **Live Activities**. Select **Test notch** for a six-second check at the top of each enabled display. Start a focus timer to try a continuing activity.
 3. Closing the window keeps the shelf and Dock icon available. Click the Dock icon or use **File → Open Mac Knotch** to get the window back. Click the small menu bar symbol to open Command Center. Right-click it for app commands.
-4. To stop the entire app, use **Quit Mac Knotch** in the sidebar, app menu or menu bar shortcut menu, or press **⌘Q** while the app is active.
+4. To stop the entire app, use **Quit Mac Knotch** in the sidebar, app menu or menu bar shortcut menu, or press **⌘Q** while the app is active. If screen recording is in progress, quit waits for the recorder. If it takes more than ten seconds, the app stays open. Stop recording from the menu bar and quit again.
 
 ## Appearance
 
@@ -19,7 +19,7 @@ On the first launch of an installed build from Applications, Mac Knotch asks mac
 
 **Follow Mac playback** starts enabled. Play a song or video in an app that publishes to macOS Now Playing. A track change shows a short title banner, then the small artwork and animated bars. A paused track stays in the notch for eight seconds. The bars indicate playback state and do not measure the sound. Recording and timer badges can appear beside the player.
 
-If the shelf is expanded, click its Home button to collapse it. If another source is selected, click **Use Auto** in Live Activities. **Reconnect** restarts detection. Check that macOS itself shows the track in Now Playing. The app cannot show a browser tab or player that supplies no playback information.
+If the shelf is expanded, click its Home button to collapse it. If another source is selected, click **Use Auto** in Live Activities. **Reconnect** restarts detection. When you click twice quickly, the player waits for confirmation before applying the second change. Check that macOS itself shows the track in Now Playing. The app cannot show a browser tab or player that supplies no playback information.
 
 Automatic playback uses the bundled [MediaRemote Adapter 0.9.1](https://github.com/ungive/mediaremote-adapter/tree/v0.9.1). It uses the system Perl interpreter and a private macOS media interface that may change. Artwork, title, artist and timing come from local playback events. Mac Knotch does not scan tabs or record audio for this feature. Music and Spotify notifications provide a fallback for track changes. To choose a player directly, enable direct controls in **Media & tools**, select the playing app in **Now Playing** and allow Automation if prompted. Local audio also works through the plus button. Direct player features depend on the player and macOS permissions.
 
@@ -53,6 +53,6 @@ Other missing areas include the Droplet Store and SDK, phone companion, Beam and
 
 The library is in `~/Library/Application Support/Mac Knotch`. If an existing Rill library is found before first use, that library and its original Keychain service are reused in place. Avoid running both versions at once. Notes, tasks, preferences and tray contents are stored in ordinary local files. Placing a clipboard item on a tray creates a separate copy outside the encrypted clipboard archive. Generated screenshots, recordings, conversions, snippets and ZIPs are under `Tray Files`. Clearing a tray leaves generated files in place. A watched folder adds newly appearing paths while Mac Knotch is running.
 
-Clipboard history starts off. When enabled, it keeps new items in memory. It skips marked confidential or transient content and excluded source apps. Unmarked sensitive copies can still be stored. Source identification is best effort. Persistent history uses AES-GCM and a local Keychain key. Turning off persistence deletes the encrypted file. Pausing history stops collection without clearing existing copies.
+Clipboard history starts off. When enabled, it keeps new items in memory. It skips marked confidential or transient content and excluded source apps. Unmarked sensitive copies can still be stored. Source identification is best effort. Use app names or bundle identifiers as exclusions. Copies near an app switch can be skipped. Pinned items count toward the history limit and survive reductions. Persistent history uses AES-GCM and a local Keychain key. Turning off persistence requests deletion of the encrypted file. If deletion fails, saving stops and **Retry deletion** appears in Clipboard settings. Pausing history stops collection without clearing existing copies.
 
 Optional functions may request Calendar, Camera, Microphone, Accessibility, Screen Recording, file or Automation access. Enable only the tools you need. The build is locally ad-hoc signed. It has no Apple Developer ID notarization, and rebuilding may require renewed permissions. A copy downloaded through another channel may be subject to Gatekeeper restrictions.

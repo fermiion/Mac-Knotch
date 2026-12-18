@@ -2,13 +2,15 @@
 
 <p align="center">Control playback, collect files, and check live activities from the top of your Mac screen.</p>
 
-<img src="Docs/notch-v1.1.gif" width="100%" alt="Mac Knotch V1.1 opens to Now Playing, switches to File Tray, Widgets, and Clipboard, then closes.">
+<img src="Docs/notch-v1.2.gif" width="100%" alt="Mac Knotch V1.2 opens to Now Playing, switches to File Tray, Widgets, and Clipboard, then closes.">
 
 <p align="center">
-  <strong><a href="https://github.com/fermiion/Mac-Knotch/releases/download/v2.3.2/Mac.Notch.V1.1.dmg">Download V1.1 for Apple Silicon</a></strong>
-  · <a href="https://github.com/fermiion/Mac-Knotch/releases/tag/v2.3.2">Release notes</a>
+  <strong><a href="https://github.com/fermiion/Mac-Knotch/releases/download/v2.4.0/Mac.Knotch.V1.2.dmg">Download V1.2 for Apple Silicon</a></strong>
+  · <a href="https://github.com/fermiion/Mac-Knotch/releases/tag/v2.4.0">Release notes</a>
   · <a href="Docs/Guide.md">User guide</a>
 </p>
+
+**New in V1.2** · Rapid playback clicks wait for confirmation, parallel exports keep separate files, and the compact dashboard keeps shortcuts and playback settings in view. [See all changes](Docs/Release.md)
 
 ## Inside Mac Knotch
 
@@ -16,11 +18,11 @@ Hover over the notch to pause a song, skip ahead, or switch audio outputs. Drag 
 
 | Now Playing | File Tray |
 | :---: | :---: |
-| [![Expanded player with track progress and playback controls](Docs/screenshots/now-playing.png)](Docs/screenshots/now-playing.png) | [![File Tray holding a link, a note, a color, and a code snippet](Docs/screenshots/file-tray.png)](Docs/screenshots/file-tray.png) |
+| [![Expanded player with track progress and playback controls](Docs/screenshots/now-playing.png)](Docs/screenshots/now-playing.png) | [![File Tray holding artwork, a color, a link, and a note](Docs/screenshots/file-tray.png)](Docs/screenshots/file-tray.png) |
 
 Open **Live Activities** to check which app is playing audio, start a focus timer, or choose what appears in the notch.
 
-[![Mac Knotch 2.3.2 dashboard with playback controls, a focus timer, and live activity settings](Docs/screenshots/live-activities.png)](Docs/screenshots/live-activities.png)
+[![Mac Knotch 2.4.0 dashboard with playback controls, a focus timer, and live activity settings](Docs/screenshots/live-activities.png)](Docs/screenshots/live-activities.png)
 
 <details>
 <summary><strong>Customize the shelf with Home widgets</strong></summary>
@@ -31,13 +33,13 @@ Choose up to four widgets, then drag them into place. The preview updates as you
 
 </details>
 
-*The animation and screenshots show V1.1 (app version 2.3.2) with sample media and files.*
+*The animation and screenshots show Mac Knotch V1.2 (2.4.0) with sample media and files.*
 
 ## Install
 
 Mac Knotch requires **Apple Silicon and macOS 14 or later**. The sidebar and floating panels use Liquid Glass on macOS 26 and later.
 
-1. [Download Mac Notch V1.1.dmg](https://github.com/fermiion/Mac-Knotch/releases/download/v2.3.2/Mac.Notch.V1.1.dmg) and open the disk image.
+1. [Download Mac Knotch V1.2.dmg](https://github.com/fermiion/Mac-Knotch/releases/download/v2.4.0/Mac.Knotch.V1.2.dmg) and open the disk image.
 2. Drag **Mac Knotch** to **Applications**. If you're updating, quit the app first and choose **Replace**.
 3. Eject the disk image and open **Mac Knotch** from Applications.
 
@@ -45,7 +47,7 @@ Closing the main window keeps the shelf active. Press **⌘Q** to quit.
 
 The build is locally signed and has no Apple notarization. macOS may display a warning or block it. You can also build from source.
 
-[Previous release (V1)](https://github.com/fermiion/Mac-Knotch/releases/tag/v2.2.0) · [All releases](https://github.com/fermiion/Mac-Knotch/releases)
+[V1.1](https://github.com/fermiion/Mac-Knotch/releases/tag/v2.3.2) · [V1](https://github.com/fermiion/Mac-Knotch/releases/tag/v2.2.0) · [All releases](https://github.com/fermiion/Mac-Knotch/releases)
 
 ## Build from source
 

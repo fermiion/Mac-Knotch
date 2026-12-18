@@ -32,6 +32,9 @@ func stamp(_ seconds: Double) -> String {
     var token: Timer?
     var done: () -> Void = {}
     var running: Bool { end != nil }
+    func resetCurrent(_ prefs: Preferences) {
+        reset(resting ? prefs.breakMinutes : prefs.focusMinutes, rest: resting)
+    }
     func reset(_ minutes: Int, rest: Bool = false) {
         token?.invalidate()
         end = nil
@@ -314,6 +317,7 @@ struct MetricsSubscription: ViewModifier {
             }
             do {
                 let url = try store.files.generated("Voice Memo.m4a")
+                defer { store.files.release(url) }
                 let rec = try AVAudioRecorder(
                     url: url,
                     settings: [

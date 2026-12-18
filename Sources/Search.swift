@@ -53,9 +53,15 @@ struct Calculate {
     }
     static func result(_ text: String) -> String? {
         guard !text.isEmpty, text.utf8.count < 220 else { return nil }
+        let parts = text.split(whereSeparator: { $0.isWhitespace })
+        guard !parts.isEmpty else { return nil }
+        func numeric(_ c: Character) -> Bool { c.isNumber || c == "." }
+        for (a, b) in zip(parts, parts.dropFirst()) {
+            if let left = a.last, let right = b.first, numeric(left) && numeric(right) { return nil }
+        }
         var parser = Calculate(
             chars: Array(
-                text.replacingOccurrences(of: " ", with: "").replacingOccurrences(of: "×", with: "*")
+                parts.joined().replacingOccurrences(of: "×", with: "*")
                     .replacingOccurrences(of: "÷", with: "/").replacingOccurrences(of: "−", with: "-")))
         guard let v = parser.expression(), parser.token == nil else { return nil }
         return String(format: "%.12g", v)
@@ -352,7 +358,10 @@ struct HistoryView: View {
                     s.prefs.clipboard.toggle()
                     s.clipboard.monitor()
                 }
-                Text(s.prefs.savedClips ? "Encrypted" : "Memory only").font(.caption).foregroundStyle(
+                Text(
+                    s.prefs.pendingClipDeletion == true
+                        ? "Deletion pending" : s.prefs.savedClips ? "Encrypted" : "Memory only"
+                ).font(.caption).foregroundStyle(
                     .secondary)
                 Spacer()
                 Glyph("trash", "Clear history", color: .subtle, size: 26) { confirm = true }

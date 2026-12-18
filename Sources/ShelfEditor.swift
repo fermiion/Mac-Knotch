@@ -51,7 +51,8 @@ struct ShelfEditor: View {
             livePreview
             active
             if details {
-                ScrollView { LayoutEditor(home: true).padding(.trailing, 7) }
+                ScrollView { LayoutEditor(home: true).padding(.trailing, 9) }.scrollIndicatorsFlash(
+                    onAppear: true)
             } else {
                 filters
                 if visible.isEmpty {
@@ -65,8 +66,8 @@ struct ShelfEditor: View {
                             spacing: 11
                         ) {
                             ForEach(visible) { tool in card(tool) }
-                        }.padding(.bottom, 4)
-                    }
+                        }.padding(.bottom, 4).padding(.trailing, 9)
+                    }.scrollIndicators(.visible).scrollIndicatorsFlash(onAppear: true)
                 }
             }
         }.padding(19).background(Color.ink)
@@ -164,6 +165,10 @@ struct ShelfEditor: View {
             }.font(.system(size: 11, weight: .semibold)).padding(3).background(
                 .white.opacity(0.08), in: Capsule())
             Spacer()
+            if visible.count > 8 {
+                Label("\(visible.count) widgets", systemImage: "arrow.up.arrow.down")
+                    .font(.caption).foregroundStyle(.secondary).help("Scroll to see all widgets")
+            }
             HStack {
                 Image(systemName: "magnifyingglass").opacity(0.62)
                 TextField("Search widgets", text: $query).textFieldStyle(.plain)

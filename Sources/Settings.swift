@@ -28,6 +28,7 @@ struct SettingsView: View {
     @LocalState var tab: SectionName = .overview
     @LocalState var login = SMAppService.mainApp.status == .enabled
     @LocalState var confirm = false
+    @LocalState var pendingLimit: Int?
     var body: some View {
         Group {
             if tab == .shelf {
@@ -55,11 +56,7 @@ struct SettingsView: View {
                     Emblem(side: 37)
                     VStack(alignment: .leading) {
                         Text("Mac Knotch").font(.system(size: 18, weight: .bold)).lineLimit(1)
-                        Text(
-                            "Version "
-                                + (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString")
-                                    as? String ?? "2.3.2")
-                        ).font(.caption).foregroundStyle(.secondary)
+                        Text(Release.display).font(.caption).foregroundStyle(.secondary)
                     }
                 }.padding(.bottom, 25).padding(.leading, 8)
                 ForEach(SectionName.allCases, id: \.self) { section in
@@ -118,21 +115,26 @@ struct SettingsView: View {
                         }
                     }
                 }
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 17) {
-                        switch tab {
-                        case .overview: ActivityOverview(player: s.player, timer: s.timer, sys: s.system)
-                        case .general: general
-                        case .file: files
-                        case .clipboard: clipboard
-                        case .integration: tools
-                        case .shelf: EmptyView()
-                        case .command: LayoutEditor(home: false)
-                        case .keys: KeyEditor()
-                        }
-                    }.padding(.trailing, 9).padding(.bottom, 15).frame(
-                        maxWidth: .infinity, alignment: .leading)
-                }.id(tab)
+                GeometryReader { bounds in
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 17) {
+                            switch tab {
+                            case .overview:
+                                ActivityOverview(
+                                    player: s.player, timer: s.timer, sys: s.system,
+                                    compact: bounds.size.height < 530)
+                            case .general: general
+                            case .file: files
+                            case .clipboard: clipboard
+                            case .integration: tools
+                            case .shelf: EmptyView()
+                            case .command: LayoutEditor(home: false)
+                            case .keys: KeyEditor()
+                            }
+                        }.padding(.trailing, 9).padding(.bottom, 15).frame(
+                            maxWidth: .infinity, alignment: .leading)
+                    }.id(tab)
+                }
             }.padding(27)
         }.toggleStyle(.switch).controlSize(.small)
             .alert("Delete stored clipboard history?", isPresented: $confirm) {
@@ -242,19 +244,52 @@ struct SettingsView: View {
         Text(
             "History skips concealed, temporary and automatically generated items. Apps can copy sensitive text without marking it. Add exclusions below."
         ).foregroundStyle(.secondary).lineSpacing(4)
-        Toggle(
-            "Keep encrypted history after quitting",
-            isOn: Binding(
-                get: { s.prefs.savedClips },
-                set: { if $0 { s.clipboard.persistence(true) } else { confirm = true } }))
+        if s.prefs.pendingClipDeletion == true {
+            Text("Saving stopped, but the old encrypted history could not be deleted.").foregroundStyle(
+                .secondary)
+            Button("Retry deletion") { s.clipboard.persistence(false) }
+        } else {
+            Toggle(
+                "Keep encrypted history after quitting",
+                isOn: Binding(
+                    get: { s.prefs.savedClips },
+                    set: { if $0 { s.clipboard.persistence(true) } else { confirm = true } }))
+        }
         Text(
             "History uses memory by default. Saving history uses AES-GCM with a key in Keychain. Notes and tray items are saved separately as ordinary files."
         ).foregroundStyle(.secondary).lineSpacing(4)
-        Picker("History limit", selection: $s.prefs.capacity) {
+        Picker(
+            "History limit",
+            selection: Binding(
+                get: { s.prefs.capacity },
+                set: { value in
+                    if s.clipboard.limited(s.clips, capacity: value).count < s.clips.count {
+                        pendingLimit = value
+                    } else {
+                        s.clipboard.setLimit(value)
+                    }
+                })
+        ) {
             ForEach([25, 50, 100, 250, 500], id: \.self) { Text("\($0) items").tag($0) }
         }.frame(maxWidth: 260)
+            .alert(
+                "Remove older clipboard items?",
+                isPresented: Binding(
+                    get: { pendingLimit != nil }, set: { if !$0 { pendingLimit = nil } }
+                ), presenting: pendingLimit
+            ) { limit in
+                Button("Apply limit", role: .destructive) { s.clipboard.setLimit(limit) }
+                Button("Cancel", role: .cancel) {}
+            } message: { limit in
+                Text("Keep up to \(limit) items. Pinned items always stay, even above the limit.")
+            }
+        Text("Pinned items count toward the limit and are never removed automatically.").font(.caption)
+            .foregroundStyle(.secondary)
         Divider()
         Cap("Excluded apps", .sea)
+        Text(
+            "Use app names or bundle identifiers. Detection is best effort. Copies during app switches may be skipped."
+        ).foregroundStyle(.secondary)
         TextField("Comma-separated application names", text: $s.prefs.excluded).textFieldStyle(.roundedBorder)
         Pill("Open history", "clipboard") { s.route(.clipboard) }
     }

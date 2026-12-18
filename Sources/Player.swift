@@ -74,6 +74,39 @@ struct ProgressReader<Content: View>: View {
     var manualTask: Process?
     private var monitoring = false
     private var transportRequest = 0
+    private var inFlight: Bool?
+    private var desired: Bool?
+    private var transportTimeout: DispatchWorkItem?
+
+    private func cancelTransport() {
+        transportRequest += 1
+        transportTimeout?.cancel()
+        transportTimeout = nil
+        desired = nil
+        inFlight = nil
+    }
+
+    func transportExpired() {
+        guard inFlight != nil else { return }
+        let unconfirmed = desired != active
+        cancelTransport()
+        if unconfirmed {
+            connection = "Playback change unconfirmed"
+            failure("The player didn’t confirm the change. Check playback or reconnect in Live Activities.")
+        }
+    }
+
+    private func confirmTransport(changedTrack: Bool) {
+        guard let target = inFlight else { return }
+        let next = desired
+        if changedTrack {
+            cancelTransport()
+            return
+        }
+        guard target == active else { return }
+        cancelTransport()
+        if let next, next != active { toggle() }
+    }
     private func updateLyric() {
         let now = progress
         var low = 0
@@ -186,7 +219,7 @@ struct ProgressReader<Content: View>: View {
         audio?.stop()
     }
     func cancelPending() {
-        transportRequest += 1
+        cancelTransport()
         expiry?.cancel()
         pauseExpiry?.cancel()
         clearJob?.cancel()
@@ -249,6 +282,7 @@ struct ProgressReader<Content: View>: View {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.65, execute: job)
     }
     func clear() {
+        cancelTransport()
         pauseExpiry?.cancel()
         expiry?.cancel()
         sample = nil
@@ -267,6 +301,7 @@ struct ProgressReader<Content: View>: View {
         guard source != "Local" else { return }
         clearJob?.cancel()
         clearJob = nil
+        let hadTrack = sample != nil
         let different = sample?.identity != value.identity
         let newImage = different || sample?.image !== value.image
         let wasPlaying = active
@@ -297,6 +332,7 @@ struct ProgressReader<Content: View>: View {
         } else if wasPlaying {
             pauseGrace()
         }
+        confirmTransport(changedTrack: hadTrack && different)
     }
     func choose() {
         let p = NSOpenPanel()
@@ -374,10 +410,26 @@ struct ProgressReader<Content: View>: View {
         }
     }
     func toggle() {
+        // Serialize transport until the player reports the actual state.
+        if source == "Auto" || manual {
+            if let wanted = desired {
+                desired = !wanted
+                return
+            }
+            inFlight = !active
+            desired = !active
+            transportRequest += 1
+            let id = transportRequest
+            let timeout = DispatchWorkItem { [weak self] in
+                guard self?.transportRequest == id else { return }
+                self?.transportExpired()
+            }
+            transportTimeout = timeout
+            DispatchQueue.main.asyncAfter(deadline: .now() + (manual ? 5 : 2.5), execute: timeout)
+        }
         if source == "Auto" {
             if !feed.live && monitoring { reconnect() }
             // The stream is independent of transport. Reconnecting must not eat a click.
-            transportRequest += 1
             let request = transportRequest
             let identity = sample?.identity
             let wasPlaying = active
@@ -394,8 +446,15 @@ struct ProgressReader<Content: View>: View {
             let alternate = toggleFirst ? direct : 2
             feed.send(["send", "--force", String(primary)]) { [weak self] accepted in
                 guard !accepted, let self, matches(self) else { return }
+                guard self.desired != self.active else {
+                    self.cancelTransport()
+                    return
+                }
                 self.feed.send(["send", "--force", String(alternate)]) { [weak self] retried in
                     guard !retried, let self, matches(self) else { return }
+                    let needed = self.desired != self.active
+                    self.cancelTransport()
+                    guard needed else { return }
                     self.connection = "Playback control unavailable"
                     self.failure("Start playback in a supported app or choose a player in Media & tools.")
                 }
@@ -480,6 +539,7 @@ struct ProgressReader<Content: View>: View {
         let target = source
         let id = target == "Music" ? "com.apple.Music" : "com.spotify.client"
         guard !NSRunningApplication.runningApplications(withBundleIdentifier: id).isEmpty else {
+            cancelTransport()
             if sample != nil { clear() }
             let status = "Open " + target + " to begin"
             if connection != status { connection = status }
@@ -504,6 +564,7 @@ struct ProgressReader<Content: View>: View {
         manualTask = p
         do { try p.run() } catch {
             manualTask = nil
+            cancelTransport()
             connection = "Automation unavailable"
             return
         }
@@ -515,6 +576,7 @@ struct ProgressReader<Content: View>: View {
                 guard let fields = try? JSONSerialization.jsonObject(with: bytes) as? [Any],
                     fields.count == 5, let name = fields[0] as? String
                 else {
+                    self.cancelTransport()
                     self.connection = "Play a track and allow Automation"
                     self.lost()
                     return

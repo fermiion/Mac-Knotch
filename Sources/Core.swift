@@ -149,6 +149,7 @@ struct Preferences: Codable {
     var shortcuts: [String: Shortcut] = [:]
     var clipboard = false, savedClips = false, externalMedia = false, calendars = false
     var excluded = "1Password, Bitwarden, Passwords, KeePassXC"
+    var pendingClipDeletion: Bool?
     var capacity = 100
     var focusMinutes = 25, breakMinutes = 5
     var startPage = Page.home
@@ -408,7 +409,10 @@ final class Archive {
         body(&data.trays[index])
     }
     func newTray() {
-        let tray = Tray(name: "Tray \(data.trays.count)", color: data.trays.count % 5)
+        let names = Set(data.trays.map { $0.name.lowercased() })
+        var index = 2
+        while names.contains("tray \(index)") { index += 1 }
+        let tray = Tray(name: "Tray \(index)", color: data.trays.count % 5)
         data.trays.append(tray)
         openTray(tray.id)
     }
