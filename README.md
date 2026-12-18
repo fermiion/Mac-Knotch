@@ -5,12 +5,12 @@
 <img src="Docs/Mac%20Knotch%20V1.2.2/Preview.gif" width="100%" alt="Mac Knotch V1.2.2 opens to Now Playing, switches to File Tray, Widgets, and Clipboard, then closes.">
 
 <p align="center">
-  <strong><a href="https://github.com/fermiion/Mac-Knotch/releases/download/v2.4.0/Mac.Knotch.V1.2.dmg">Download V1.2 for Apple Silicon</a></strong>
-  · <a href="https://github.com/fermiion/Mac-Knotch/releases/tag/v2.4.0">Release notes</a>
+  <strong><a href="https://github.com/fermiion/Mac-Knotch/releases/download/v2.4.2/Mac.Knotch.V1.2.2.dmg">Download V1.2.2 for Apple Silicon</a></strong>
+  · <a href="https://github.com/fermiion/Mac-Knotch/releases/tag/v2.4.2">Release notes</a>
   · <a href="Docs/Guide.md">User guide</a>
 </p>
 
-**Source version · Mac Knotch V1.2.2** (2.4.2, build 14) hides the shelf when idle and uses a compact volume display. [Build from source](#build-from-source) for these changes. The latest published installer is **V1.2** (2.4.0). [Version history](Docs/Releases.md)
+**New in V1.2.2** · The shelf hides when idle. Adjusting volume temporarily hides side badges, and buttons respond without a white flash. [Version history](Docs/Releases.md)
 
 ## Inside Mac Knotch
 
@@ -39,7 +39,7 @@ Choose up to four widgets, then drag them into place. The preview updates as you
 
 Mac Knotch requires **Apple Silicon and macOS 14 or later**. The sidebar and floating panels use Liquid Glass on macOS 26 and later.
 
-1. [Download Mac Knotch V1.2.dmg](https://github.com/fermiion/Mac-Knotch/releases/download/v2.4.0/Mac.Knotch.V1.2.dmg) and open the disk image.
+1. [Download Mac Knotch V1.2.2.dmg](https://github.com/fermiion/Mac-Knotch/releases/download/v2.4.2/Mac.Knotch.V1.2.2.dmg) and open the disk image.
 2. Drag **Mac Knotch** to **Applications**. If you're updating, quit the app first and choose **Replace**.
 3. Eject the disk image and open **Mac Knotch** from Applications.
 
@@ -47,7 +47,7 @@ Closing the main window keeps the shelf active. Press **⌘Q** to quit.
 
 The build is locally signed and has no Apple notarization. macOS may display a warning or block it. You can also build from source.
 
-[V1.1](https://github.com/fermiion/Mac-Knotch/releases/tag/v2.3.2) · [V1](https://github.com/fermiion/Mac-Knotch/releases/tag/v2.2.0) · [All releases](https://github.com/fermiion/Mac-Knotch/releases)
+[V1.2](https://github.com/fermiion/Mac-Knotch/releases/tag/v2.4.0) · [V1.1](https://github.com/fermiion/Mac-Knotch/releases/tag/v2.3.2) · [V1](https://github.com/fermiion/Mac-Knotch/releases/tag/v2.2.0) · [All releases](https://github.com/fermiion/Mac-Knotch/releases)
 
 ## Build from source
 
