@@ -1,4 +1,4 @@
-# Mac Knotch V1.2.2 (2.4.2, build 14)
+# Mac Knotch 2.4.2 (build 14)
 
 On 18 December 2026, 114 automated checks passed with synthetic data. The suite rendered 58 offscreen views plus the motion preview. The AppKit test process opened and reopened the window, received simulated Now Playing events and handled Command-Q. The recording test used a simulated callback and a temporary file. Concurrent export and watched-folder checks used real temporary files.
 

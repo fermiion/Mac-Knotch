@@ -1,4 +1,4 @@
-# Mac Knotch V1.2.2 user guide
+# Mac Knotch 2.4.2 user guide
 
 ## Open and quit
 

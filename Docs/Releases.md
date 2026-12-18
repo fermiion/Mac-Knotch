@@ -4,7 +4,7 @@
 
 ## Mac Knotch 2.4.2
 
-Installer **Mac Knotch V1.2.2.dmg**
+Installer [Mac Knotch 2.4.2.dmg](https://github.com/fermiion/Mac-Knotch/releases/download/v2.4.2/Mac-Knotch-2.4.2.dmg)
 
 Build 14 hides the shelf when idle. Pausing music hides its badge immediately, and files saved in the tray no longer keep the notch visible. Hover, click or drag to the top center to reopen it. [Verification results](Verification.md)
 
@@ -12,7 +12,7 @@ This release also includes the changes from build 13. The compact volume control
 
 ## Mac Knotch 2.4.0
 
-Build 12 for Apple Silicon and macOS 14 or later. The installer is **Mac Knotch V1.2.dmg**. It is locally signed and has no Apple notarization.
+Build 12 for Apple Silicon and macOS 14 or later. The installer is [Mac Knotch 2.4.0.dmg](https://github.com/fermiion/Mac-Knotch/releases/download/v2.4.0/Mac-Knotch-2.4.0.dmg). It is locally signed and has no Apple notarization.
 
 - Playback waits for confirmation before acting on rapid clicks and reports unconfirmed changes.
 - Clipboard exclusions check app names and bundle identifiers. History reductions preserve pins, repeat copies refresh attribution and failed archive deletion can be retried.
@@ -28,18 +28,20 @@ SHA-256 `39f819199818ccc23c54446523ed4bd3a73a9720a668260328525a63087759f2`
 
 ## Mac Knotch 2.3.2
 
-Mac Knotch V1.1 contains Mac Knotch 2.3.2 for Apple Silicon Macs running macOS 14 or later.
+Mac Knotch 2.3.2 runs on Apple Silicon Macs running macOS 14 or later.
 
 - Play and pause now use the commands the player supports. Reconnecting no longer drops the first click.
 - Buttons respond across their full area with a brief highlight and spring animation. Reduce Motion keeps the highlight.
 - The new orange icon and banner accompany a redesigned dashboard with Liquid Glass on macOS 26 and later. The notch keeps its black fade and frosted controls.
 
-Download **Mac Knotch V1.1.dmg**, drag Mac Knotch to Applications and eject the disk image. If you are updating an existing copy, quit the app first.
+Download [Mac Knotch 2.3.2.dmg](https://github.com/fermiion/Mac-Knotch/releases/download/v2.3.2/Mac-Knotch-2.3.2.dmg), drag Mac Knotch to Applications and eject the disk image. If you are updating an existing copy, quit the app first.
 
 This build is locally signed and has no Apple notarization. macOS may block opening it. Automatic playback uses a private macOS interface and depends on the active player.
 
 The SHA-256 checksum of the disk image is `e8d1e7ace3e9fd6e7c38bf8bbf079371e26cdf53528f9be76c7c35f46e8e9ede`.
 
 ## Mac Knotch 2.1.1
+
+Installer [Mac Knotch 2.1.1.dmg](https://github.com/fermiion/Mac-Knotch/releases/download/v2.1.1/Mac-Knotch-2.1.1.dmg)
 
 The [first release](https://github.com/fermiion/Mac-Knotch/releases/tag/v2.1.1) includes the compact Now Playing shelf, drag-and-drop file trays and customizable widgets.

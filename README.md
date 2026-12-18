@@ -2,10 +2,10 @@
 
 <p align="center">Control playback, collect files, and check live activities from the top of your Mac screen.</p>
 
-<img src="Docs/Mac%20Knotch%20V1.2.2/Preview.gif" width="100%" alt="Mac Knotch V1.2.2 opens to Now Playing, switches to File Tray, Widgets, and Clipboard, then closes.">
+<img src="Docs/Mac%20Knotch%20V1.2.2/Preview.gif" width="100%" alt="Mac Knotch 2.4.2 opens to Now Playing, switches to File Tray, Widgets, and Clipboard, then closes.">
 
 <p align="center">
-  <strong><a href="https://github.com/fermiion/Mac-Knotch/releases/download/v2.4.2/Mac.Knotch.V1.2.2.dmg">Download 2.4.2 for Apple Silicon</a></strong>
+  <strong><a href="https://github.com/fermiion/Mac-Knotch/releases/download/v2.4.2/Mac-Knotch-2.4.2.dmg">Download 2.4.2 for Apple Silicon</a></strong>
   · <a href="https://github.com/fermiion/Mac-Knotch/releases/tag/v2.4.2">Release notes</a>
   · <a href="Docs/Guide.md">User guide</a>
 </p>
@@ -22,7 +22,7 @@ Hover at the top center of the screen to pause a song, skip ahead, or switch aud
 
 Open **Live Activities** to check which app is playing audio, start a focus timer, or choose what appears in the notch.
 
-[![Mac Knotch V1.2.2 dashboard with playback controls, a focus timer, and live activity settings](Docs/Mac%20Knotch%20V1.2.2/live-activities.png)](Docs/Mac%20Knotch%20V1.2.2/live-activities.png)
+[![Mac Knotch 2.4.2 dashboard with playback controls, a focus timer, and live activity settings](Docs/Mac%20Knotch%20V1.2.2/live-activities.png)](Docs/Mac%20Knotch%20V1.2.2/live-activities.png)
 
 <details>
 <summary><strong>Customize the shelf with Home widgets</strong></summary>
@@ -33,13 +33,13 @@ Choose up to four widgets, then drag them into place. The preview updates as you
 
 </details>
 
-*The animation and screenshots show Mac Knotch V1.2.2 (2.4.2) with sample media and files.*
+*The animation and screenshots show Mac Knotch 2.4.2 with sample media and files.*
 
 ## Install
 
 Mac Knotch requires **Apple Silicon and macOS 14 or later**. The sidebar and floating panels use Liquid Glass on macOS 26 and later.
 
-1. [Download Mac Knotch V1.2.2.dmg](https://github.com/fermiion/Mac-Knotch/releases/download/v2.4.2/Mac.Knotch.V1.2.2.dmg) and open the disk image.
+1. [Download Mac Knotch 2.4.2.dmg](https://github.com/fermiion/Mac-Knotch/releases/download/v2.4.2/Mac-Knotch-2.4.2.dmg) and open the disk image.
 2. Drag **Mac Knotch** to **Applications**. If you're updating, quit the app first and choose **Replace**.
 3. Eject the disk image and open **Mac Knotch** from Applications.
 
