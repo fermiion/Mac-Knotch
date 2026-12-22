@@ -10,6 +10,7 @@ struct CommandView: View {
     @LocalState var options = false
     @LocalState var hover: Tool?
     @Namespace var selector
+    var quit: () -> Void = { NSApp.terminate(nil) }
     var body: some View {
         VStack(spacing: 8) {
             if systemPage {
@@ -54,24 +55,6 @@ struct CommandView: View {
             }
             HStack {
                 Glyph("ellipsis", "More actions", size: 36, bg: .white.opacity(0.14)) { options.toggle() }
-                    .popover(isPresented: $options, arrowEdge: .bottom) {
-                        VStack(alignment: .leading, spacing: 14) {
-                            Button("Launcher") {
-                                options = false
-                                s.route(.launcher)
-                            }
-                            Button("Audio output") {
-                                options = false
-                                s.route(.audio)
-                            }
-                            Button("Close Command Center") {
-                                options = false
-                                s.closePanel(.center)
-                            }
-                            Divider()
-                            Button("Quit Mac Knotch") { NSApp.terminate(nil) }
-                        }.buttonStyle(Press()).padding(16).frame(width: 205)
-                    }
                 Spacer()
                 HStack(spacing: 1) {
                     pageButton(false, "square.grid.2x2.fill")
@@ -82,7 +65,47 @@ struct CommandView: View {
                     s.route(.settings)
                 }
             }.frame(height: 37)
-        }.padding(9).animation(s.quick, value: systemPage)
+        }
+        .padding(9).animation(s.quick, value: systemPage)
+        .allowsHitTesting(!options).accessibilityHidden(options)
+        .overlay(alignment: .bottomLeading) {
+            // This panel dismisses on outside mouse-down. Keep the actions inside its window.
+            if options {
+                ZStack(alignment: .bottomLeading) {
+                    Color.black.opacity(0.24).contentShape(Rectangle())
+                        .onTapGesture { options = false }
+                    VStack(spacing: 1) {
+                        action("Launcher", "magnifyingglass") { s.route(.launcher) }
+                        action("Audio output", "speaker.wave.2") { s.route(.audio) }
+                        action("Close Command Center", "xmark") { s.closePanel(.center) }
+                        Divider().padding(.vertical, 4)
+                        action("Quit Mac Knotch", "power", perform: quit)
+                    }
+                    .padding(6).frame(width: 216)
+                    .background(Color(white: 0.16), in: RoundedRectangle(cornerRadius: 16))
+                    .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(.white.opacity(0.13)).allowsHitTesting(false))
+                    .shadow(color: .black.opacity(0.32), radius: 10, y: 4)
+                    .padding(.leading, 12).padding(.bottom, 51)
+                }
+                .onExitCommand { options = false }
+            }
+        }
+    }
+
+    private func action(_ title: String, _ symbol: String, perform: @escaping () -> Void) -> some View {
+        Button {
+            options = false
+            perform()
+        } label: {
+            HStack(spacing: 9) {
+                Image(systemName: symbol).frame(width: 16).foregroundStyle(.secondary)
+                Text(title).font(.system(size: 13, weight: .medium))
+            }
+            .padding(.horizontal, 9).frame(maxWidth: .infinity, alignment: .leading)
+            .frame(height: 32).contentShape(Rectangle())
+        }
+        .buttonStyle(CommandActionStyle())
+        .accessibilityLabel(title)
     }
     func pageButton(_ system: Bool, _ icon: String) -> some View {
         Button {
@@ -98,6 +121,15 @@ struct CommandView: View {
                     }
                 }
         }.help(system ? "System Stats" : "Controls")
+    }
+}
+private struct CommandActionStyle: ButtonStyle {
+    @LocalState private var hover = false
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .background(.white.opacity(hover ? 0.09 : 0), in: RoundedRectangle(cornerRadius: 9))
+            .opacity(configuration.isPressed ? 0.6 : 1)
+            .onHover { hover = $0 }
     }
 }
 struct MiniGraph: View {

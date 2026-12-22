@@ -222,6 +222,8 @@ import SwiftUI
                 "Filled " + t.rawValue,
                 PanelContent(tool: t).environmentObject(s).frame(width: sz.width, height: sz.height))
         }
+        try render("Command actions", CommandView(player: s.player, timer: s.timer, sys: s.system, options: true)
+            .frame(width: 342, height: 380).knotchStyle().background(Color.black))
         for section in SectionName.allCases {
             try render(
                 "Settings " + section.rawValue,
