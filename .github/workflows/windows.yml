@@ -1,0 +1,48 @@
+name: Windows
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'Windows/**'
+      - '.github/workflows/windows.yml'
+      - 'Resources/Banner*.png'
+      - 'Artwork/Mac Knotch Logo.png'
+permissions:
+  contents: read
+jobs:
+  desktop:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet restore Windows/MacKnotch.csproj --locked-mode
+      - run: dotnet publish Windows/MacKnotch.csproj --no-restore -c Release -o dist
+      - name: Exercise the packaged Windows desktop app
+        shell: pwsh
+        run: |
+          $app = Start-Process -FilePath "$pwd/dist/Mac-Knotch.exe" -ArgumentList '--self-test' -WorkingDirectory $pwd.Path -PassThru
+          if (!$app.WaitForExit(90000)) {
+            $app.Kill()
+            throw "Windows UI test timed out"
+          }
+          Get-Content smoke-results/checks.txt
+          if ($app.ExitCode -ne 0 -or !(Select-String -Path smoke-results/checks.txt -Pattern '^PASS$')) {
+            throw "Windows tests failed with exit code $($app.ExitCode)"
+          }
+          Get-FileHash dist/Mac-Knotch.exe -Algorithm SHA256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-checks
+          path: smoke-results/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mac-Knotch-win-x64
+          path: dist/Mac-Knotch.exe
+          compression-level: 0
+          if-no-files-found: error

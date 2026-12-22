@@ -1,0 +1,86 @@
+namespace Knotch;
+
+internal sealed partial class KnotchApp
+{
+    static string Results => Directory.CreateDirectory(Path.Combine(Environment.CurrentDirectory, "smoke-results")).FullName;
+    static void Report(string text) => File.AppendAllText(Path.Combine(Results, "checks.txt"), text + "\n");
+    static IEnumerable<T> Visuals<T>(DependencyObject root) where T : DependencyObject
+    {
+        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+        {
+            var child = VisualTreeHelper.GetChild(root, i);
+            if (child is T found) yield return found;
+            foreach (var item in Visuals<T>(child)) yield return item;
+        }
+    }
+    static void Click(Window w, string name)
+    {
+        w.UpdateLayout();
+        var b = Visuals<Button>(w).FirstOrDefault(b => b.IsVisible && b.IsEnabled && System.Windows.Automation.AutomationProperties.GetName(b) == name)
+            ?? throw new InvalidOperationException("Missing button " + name);
+        b.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Report("Clicked " + name);
+    }
+    static void Capture(Window window, string name)
+    {
+        window.UpdateLayout();
+        var visual = (FrameworkElement)window.Content;
+        var bitmap = new RenderTargetBitmap((int)Math.Ceiling(visual.ActualWidth * 2), (int)Math.Ceiling(visual.ActualHeight * 2), 192, 192, PixelFormats.Pbgra32);
+        bitmap.Render(visual);
+        var png = new PngBitmapEncoder(); png.Frames.Add(BitmapFrame.Create(bitmap));
+        using var file = File.Create(Path.Combine(Results, name + ".png")); png.Save(file);
+        Report("Rendered " + name);
+    }
+    async void SelfTest()
+    {
+        int exit = 1;
+        try
+        {
+            Report("Windows " + Environment.OSVersion + " · " + Version);
+            prefs.Reduce = true;
+            foreach (var name in sections) { ShowSection(name); dashboard.UpdateLayout(); Report("Opened " + name); }
+            ReadStats(); ToggleTimer(); if (!finish.HasValue) throw new Exception("Timer"); ResetTimer();
+            var demo = Enumerable.Range(1, 12).Select(i => Path.Combine(root, $"File {i}.txt")).ToArray();
+            foreach (var f in demo) File.WriteAllText(f, "Sample");
+            var data = new DataObject(); data.SetData(DataFormats.FileDrop, demo); Accept(data); Accept(data);
+            if (Paths.Count != 12) throw new Exception("Tray duplicates");
+            clips.Add(new("Sample text")); prefs.RememberClips = true; ClipsChanged(); clips.Clear(); ReadClips();
+            if (clips.Count != 1) throw new Exception("Clipboard round trip");
+            clips.Clear(); prefs.RememberClips = false; ClipsChanged();
+            music.Local = true; music.Index = 0; music.Title = "Afterglow"; music.Artist = "Sample playlist"; music.Source = "Local";
+            music.Duration = 238; music.Queue = ["Afterglow.mp3", "Harbour Lights.mp3", "Daybreak.mp3", "Low Tide.mp3"];
+            ShowSection("Live Activities"); await Task.Delay(240); Capture(dashboard, "dashboard");
+            var shelf = shelves.First();
+            shelf.ShowPage("Shelf"); await Task.Delay(160); Click(shelf, "Up Next"); await Task.Delay(100);
+            if (!Visuals<TextBlock>(shelf).Any(t => t.Text == "Daybreak")) throw new Exception("Missing next track");
+            Capture(shelf, "queue");
+            foreach (var page in new[] { "Widgets", "Clipboard", "File Tray" })
+            {
+                shelf.ShowPage(page); await Task.Delay(180); Capture(shelf, page.Replace(" ", ""));
+            }
+            Click(shelf, "Next page"); await Task.Delay(160);
+            if (!Visuals<TextBlock>(shelf).Any(t => t.Text == "File 12.txt")) throw new Exception("Paging");
+            shelf.Collapse();
+            Open("Command Center"); await Task.Delay(220);
+            var cc = tools["Command Center"]; Capture(cc, "command");
+            Click(cc, "System activity"); Click(cc, "Controls"); Click(cc, "More actions"); Click(cc, "Audio output");
+            await Task.Delay(220);
+            if (tools.ContainsKey("Command Center")) throw new Exception("Menu did not close");
+            Capture(tools["Audio"], "audio"); Click(tools["Audio"], "Close");
+            foreach (var tool in new[] { "Now Playing", "Notes", "Tasks", "Calendar", "Pomodoro", "Clock", "System Stats", "Stay Awake", "Launcher", "QR Code", "Text Capture", "Voice Memo", "Window Snap", "Breather", "Teleprompter", "Action Ring", "Floating Tray", "Clipboard" })
+            {
+                Open(tool); await Task.Delay(60); tools[tool].UpdateLayout(); CloseTool(tool); Report("Opened " + tool);
+            }
+            prefs.Notes = "Persisted"; Save();
+            if (!File.ReadAllText(Path.Combine(root, "library.json")).Contains("Persisted")) throw new Exception("Preferences");
+            Report("PASS"); exit = 0;
+        }
+        catch (Exception e) { Report(e.ToString()); }
+        finally
+        {
+            stopping = true; saveTimer.Stop();
+            try { Directory.Delete(root, true); } catch (IOException) { }
+            Shutdown(exit);
+        }
+    }
+}
