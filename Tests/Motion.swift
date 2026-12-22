@@ -7,27 +7,32 @@ import UniformTypeIdentifiers
 // This is an offline preview and does not measure display refresh or input latency.
 struct MotionSample {
     let time: Double
-    var page: Page { time < 1.74 ? .home : time < 3.06 ? .tray : time < 4.30 ? .widgets : .clipboard }
-    var previous: Page? { page == .home ? nil : page == .tray ? .home : page == .widgets ? .tray : .widgets }
+    var page: Page { time < 4.1 ? .home : .tray }
+    var previous: Page? { page == .home ? nil : .home }
+    var queue: Bool { time >= 1.52 && time < 4.55 }
+    var reveal: Double {
+        Spring(response: 0.34, dampingRatio: 0.90).value(
+            fromValue: 0.0, toValue: 1.0, initialVelocity: 0, time: max(0, time - 1.52))
+    }
     // Sample the idle hover at default speed, including the independent
     // shelf fade and the delayed appearance of the controls.
     func fade(inAt start: Double, over duration: Double, outOver exit: Double) -> Double {
         let enter = min(1, max(0, (time - start) / duration))
-        let leave = min(1, max(0, (time - 5.64) / exit))
+        let leave = min(1, max(0, (time - 6.90) / exit))
         return UnitCurve.easeOut.value(at: enter) * (1 - UnitCurve.easeIn.value(at: leave))
     }
     var progress: Double {
         let spring = Spring(response: 0.34, dampingRatio: 0.90)
-        let closing = time >= 5.64
+        let closing = time >= 6.90
         return spring.value(
             fromValue: closing ? 1.0 : 0.0, toValue: closing ? 0.0 : 1.0, initialVelocity: 0,
-            time: max(0, time - (closing ? 5.64 : 0.45)))
+            time: max(0, time - (closing ? 6.90 : 0.45)))
     }
     var swap: Double {
         guard page != .home else { return 1 }
         return Spring(response: 0.26, dampingRatio: 0.88).value(
             fromValue: 0.0, toValue: 1.0, initialVelocity: 0,
-            time: max(0, time - (page == .tray ? 1.74 : page == .widgets ? 3.06 : 4.30)))
+            time: max(0, time - 4.10))
     }
 }
 extension IslandView {
@@ -38,7 +43,10 @@ extension IslandView {
         let visibility = v.fade(inAt: 0.45, over: 0.09, outOver: 0.24)
         let prev = v.previous ?? v.page
         let width = pageWidth(prev) + (pageWidth(v.page) - pageWidth(prev)) * v.swap
-        let height = pageHeight(prev) + (pageHeight(v.page) - pageHeight(prev)) * v.swap
+        let base = model.bar + 114
+        let height = v.queue && v.page == .home
+            ? base + (pageHeight(.home) - base) * v.reveal
+            : pageHeight(prev) + (pageHeight(v.page) - pageHeight(prev)) * v.swap
         let w = model.idleTarget.width + (width - model.idleTarget.width) * fraction
         let h = model.idleTarget.height + (height - model.idleTarget.height) * fraction
         return ZStack(alignment: .top) {
@@ -62,7 +70,7 @@ extension IslandView {
             if controls > 0.001 {
                 dock.opacity(controls).scaleEffect(0.94 + 0.06 * controls).offset(y: h + model.dockGap)
             }
-        }.frame(width: 882, height: 336, alignment: .top).background(KnotchBackdrop()).knotchStyle()
+        }.frame(width: 704, height: 336, alignment: .top).background(KnotchBackdrop()).knotchStyle()
     }
 }
 
@@ -90,11 +98,55 @@ struct SampleCover: View {
         }.frame(width: 320, height: 320)
     }
 }
+private final class PreviewWindow: NSWindow {
+    var resolution: CGFloat = 2
+    override var backingScaleFactor: CGFloat { resolution }
+}
+
 @MainActor func exportMotion(_ out: URL, _ s: Store) throws {
     let gif = out.appendingPathComponent("Mac Knotch Motion.gif")
-    let hold: [Int: Int] = [0: 21, 54: 30, 108: 42, 175: 40, 237: 45, 310: 12]
+    s.prefs.applyHomePreset([.music])
+    s.player.source = "Local"
+    s.player.application = "Local audio"
+    s.player.tracks = ["Harbour Lights", "Daybreak", "Low Tide"].map {
+        URL(fileURLWithPath: "/tmp/" + $0 + ".m4a")
+    }
+    let items = [
+        s.clips[1], Entry(kind: .file, value: "/tmp/Brief.pdf"), Entry.text("#FFAB64"),
+        Entry.text("https://apple.com/"), Entry(kind: .file, value: "/tmp/Demo.wav"),
+        Entry.text("#68C8BA"), Entry.text("Set list"), Entry.text("https://swift.org/"),
+        Entry.text("#6897F1"), Entry(kind: .file, value: "/tmp/Edits.zip"), Entry.text("Credits")
+    ]
+    for item in items { _ = EntryPreview.get(item) }
+    s.change(s.main) { $0.items = items }
+
+    func capture<V: View>(_ view: V, scale: CGFloat, name: String? = nil) throws -> CGImage {
+        let host = NSHostingView(rootView: view.environment(\.displayScale, scale))
+        let size = host.fittingSize
+        let window = PreviewWindow(contentRect: CGRect(origin: .zero, size: size), styleMask: .borderless,
+                                   backing: .buffered, defer: false)
+        window.resolution = scale
+        window.contentView = host
+        host.layoutSubtreeIfNeeded()
+        guard let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(size.width * scale),
+            pixelsHigh: Int(size.height * scale), bitsPerSample: 8, samplesPerPixel: 4,
+            hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)
+        else { throw KnotchError.message("Could not render frame") }
+        rep.size = size
+        host.cacheDisplay(in: host.bounds, to: rep)
+        guard let image = rep.cgImage else { throw KnotchError.message("Empty frame") }
+        if let name {
+            try rep.representation(using: .png, properties: [:])!.write(to: out.appendingPathComponent(name + ".png"))
+        }
+        return image
+    }
+    for (tab, name) in [(SectionName.overview, "live-activities"), (.shelf, "widget-gallery")] {
+        _ = try capture(SettingsView(tab: tab).environmentObject(s)
+            .frame(width: 888, height: 650).surface(), scale: 2, name: name)
+    }
+    let hold: [Int: Int] = [0: 22, 50: 26, 102: 103, 227: 118, 373: 10]
     var frames = [0]
-    for (a, b) in [(23, 54), (87, 108), (153, 175), (215, 237), (282, 310)] { frames += Array(a...b) }
+    for (a, b) in [(23, 50), (76, 102), (205, 227), (345, 373)] { frames += Array(a...b) }
     guard
         let dest = CGImageDestinationCreateWithURL(
             gif as CFURL, UTType.gif.identifier as CFString, frames.count, nil)
@@ -108,16 +160,13 @@ struct SampleCover: View {
             m.cutoutSize = CGSize(width: 164, height: 32)
             m.page = sample.page
             m.expanded = true
+            m.upNext = sample.queue
             let view = IslandView(model: m, p: s.player, timer: s.timer, sys: s.system, sample: sample)
                 .environmentObject(s)
-            let host = NSHostingView(rootView: view)
-            host.frame = CGRect(origin: .zero, size: host.fittingSize)
-            host.layoutSubtreeIfNeeded()
-            guard let rep = host.bitmapImageRepForCachingDisplay(in: host.bounds) else {
-                throw KnotchError.message("Could not render frame")
+            if let name = [50: "now-playing", 102: "up-next", 227: "file-tray"][frame] {
+                _ = try capture(view, scale: 3, name: name)
             }
-            host.cacheDisplay(in: host.bounds, to: rep)
-            guard let image = rep.cgImage else { throw KnotchError.message("Empty frame") }
+            let image = try capture(view, scale: 2)
             let delay = Double(hold[frame] ?? 1) / 50
             CGImageDestinationAddImage(
                 dest, image,
@@ -126,10 +175,6 @@ struct SampleCover: View {
                         kCGImagePropertyGIFDelayTime: delay, kCGImagePropertyGIFUnclampedDelayTime: delay,
                     ]
                 ] as CFDictionary)
-            if [0, 26, 32, 54, 108, 175, 237, 287, 310].contains(frame) {
-                try rep.representation(using: .png, properties: [:])!.write(
-                    to: out.appendingPathComponent("Motion-\(frame).png"))
-            }
         }
     }
     guard CGImageDestinationFinalize(dest) else { throw KnotchError.message("Could not finish GIF") }
