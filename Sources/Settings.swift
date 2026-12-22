@@ -312,7 +312,13 @@ struct SettingsView: View {
         .foregroundStyle(.secondary).lineSpacing(3)
         Toggle("Read YouTube playlists in Up Next", isOn: Binding(
             get: { s.prefs.youtubePlaylist == true },
-            set: { s.prefs.youtubePlaylist = $0 }))
+            set: { enabled in
+                s.prefs.youtubePlaylist = enabled
+                if enabled, let track = s.player.sample,
+                   YouTubePlaylist.supports(bundle: track.bundle, name: s.player.application) {
+                    YouTubePlaylist.requestAccess(for: track.bundle)
+                }
+            }))
         Text("When the player shares no queue, use Accessibility to read playlist links in the active YouTube window. Titles stay on this Mac.")
             .font(.caption).foregroundStyle(.secondary)
         Pill("Open Now Playing", "play.circle.fill", tint: .sky) { s.route(.music) }

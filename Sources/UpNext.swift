@@ -55,6 +55,9 @@ struct SharedQueue: Decodable {
 struct UpNext: View {
     @EnvironmentObject private var store: Store
     @ObservedObject var player: Player
+    var readQueue: @MainActor (PlaybackSample) async -> [SharedQueue.Song] = SharedQueue.read
+    var hasAccess: (String) -> Bool = { YouTubePlaylist.authorized(for: $0) }
+    var requestAccess: @MainActor (String) -> Void = YouTubePlaylist.requestAccess
     private var playlistEnabled: Bool { store.prefs.youtubePlaylist == true }
     private func supportsPlaylist(_ track: PlaybackSample) -> Bool {
         YouTubePlaylist.supports(bundle: track.bundle, name: player.application)
@@ -75,7 +78,7 @@ struct UpNext: View {
             HStack(spacing: 6) {
                 Text("Up Next").font(.system(size: 12, weight: .semibold))
                 Spacer()
-                Text(isPlaylist && loadedID == key ? "Playlist order" : player.application).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                Text(isPlaylist && loadedID == key ? "YouTube" : player.application).font(.caption).foregroundStyle(.secondary).lineLimit(1)
                 if player.source == "Local" || player.sample == nil {
                     Glyph("plus", "Add audio files", size: 23) { player.choose() }
                 } else {
@@ -107,16 +110,24 @@ struct UpNext: View {
                     } else if songs.isEmpty {
                         VStack(spacing: 4) {
                             if supportsPlaylist(track) && (!playlistEnabled || needsAccess) {
-                                Text("Use Accessibility to read YouTube playlist links.")
+                                Text(playlistEnabled ? "Enable Mac Knotch in Accessibility."
+                                                     : "Allow Mac Knotch to read YouTube playlist links.")
                                     .font(.caption).multilineTextAlignment(.center)
-                                Button(playlistEnabled ? "Allow Accessibility" : "Read YouTube playlist") {
-                                    store.prefs.youtubePlaylist = true
-                                    _ = YouTubePlaylist.authorized(for: track.bundle, prompt: true)
-                                    refresh += 1
-                                }.buttonStyle(.plain).foregroundStyle(.white)
+                                Button {
+                                    if !playlistEnabled { store.prefs.youtubePlaylist = true }
+                                    requestAccess(track.bundle)
+                                    if hasAccess(track.bundle) { refresh += 1 }
+                                } label: {
+                                    Label(playlistEnabled ? "Open Accessibility Settings" : "Read YouTube playlist",
+                                          systemImage: playlistEnabled ? "gearshape" : "music.note.list")
+                                        .fontWeight(.medium).foregroundStyle(.white)
+                                        .frame(maxWidth: .infinity, minHeight: 30)
+                                        .background(.white.opacity(0.12), in: Capsule())
+                                        .contentShape(Rectangle())
+                                }.buttonStyle(Press())
                             } else {
                                 if supportsPlaylist(track) {
-                                    Text("For YouTube, open the playlist and refresh.")
+                                    Text("No next title found. Show the playlist and refresh.").font(.caption)
                                 } else if let position = track.queuePosition {
                                     Text("Track \(position.index + 1) of \(position.count) · Titles unavailable")
                                 } else {
@@ -154,10 +165,10 @@ struct UpNext: View {
             let request = key
             // Skip short-lived requests during rapid track changes or a quick toggle.
             do { try await Task.sleep(for: .milliseconds(100)) } catch { return }
-            var result = await SharedQueue.read(for: track)
+            var result = await readQueue(track)
             guard !Task.isCancelled, key == request else { return }
             let needsPlaylist = result.isEmpty && playlistEnabled && supportsPlaylist(track)
-            let denied = needsPlaylist && !YouTubePlaylist.authorized(for: track.bundle)
+            let denied = needsPlaylist && !hasAccess(track.bundle)
             if needsPlaylist, !denied,
                let app = NSRunningApplication.runningApplications(withBundleIdentifier: track.bundle).first {
                 result = await YouTubePlaylist.read(pid: app.processIdentifier, track: track.title)
@@ -167,6 +178,18 @@ struct UpNext: View {
             isPlaylist = needsPlaylist && !result.isEmpty
             songs = result
             loadedID = request
+            // The notch is nonactivating and may never receive an app activation event.
+            // Recheck only while this request is visible, without prompting again.
+            if denied {
+                while !Task.isCancelled {
+                    do { try await Task.sleep(for: .seconds(1)) } catch { return }
+                    guard !Task.isCancelled, key == request else { return }
+                    if hasAccess(track.bundle) {
+                        refresh += 1
+                        return
+                    }
+                }
+            }
         }
     }
 

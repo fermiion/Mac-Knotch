@@ -91,6 +91,31 @@ import SwiftUI
     tree[1]["AXDocument"] = "https://example.org/"
     try verify(reader.findPlayer(window: nodes[0], track: "Present").isEmpty,
         "Ignore unrelated pages even when they embed a playlist link")
+    tree[0]["AXDocument"] = "https://www.youtube.com/watch?v=current"
+    tree[0]["AXTitle"] = "(4) Present - YouTube"
+    tree[1]["AXTitle"] = nil
+    tree[1]["AXLinkUIElements"] = [nodes[2], nodes[3]]
+    tree[1]["AXChildren"] = [nodes[4]]
+    tree[2] = ["AXRole": "AXLink", "AXURL": "https://www.youtube.com/watch?v=decoy", "AXTitle": "Suggestion"]
+    tree[3] = ["AXRole": "AXLink", "AXURL": "https://www.youtube.com/watch?v=song", "AXTitle": "Coming up"]
+    tree[4] = ["AXRole": "AXButton", "AXURL": "https://www.youtube.com/watch?v=song",
+               "AXDescription": "Next (SHIFT+n)"]
+    try verify(reader.findPlayer(window: nodes[0], track: "Present").isEmpty,
+        "A window URL never overrides an unrelated web area")
+    tree[1]["AXDocument"] = nil
+    try verify(reader.findPlayer(window: nodes[0], track: "Present").map(\.title) == ["Coming up"],
+        "Resolve the player’s explicit Next link by video ID without playlist indices")
+    try verify(reader.findPlayer(window: nodes[0], track: "Different").isEmpty,
+        "Reject a Next link when the current playback title changes")
+    tree[4]["AXDescription"] = "Suivant"
+    try verify(reader.findPlayer(window: nodes[0], track: "Present").isEmpty,
+        "A recommendation alone never counts as a Next link")
+    tree[4]["AXDOMClassList"] = ["ytp-next-button"]
+    try verify(reader.findPlayer(window: nodes[0], track: "Present").first?.title == "Coming up",
+        "Recognize a localized YouTube Next button by its player class")
+    tree[4]["AXURL"] = "https://www.youtube.com/watch?v=unknown"
+    try verify(reader.findPlayer(window: nodes[0], track: "Present").isEmpty,
+        "Do not invent the title of an unavailable Next target")
     var frame: [String: Any] = ["playing": true, "title": "Song", "queueIndex": 4, "totalQueueCount": 10]
     try verify(PlaybackSample.decode(frame)?.queuePosition == .init(index: 4, count: 10),
         "Queue position remains available without shared titles")
