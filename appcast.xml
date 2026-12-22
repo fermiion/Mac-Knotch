@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+  <channel>
+    <title>Mac Knotch</title>
+    <sparkle:bundleIdentifier>local.macknotch.desktop</sparkle:bundleIdentifier>
+    <item>
+      <title>Mac Knotch 2.4.2 (build 15)</title>
+      <pubDate>Tue, 22 Dec 2026 10:24:12 GMT</pubDate>
+      <sparkle:version>15</sparkle:version>
+      <sparkle:shortVersionString>2.4.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://raw.githubusercontent.com/fermiion/Mac-Knotch/updates/build-15/Mac-Knotch.dmg" length="2961419" type="application/octet-stream" sparkle:edSignature="A8GPWIq4OJ1j0Yew//E4gIO9ZL8f7SViDr7gVWJR6T39MdNavIrAiyqJ75mFwtwgDCG+uXdmTNSYyRBXT9lICw=="></enclosure>
+    </item>
+  </channel>
+</rss><!-- sparkle-signatures:
+edSignature: ngimlvtyK19lUhub4tLEGd9Xu3TRAL4viba7DhbVR7wpvU3603UATnb+vUt3jd3Wmk3xt+L0tp5JQnNlB0R2DA==
+length: 1115
+-->
