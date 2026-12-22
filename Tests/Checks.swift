@@ -278,6 +278,28 @@ import SwiftUI
         s.player.progress = 67
         s.player.active = true
         try render("Playing", island)
+        let demo = Player()
+        demo.source = "Local"
+        demo.title = "Afterglow"
+        demo.artist = "Night Drive"
+        demo.cover = cover
+        demo.tracks = ["Harbour Lights", "Daybreak", "Low Tide", "Far Away"].map {
+            URL(fileURLWithPath: "/tmp/" + $0 + ".m4a")
+        }
+        let queueModel = IslandState()
+        queueModel.expanded = true
+        queueModel.upNext = true
+        try expect(queueModel.ownsScroll(depth: 195, compact: true)
+            && queueModel.containsExpanded(x: 110, depth: 205, compact: true),
+            "Up Next fits inside the notch and receives scroll input")
+        try render("Up Next", IslandView(model: queueModel, p: demo, timer: s.timer, sys: s.system)
+            .background(Color(red: 0.22, green: 0.31, blue: 0.43)))
+        queueModel.expanded = false
+        try expect(!queueModel.upNext && queueModel.height(for: .home) == queueModel.bar + 114,
+            "The queue closes when the shelf closes")
+        queueModel.upNext = true
+        queueModel.page = .tray
+        try expect(!queueModel.upNext, "Changing shelf pages dismisses Up Next")
         m.pill = true
         m.safeWidth = 24
         try render("Compact island", island)

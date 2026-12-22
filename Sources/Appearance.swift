@@ -183,6 +183,7 @@ struct MediaStrip: View {
     @ObservedObject var p: Player
     var width: CGFloat
     var compact = false
+    var queue: Binding<Bool>? = nil
     var dense: Bool { width < 212 }
     var artSize: CGFloat { compact ? 42 : (width < 165 ? 35 : 49) }
     var body: some View {
@@ -208,9 +209,13 @@ struct MediaStrip: View {
             Spacer(minLength: 1)
             HStack(spacing: 0) {
                 if !dense {
-                    Glyph("list.bullet", "Playing next", color: .white.opacity(0.61), size: 32) {
-                        p.showQueue = true
-                        s.route(.music)
+                    Glyph("list.bullet", queue?.wrappedValue == true ? "Hide Up Next" : "Show Up Next",
+                          color: queue?.wrappedValue == true ? .white : .white.opacity(0.61), size: 32) {
+                        if let queue { queue.wrappedValue.toggle() }
+                        else {
+                            p.showQueue = true
+                            s.route(.music)
+                        }
                     }.frame(maxWidth: .infinity)
                 }
                 transport("backward.fill", "Previous", compact ? 18 : (dense ? 17 : 21)) { p.skip(-1) }

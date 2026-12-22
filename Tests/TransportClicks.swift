@@ -11,7 +11,11 @@ import SwiftUI
         done(true)
     }
     let panel = Panel(size: CGSize(width: 315, height: 100), tool: nil)
-    let view = MediaStrip(p: player, width: 315, compact: true).environmentObject(store).knotchStyle().environment(\.shelfControls, true).background(Color.black)
+    let model = IslandState()
+    model.expanded = true
+    let queue = Binding(get: { model.upNext }, set: { model.upNext = $0 })
+    let view = MediaStrip(p: player, width: 315, compact: true, queue: queue)
+        .environmentObject(store).knotchStyle().environment(\.shelfControls, true).background(Color.black)
     let host = panel.install(view)
     panel.orderFrontRegardless()
     host.layoutSubtreeIfNeeded()
@@ -44,8 +48,23 @@ import SwiftUI
             click(point)
         }
     }
-    DispatchQueue.main.asyncAfter(deadline: .now() + 2.3) {
+    DispatchQueue.main.asyncAfter(deadline: .now() + 1.8) {
+        click(CGPoint(x: 31, y: 16))
+    }
+    DispatchQueue.main.asyncAfter(deadline: .now() + 2.2) {
+        guard model.upNext && !player.showQueue else {
+            print("FAIL · List button did not open the inline queue")
+            exit(1)
+        }
+        click(CGPoint(x: 31, y: 16))
+    }
+    DispatchQueue.main.asyncAfter(deadline: .now() + 2.6) {
         panel.orderOut(nil)
+        guard !model.upNext && !player.showQueue else {
+            print("FAIL · List button did not close the inline queue")
+            exit(1)
+        }
+        print("PASS · List button toggles the inline queue without opening the music window")
         guard commands.compactMap({ $0.last }) == ["0", "1", "0"] else {
             print("FAIL · Unexpected playback commands", commands)
             exit(1)

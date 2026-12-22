@@ -44,13 +44,35 @@ struct ProgressReader<Content: View>: View {
         }
     }
     @Published var duration = 0.0
-    @Published var index = 0
-    @Published var tracks: [URL] = []
+    @Published var index = 0 { didSet { planShuffle() } }
+    @Published var tracks: [URL] = [] {
+        didSet {
+            if shuffled && tracks.count > oldValue.count {
+                shuffleOrder.append(contentsOf: (oldValue.count..<tracks.count).shuffled())
+            }
+            planShuffle()
+        }
+    }
     @Published var lyrics: [SongLine] = [] {
         didSet { updateLyric() }
     }
     @Published private(set) var currentLine = ""
-    @Published var shuffled = false
+    @Published var shuffled = false { didSet { planShuffle() } }
+    private var shuffleOrder: [Int] = []
+    private func planShuffle() {
+        guard shuffled else { shuffleOrder = []; return }
+        shuffleOrder.removeAll { $0 == index || !tracks.indices.contains($0) }
+        if shuffleOrder.isEmpty {
+            shuffleOrder = tracks.indices.filter { $0 != index }.shuffled()
+        }
+    }
+    var upcomingIndices: [Int] {
+        guard source == "Local" else { return [] }
+        guard audio != nil && tracks.indices.contains(index) else { return Array(tracks.indices) }
+        if looping { return [index] }
+        if shuffled { return shuffleOrder }
+        return Array(tracks.indices.dropFirst(index + 1))
+    }
     @Published var looping = false
     @Published var source = "Auto" {
         didSet { if oldValue != source { scheduleClock() } }
@@ -295,6 +317,7 @@ struct ProgressReader<Content: View>: View {
         let different = sample?.identity != value.identity
         let newImage = different || sample?.image !== value.image
         let wasPlaying = active
+        if !different && sample?.queuePosition != value.queuePosition { objectWillChange.send() }
         sample = value
         if different {
             let app = NSRunningApplication.runningApplications(withBundleIdentifier: value.bundle).first
@@ -480,7 +503,7 @@ struct ProgressReader<Content: View>: View {
             choose()
             return
         }
-        play(shuffled ? tracks.indices.randomElement()! : (index + direction + tracks.count) % tracks.count)
+        play(shuffled ? (shuffleOrder.first ?? index) : (index + direction + tracks.count) % tracks.count)
     }
     func seek(_ seconds: Double) {
         guard seconds.isFinite, duration > 0 else { return }

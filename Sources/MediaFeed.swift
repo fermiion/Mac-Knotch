@@ -14,6 +14,11 @@ struct PlaybackSample {
     var rate: Double = 1
     var image: CGImage?
     var enabledCommands: Set<Int> = []
+    struct QueuePosition: Equatable {
+        let index: Int
+        let count: Int
+    }
+    var queuePosition: QueuePosition?
     var identity: String { bundle + "\u{1f}" + title + "\u{1f}" + artist }
     func position(at now: Date) -> Double {
         let age = max(0, now.timeIntervalSince(measured))
@@ -42,6 +47,10 @@ struct PlaybackSample {
             measured: abs(now.timeIntervalSince(timestamp)) < 86400 && values["elapsedTimeMicros"] != nil
                 ? timestamp : now,
             rate: rate > 0 && rate <= 16 ? rate : 1)
+        if let index = values["queueIndex"] as? Int, let count = values["totalQueueCount"] as? Int,
+            count > 0, index >= 0, index < count {
+            item.queuePosition = QueuePosition(index: index, count: count)
+        }
         if let commands = values["supportedCommands"] as? [[String: Any]] {
             item.enabledCommands = Set(
                 commands.compactMap { command -> Int? in

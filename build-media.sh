@@ -8,7 +8,7 @@ version="$framework/Versions/A"
 mkdir -p "$version/Resources" "$dest/Resources"
 clang -target arm64-apple-macos14 -O2 -fobjc-arc -fvisibility=default -dynamiclib \
   -I"$src/include" -I"$src/src" "$src"/src/{adapter,private,utility}/*.m \
-  -framework Foundation -framework AppKit -framework UniformTypeIdentifiers \
+  Sources/PlaybackQueue.m -framework Foundation -framework AppKit -framework UniformTypeIdentifiers \
   -install_name @rpath/MediaRemoteAdapter.framework/Versions/A/MediaRemoteAdapter \
   -o "$version/MediaRemoteAdapter"
 cat >"$version/Resources/Info.plist" <<'PLIST'

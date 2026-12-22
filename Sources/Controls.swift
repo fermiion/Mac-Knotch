@@ -284,32 +284,8 @@ struct MusicView: View {
         }
     }
     var queue: some View {
-        VStack(alignment: .leading, spacing: 7) {
-            Text("Playing Next").font(.headline)
-            if p.tracks.isEmpty {
-                Text("Add audio files to start a queue.").foregroundStyle(.secondary)
-            } else {
-                ScrollView {
-                    VStack(spacing: 4) {
-                        ForEach(p.tracks.indices, id: \.self) { i in
-                            Button {
-                                p.play(i)
-                            } label: {
-                                HStack {
-                                    Image(systemName: p.index == i ? "waveform" : "music.note")
-                                    Text(p.tracks[i].lastPathComponent).lineLimit(1)
-                                    Spacer()
-                                }
-                                .padding(8).background(
-                                    .white.opacity(p.index == i ? 0.18 : 0.04),
-                                    in: RoundedRectangle(cornerRadius: 9))
-                            }
-                        }
-                    }
-                }.frame(maxHeight: 103)
-            }
-        }.padding(12).frame(maxWidth: .infinity, alignment: .leading).background(
-            .black.opacity(0.64), in: RoundedRectangle(cornerRadius: 16))
+        UpNext(player: p).frame(height: 132).padding(12)
+            .background(.black.opacity(0.64), in: RoundedRectangle(cornerRadius: 16))
     }
 }
 struct ArtworkPlaceholder: View {

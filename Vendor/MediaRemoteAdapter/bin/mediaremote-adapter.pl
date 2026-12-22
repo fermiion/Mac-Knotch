@@ -24,6 +24,7 @@ TEST_CLIENT_PATH: (optional)
 
 FUNCTION:
   stream   Streams now playing information (as diff by default)
+  queue    Prints shared queue metadata when available
   get      Prints now playing information once with all available metadata
   send     Sends a command to the now playing application
   seek     Seeks to a specific timeline position
@@ -126,6 +127,7 @@ my $function_name = shift @ARGV or fail "Missing function name";
 fail "Invalid function name: '$function_name'"
   unless $function_name eq "stream"
   || $function_name eq "get"
+  || $function_name eq "queue"
   || $function_name eq "send"
   || $function_name eq "seek"
   || $function_name eq "shuffle"

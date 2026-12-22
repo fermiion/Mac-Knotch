@@ -10,6 +10,29 @@ import SwiftUI
         guard condition else { throw KnotchError.message(message) }
         print("PASS · " + message)
     }
+    let demoSongs = [
+        SharedQueue.Song(title: "Past", artist: "A", current: false),
+        SharedQueue.Song(title: "Present", artist: "B", current: true),
+        SharedQueue.Song(title: "Next", artist: "C", current: false),
+        SharedQueue.Song(title: "Later", artist: "D", current: false),
+    ]
+    for bundle in ["com.apple.Music", "com.spotify.client", "com.apple.Safari", "com.google.Chrome", "other.player"] {
+        var track = PlaybackSample(bundle: bundle, title: "Present", artist: "B", playing: true,
+            duration: 123, elapsed: 2, measured: now)
+        let snapshot = SharedQueue(bundle: bundle, songs: demoSongs)
+        try verify(snapshot.upcoming(for: track).map(\.title) == ["Next", "Later"],
+            "Only upcoming items shown for " + bundle)
+        track.bundle = "changed"
+        try verify(snapshot.upcoming(for: track).isEmpty, "Discard stale queue after leaving " + bundle)
+        track.bundle = bundle
+        track.title = "Another song"
+        try verify(snapshot.upcoming(for: track).isEmpty, "Reject stale track in " + bundle)
+    }
+    var frame: [String: Any] = ["playing": true, "title": "Song", "queueIndex": 4, "totalQueueCount": 10]
+    try verify(PlaybackSample.decode(frame)?.queuePosition == .init(index: 4, count: 10),
+        "Queue position remains available without shared titles")
+    frame["queueIndex"] = 10
+    try verify(PlaybackSample.decode(frame)?.queuePosition == nil, "Ignore invalid queue positions")
     let controls = Player()
     var requests: [[String]] = []
     var answer: ((Bool) -> Void)?

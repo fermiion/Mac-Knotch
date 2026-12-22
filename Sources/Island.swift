@@ -27,9 +27,14 @@ struct IslandShape: Shape {
     }
 }
 @MainActor final class IslandState: ObservableObject {
-    @Published var expanded = false
+    @Published var expanded = false {
+        didSet { if !expanded && upNext { upNext = false } }
+    }
+    @Published var upNext = false
     @Published var pinned = false
-    @Published var page = Page.home
+    @Published var page = Page.home {
+        didSet { if page != .home && upNext { upNext = false } }
+    }
     @Published var targeted = false
     @Published var over = false
     var pill = false
@@ -60,7 +65,7 @@ struct IslandShape: Shape {
     }
     func height(for page: Page, compact: Bool = true) -> CGFloat {
         switch page {
-        case .home: bar + (compact ? 114 : 128)
+        case .home: upNext ? max(264, bar + 230) : bar + (compact ? 114 : 128)
         case .tray: max(264, bar + 230)
         case .widgets: max(264, bar + 230)
         case .clipboard: max(207, bar + 173)
@@ -68,7 +73,8 @@ struct IslandShape: Shape {
     }
     func ownsScroll(depth: CGFloat, compact: Bool) -> Bool {
         guard expanded, depth <= height(for: page, compact: compact) else { return false }
-        return page == .tray && depth >= 46
+        if page == .tray { return depth >= 46 }
+        return page == .home && upNext && depth >= bar + (compact ? 104 : 112)
     }
     func containsExpanded(x: CGFloat, depth: CGFloat, compact: Bool) -> Bool {
         guard depth >= 0 else { return false }

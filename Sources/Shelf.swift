@@ -75,11 +75,12 @@ struct ShelfWidget: View {
     @ObservedObject var sys: SystemInfo
     let tool: Tool
     let width: CGFloat
+    var queue: Binding<Bool>? = nil
     let go: (Tool) -> Void
     var body: some View {
         Group {
             switch tool {
-            case .music: MediaStrip(p: p, width: width)
+            case .music: MediaStrip(p: p, width: width, queue: queue)
             case .focus: FocusStrip(t: t, width: width)
             case .audio:
                 VStack(alignment: .leading, spacing: 12) {
@@ -399,6 +400,7 @@ struct IslandView: View {
             .offset(y: currentHeight + model.dockGap)
         }
         .animation(s.reduce ? nil : s.spring, value: open).animation(s.quick, value: model.page)
+        .animation(s.reduce ? nil : s.spring, value: model.upNext)
         .animation(s.quick, value: playerOnly).animation(s.quick, value: model.over).animation(
             s.spring, value: activity
         )
@@ -457,8 +459,10 @@ struct IslandView: View {
         let h = pageHeight(page)
         switch page {
         case .home where playerOnly:
-            MediaStrip(p: p, width: w, compact: true)
-                .padding(.top, model.bar + 2).frame(height: h, alignment: .top)
+            VStack(spacing: 6) {
+                MediaStrip(p: p, width: w, compact: true, queue: $model.upNext)
+                if model.upNext { nextTracks }
+            }.padding(.top, model.bar + 2).frame(width: w, height: h, alignment: .top)
         case .home:
             let items = s.prefs.home
             let total = items.reduce(0) { $0 + weight($1) }
@@ -466,7 +470,7 @@ struct IslandView: View {
             HStack(spacing: 10) {
                 ForEach(items) { tool in
                     let width = floor(available * weight(tool) / max(1, total))
-                    ShelfWidget(p: p, t: timer, sys: sys, tool: tool, width: width) { t in
+                    ShelfWidget(p: p, t: timer, sys: sys, tool: tool, width: width, queue: $model.upNext) { t in
                         if t == .files { model.page = .tray } else { s.route(t) }
                     }
                     if tool != items.last { separator }
@@ -475,7 +479,11 @@ struct IslandView: View {
                     separator
                     ShortcutsBlock().frame(width: 128)
                 }
-            }.frame(width: w, height: 112).padding(.top, model.bar + 3).frame(height: h, alignment: .top)
+            }.frame(width: w, height: 112).padding(.top, model.bar + 3)
+                .frame(height: h, alignment: .top)
+                .overlay(alignment: .bottom) {
+                    if model.upNext { nextTracks.padding(.bottom, 8) }
+                }
         case .tray:
             TrayPanel(id: s.main, compact: true).frame(width: w, height: h - 28).padding(.top, 14)
         case .clipboard:
@@ -483,6 +491,11 @@ struct IslandView: View {
         case .widgets:
             IconLibrary().frame(width: w, height: h - 28, alignment: .top).padding(.top, 14)
         }
+    }
+    private var nextTracks: some View {
+        UpNext(player: p)
+            .frame(height: playerOnly ? 109 : 102)
+            .transition(.opacity.combined(with: .offset(y: s.reduce ? 0 : -5)))
     }
     var separator: some View { Capsule().fill(.white.opacity(0.16)).frame(width: 1, height: 84) }
     var idle: some View {
