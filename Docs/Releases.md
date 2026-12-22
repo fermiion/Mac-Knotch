@@ -4,7 +4,11 @@
 
 ## Mac Knotch 2.4.2
 
-Installer [Mac Knotch 2.4.2.dmg](https://github.com/fermiion/Mac-Knotch/releases/download/v2.4.2/Mac-Knotch-2.4.2.dmg)
+**Build 16** · [Download the current installer](https://raw.githubusercontent.com/fermiion/Mac-Knotch/updates/Mac-Knotch.dmg). Install it once to enable daily update checks and **Settings → General → Check for Updates**. You choose when to install each update.
+
+Swipe through the File Tray in pages of ten. Click the list beside Previous to see upcoming local tracks or the queue shared by the active player. [Using the shelf](Guide.md#using-the-shelf)
+
+**Build 14** · [Original Mac Knotch 2.4.2.dmg](https://github.com/fermiion/Mac-Knotch/releases/download/v2.4.2/Mac-Knotch-2.4.2.dmg)
 
 Build 14 hides the shelf when idle. Pausing music hides its badge immediately, and files saved in the tray no longer keep the notch visible. Hover, click or drag to the top center to reopen it. The shelf now expands from the idle notch and carries the controls with it as it closes. [Verification results](Verification.md)
 

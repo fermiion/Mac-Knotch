@@ -7,6 +7,12 @@
 3. Closing the window keeps the shelf and Dock icon available. Click the Dock icon or use **File → Open Mac Knotch** to get the window back. Click the small menu bar symbol to open Command Center. Right-click it for app commands.
 4. To stop the entire app, use **Quit Mac Knotch** in the sidebar, app menu or menu bar shortcut menu, or press **⌘Q** while the app is active. If screen recording is in progress, quit waits for the recorder. If it takes more than ten seconds, the app stays open. Stop recording from the menu bar and quit again.
 
+## Software updates
+
+Install [Mac Knotch with in-app updates](https://raw.githubusercontent.com/fermiion/Mac-Knotch/updates/Mac-Knotch.dmg) once if you have the original 2.4.2 release or an earlier version. Quit the app, drag the new copy to Applications, choose Replace and reopen it. Your preferences stay in place.
+
+Starting with build 16, Mac Knotch checks daily while running. To check immediately, choose **Settings → General → Check for Updates** or **Mac Knotch → Check for Updates…** in the menu bar. Review the prompt and choose when to install and relaunch. Turning off **Automatically check for updates** leaves manual checks available. Checks contact GitHub for the signed feed. Mac Knotch verifies the download before extraction.
+
 ## Appearance
 
 The expanded shelf fades from black to a frosted lower edge. On macOS 26 and later, the sidebar, floating panels and shortcut bar use Liquid Glass. Earlier systems use a standard translucent material. The closed notch stays black. Turn off **General → Glass effects** for solid backgrounds. Reduce Transparency and Increase Contrast in macOS Accessibility also select the solid appearance.
@@ -27,8 +33,10 @@ Automatic playback uses the bundled [MediaRemote Adapter 0.9.1](https://github.c
 
 Home opens directly to the compact Now Playing bar. Click the artwork for the full player or use the controls to open the queue, seek, skip, pause or select audio output. Open **Widgets** from the strip under the shelf for Pomodoro, Notes, Camera and other tools. You can also start a timer in **Live Activities**. A running timer can still show its own badge when the shelf is closed.
 
+* Click the three lines beside Previous to show **Up Next** in the shelf. Click again to hide it. With **Auto**, Mac Knotch requests upcoming titles from the active macOS player. Some apps or browser tabs share only a queue position or the current song. Use the refresh button after editing the queue, or open the source app for its full list. For local files, click an upcoming track to play it.
 * Move the pointer to the top center of a display. Click to open the shelf if hover is disabled. Swipe horizontally or use the floating strip below the shelf for Home, File Tray, Widgets and Clipboard. The last icon opens the floating tray. Click Home again to collapse. Right-click the shelf or strip for pin, edit and close actions.
 * Drop files, folders, web links, text or images at the top of the screen. Shake a drag back and forth to call up a floating tray. In a floating tray, use the title menu for more trays, names and colors. Drag files back out to other apps.
+* The shelf’s File Tray fits ten items per page in two rows of five. Swipe over the files or use the arrows to change pages. Swipe over the tray header to switch shelf sections.
 * Click a tray item to select it, Command-click to select more, double-click to open and right-click for actions. Removing an entry keeps its original file in place. **Rename Original** changes the file in Finder.
 * Choose Launcher in the menu bar icon’s right-click menu or the Widgets page to search local apps, tray items, notes and clipboard history. Try `15m` to start a timer or `(120+45)*1.18` to calculate. Press Return to run the selected result.
 * In **Settings → Home widgets**, select a preset or choose up to four cards in the gallery. Drag the labels above the gallery to change their order. Use **Layout** to set widget widths. Use **Quick icons** with one or two widgets if you want the shortcut grid. Select **Presets → Now Playing** or **Reset** for the compact, music-only layout. When you upgrade from 2.0, a shelf containing just music or music followed by Pomodoro switches to this layout. The original three-widget default upgrades too. Other custom layouts keep their order and shortcuts. You can add widgets back at any time.

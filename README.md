@@ -5,12 +5,12 @@
 <img src="Docs/Mac%20Knotch%202.4.2/Preview.gif" width="100%" alt="The shelf expands from the notch to show Now Playing, switches to File Tray, Widgets, and Clipboard, then folds back into the notch.">
 
 <p align="center">
-  <strong><a href="https://github.com/fermiion/Mac-Knotch/releases/download/v2.4.2/Mac-Knotch-2.4.2.dmg">Download 2.4.2 for Apple Silicon</a></strong>
-  · <a href="https://github.com/fermiion/Mac-Knotch/releases/tag/v2.4.2">Release notes</a>
+  <strong><a href="https://raw.githubusercontent.com/fermiion/Mac-Knotch/updates/Mac-Knotch.dmg">Download for Apple Silicon</a></strong>
+  · <a href="Docs/Releases.md#mac-knotch-242">Release notes</a>
   · <a href="Docs/Guide.md">User guide</a>
 </p>
 
-**New in 2.4.2** · Hover over the notch to open the shelf. The controls move with it as it expands and folds away. Adjusting volume temporarily hides side badges, and buttons respond without a white flash. [Version history](Docs/Releases.md)
+**Mac Knotch 2.4.2 · Build 16** adds daily update checks, a two-row File Tray with ten items per page, and an Up Next list for players that share their queue. [Version history](Docs/Releases.md)
 
 ## Inside Mac Knotch
 
@@ -37,9 +37,11 @@ Choose up to four widgets, then drag them into place. The preview updates as you
 
 ## Install
 
+[Download the current installer with in-app updates](https://raw.githubusercontent.com/fermiion/Mac-Knotch/updates/Mac-Knotch.dmg). Older installations require a one-time replacement. After that, use **Settings → General → Check for Updates**. See the [update guide](Docs/Guide.md#software-updates).
+
 Mac Knotch requires **Apple Silicon and macOS 14 or later**. The sidebar and floating panels use Liquid Glass on macOS 26 and later.
 
-1. [Download Mac Knotch 2.4.2.dmg](https://github.com/fermiion/Mac-Knotch/releases/download/v2.4.2/Mac-Knotch-2.4.2.dmg) and open the disk image.
+1. Open the downloaded disk image.
 2. Drag **Mac Knotch** to **Applications**. If you're updating, quit the app first and choose **Replace**.
 3. Eject the disk image and open **Mac Knotch** from Applications.
 
@@ -56,7 +58,7 @@ Use a Mac with Apple Silicon and the Xcode Command Line Tools. From the reposito
     ./build.sh
     open "build.noindex/Mac Knotch.app"
 
-The build compiles the bundled media adapter, copies the app icon and signs the app locally. No package download is required. The [original SVG](Artwork/Mac%20Knotch%20Icon.svg) supplies the app and menu bar icons. To regenerate the bundled icon with Node.js and sharp installed, run `node Artwork/build-icon.cjs`. The [orange banner](Artwork/Mac%20Knotch%20Banner.svg) has idle and live versions. Regenerate both with `node Artwork/build-banner.cjs` using the same tools. The widget and settings tiles use built-in macOS symbols.
+The build compiles the bundled media adapter, copies the app icon and signs the app locally. The first build downloads [Sparkle](https://sparkle-project.org/) 2.11.0 and checks its SHA-256 digest. Later builds use the cached archive. See [publishing updates](Docs/Updates.md) for signing and distribution. The [original SVG](Artwork/Mac%20Knotch%20Icon.svg) supplies the app and menu bar icons. To regenerate the bundled icon with Node.js and sharp installed, run `node Artwork/build-icon.cjs`. The [orange banner](Artwork/Mac%20Knotch%20Banner.svg) has idle and live versions. Regenerate both with `node Artwork/build-banner.cjs` using the same tools. The widget and settings tiles use built-in macOS symbols.
 
 ## Test
 
