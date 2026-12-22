@@ -193,6 +193,18 @@ import SwiftUI
         m.safeWidth = 172
         m.page = .tray
         try render("Items", island)
+        try expect(TrayPages.columns == 5 && TrayPages.capacity == 10
+            && [0, 1, 10, 11, 20, 21].map(TrayPages.count) == [0, 1, 1, 2, 2, 3],
+            "File Tray shows five columns, two rows and no empty overflow page")
+        let order = (0..<3).flatMap { TrayPages.range($0, total: 21) }
+        try expect(order == Array(0..<21) && m.ownsScroll(depth: 101, compact: true)
+            && !m.ownsScroll(depth: 20, compact: true), "File pages retain order and receive trackpad events")
+        let saved = s.tray(s.main).items
+        let extras = ["#F9B058", "Project notes", "#F17F70", "https://apple.com", "#69C6AA",
+                      "Draft", "Another page"].map { Entry.text($0) }
+        s.change(s.main) { $0.items = saved + extras }
+        try render("Paged tray", island)
+        s.change(s.main) { $0.items = saved }
         s.system.volume = 0.62
         s.system.cpu = 0.29
         s.system.ram = 0.55

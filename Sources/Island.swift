@@ -61,10 +61,14 @@ struct IslandShape: Shape {
     func height(for page: Page, compact: Bool = true) -> CGFloat {
         switch page {
         case .home: bar + (compact ? 114 : 128)
-        case .tray: max(175, bar + 141)
+        case .tray: max(264, bar + 230)
         case .widgets: max(264, bar + 230)
         case .clipboard: max(207, bar + 173)
         }
+    }
+    func ownsScroll(depth: CGFloat, compact: Bool) -> Bool {
+        guard expanded, depth <= height(for: page, compact: compact) else { return false }
+        return page == .tray && depth >= 46
     }
     func containsExpanded(x: CGFloat, depth: CGFloat, compact: Bool) -> Bool {
         guard depth >= 0 else { return false }

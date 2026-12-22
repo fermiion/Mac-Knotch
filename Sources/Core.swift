@@ -204,7 +204,7 @@ struct Entry: Identifiable, Codable, Equatable {
     var file: URL? { kind == .file ? URL(fileURLWithPath: value) : nil }
     var link: URL? { kind == .link ? URL(string: value) : nil }
     var title: String {
-        if let file { return file.lastPathComponent }
+        if kind == .file { return (value as NSString).lastPathComponent }
         if let link { return link.host ?? value }
         if kind == .image {
             return

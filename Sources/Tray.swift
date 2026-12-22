@@ -79,12 +79,42 @@ private struct DragTile: NSViewRepresentable {
         view.onExport = finish
     }
 }
+enum TrayPages {
+    static let columns = 5
+    static let capacity = columns * 2
+    static func count(_ total: Int) -> Int { (total + capacity - 1) / capacity }
+    static func range(_ page: Int, total: Int) -> Range<Int> {
+        let first = min(page * capacity, total)
+        return first..<min(first + capacity, total)
+    }
+}
+
+// Hover invalidates just this tile, even while the pointer crosses a scrolling page.
+private struct TileChrome: ViewModifier {
+    let selected: Bool
+    let remove: () -> Void
+    @LocalState private var hovered = false
+    func body(content: Content) -> some View {
+        content.background(
+            selected ? Color(red: 0.32, green: 0.35, blue: 1) : hovered ? Color.tracery : .clear,
+            in: RoundedRectangle(cornerRadius: 13)
+        )
+        .overlay(alignment: .topTrailing) {
+            if hovered {
+                Glyph("xmark", "Remove from tray", size: 19, bg: Color(white: 0.28), action: remove)
+                    .padding(2)
+            }
+        }
+        .onHover { hovered = $0 }
+    }
+}
+
 struct TrayPanel: View {
     @EnvironmentObject var s: Store
     var id: UUID
     @LocalState private var selected = Set<UUID>()
     @LocalState private var confirm = false
-    @LocalState private var hovering: UUID?
+    @LocalState private var page: Int? = 0
     var compact = false
     var tray: Tray { s.tray(id) }
     var entries: [Entry] { tray.items }
@@ -167,11 +197,6 @@ struct TrayPanel: View {
                 }.padding(.horizontal, 12).frame(height: 42)
             }
         }
-        .background(
-            isSelected
-                ? Color(red: 0.32, green: 0.35, blue: 1) : hovering == item.id ? Color.tracery : .clear,
-            in: RoundedRectangle(cornerRadius: 13)
-        )
         .overlay(
             RoundedRectangle(cornerRadius: 13).strokeBorder(isSelected ? Color.white.opacity(0.19) : .clear)
         )
@@ -191,14 +216,46 @@ struct TrayPanel: View {
                     }
                 }, finish: { list in if s.prefs.hideAfterDrag { forget(list.filter { !$0.pinned }) } })
         )
-        .overlay(alignment: .topTrailing) {
-            if hovering == item.id {
-                Glyph("xmark", "Remove from tray", size: 19, bg: Color(white: 0.28)) { forget([item]) }
-                    .padding(2)
+        .modifier(TileChrome(selected: isSelected, remove: { forget([item]) }))
+        .contextMenu { menu(item) }.help(item.value)
+    }
+    private var pagedGrid: some View {
+        let items = entries
+        let count = TrayPages.count(items.count)
+        let current = min(page ?? 0, max(0, count - 1))
+        return VStack(spacing: 2) {
+            ScrollView(.horizontal, showsIndicators: false) {
+                LazyHStack(spacing: 0) {
+                    ForEach(0..<count, id: \.self) { n in
+                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4),
+                                                  count: TrayPages.columns), spacing: 4) {
+                            ForEach(items[TrayPages.range(n, total: items.count)]) { item in
+                                tile(item, grid: true)
+                            }
+                        }
+                        .frame(maxHeight: .infinity, alignment: .top)
+                        .containerRelativeFrame(.horizontal).id(n)
+                    }
+                }.scrollTargetLayout()
+            }
+            .scrollTargetBehavior(.paging)
+            .scrollPosition(id: $page)
+            .scrollDisabled(count < 2)
+            .onChange(of: count) { _, total in
+                if (page ?? 0) >= total { page = max(0, total - 1) }
+            }
+            if count > 1 {
+                HStack(spacing: 8) {
+                    Glyph("chevron.left", "Previous files", size: 20) {
+                        withAnimation(s.quick) { page = current - 1 }
+                    }.disabled(current == 0)
+                    Text("\(current + 1) / \(count)").font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                    Glyph("chevron.right", "Next files", size: 20) {
+                        withAnimation(s.quick) { page = current + 1 }
+                    }.disabled(current + 1 >= count)
+                }
             }
         }
-        .onHover { hovering = $0 ? item.id : nil }
-        .contextMenu { menu(item) }.help(item.value)
     }
     @ViewBuilder var tools: some View {
         HStack(spacing: 6) {
@@ -286,9 +343,7 @@ struct TrayPanel: View {
                     }
                 }.frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if compact {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    LazyHStack(spacing: 9) { ForEach(entries) { tile($0, grid: true) } }
-                }.frame(maxWidth: .infinity, alignment: .leading)
+                pagedGrid
             } else {
                 ScrollView {
                     if tray.grid {
@@ -307,7 +362,7 @@ struct TrayPanel: View {
                 Button("Select All") { selected = Set(entries.map(\.id)) }
                 Button("Show Floating Tray") { s.route(.floating) }
             }
-            .animation(s.quick, value: entries.map(\.id))
+            .animation(compact ? nil : s.quick, value: compact ? [] : entries.map(\.id))
             .alert("Remove unpinned items?", isPresented: $confirm) {
                 Button("Cancel", role: .cancel) {}
                 Button("Clear Tray", role: .destructive) { forget(entries.filter { !$0.pinned }) }

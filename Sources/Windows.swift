@@ -283,11 +283,11 @@ struct Jiggle {
         guard event.momentumPhase.isEmpty, contains(NSEvent.mouseLocation) else { return false }
         let x = event.scrollingDeltaX
         let y = event.scrollingDeltaY
-        if model.expanded
-            && ((model.page == .tray && s.data.trays[0].items.count > 4) || model.page == .clipboard)
-            && abs(x) > abs(y)
-            && NSEvent.mouseLocation.y < screen.frame.maxY - model.bar
-        {
+        // Pass the entire gesture through, including diagonal deltas. Intercepting
+        // single wheel events here interrupts native scrolling and paging.
+        let depth = screen.frame.maxY - NSEvent.mouseLocation.y - model.top
+        if model.ownsScroll(depth: depth, compact: s.prefs.playerOnly) { return false }
+        if model.expanded && model.page == .clipboard && abs(x) > abs(y) && depth > model.bar {
             return false
         }
         guard Date().timeIntervalSince(lastSwipe) > 0.42,
