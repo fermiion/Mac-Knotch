@@ -2,7 +2,7 @@
 
 <p align="center">Control playback, collect files, and check live activities from the top of your Mac screen.</p>
 
-<img src="Docs/Mac%20Knotch%202.4.2/Preview.gif" width="100%" alt="The shelf expands from the notch to show Now Playing, reveals the next three songs, switches to the two-row File Tray, then folds back into the notch.">
+<img src="Docs/Mac%20Knotch%202.4.2/Preview.gif" width="100%" alt="Up Next shows three queued songs. The shelf switches to File Tray and closes. Command Center opens its menu, the volume slider moves up and down, and the shelf reopens.">
 
 <p align="center">
   <strong><a href="https://raw.githubusercontent.com/fermiion/Mac-Knotch/updates/Mac-Knotch.dmg">Download for Apple Silicon</a></strong>
@@ -13,6 +13,8 @@
 **Mac Knotch 2.4.2 · Build 18** makes the volume slider more responsive, fixes missed clicks in Command Center, and improves how Up Next finds the next song on YouTube. If you’re on Build 16 or 17, choose **Settings → General → Check for Updates**.
 
 ## Inside Mac Knotch
+
+*These previews show Mac Knotch 2.4.2 Build 18 with sample songs and files. Click a screenshot to view it at full resolution.*
 
 ### Now Playing and Up Next
 
@@ -29,11 +31,17 @@ If YouTube shares only the current song, click **Read YouTube playlist** and [al
 
 </details>
 
-### Audio and Command Center
+### Volume control
 
 Open **Widgets → Audio** to adjust volume. The slider follows your drag and uses a subtle highlight for keyboard focus. Click the speaker to mute or unmute.
 
-In **Command Center**, click **…** to open Launcher, adjust audio output, close the panel, or quit Mac Knotch. The menu stays inside the panel so you can click anywhere on a row.
+[![Floating Audio panel with the volume slider set to 68 percent and a mute button on the left](Docs/Mac%20Knotch%202.4.2/audio.png)](Docs/Mac%20Knotch%202.4.2/audio.png)
+
+### Command Center
+
+Click the Mac Knotch icon in the menu bar to open Command Center. Choose a tool from the grid or click **…** to open Launcher, adjust audio output, close the panel, or quit Mac Knotch.
+
+[![Command Center with playback controls and eight tools on the left, and the same panel with its actions menu open on the right](Docs/Mac%20Knotch%202.4.2/command-center.png)](Docs/Mac%20Knotch%202.4.2/command-center.png)
 
 ### File Tray
 
@@ -55,8 +63,6 @@ Choose up to four widgets, then drag them into place. The preview updates as you
 [![Widget gallery with a live shelf preview and choices including Now Playing, File Tray, Pomodoro, and Calendar](Docs/Mac%20Knotch%202.4.2/widget-gallery.png)](Docs/Mac%20Knotch%202.4.2/widget-gallery.png)
 
 </details>
-
-*These previews use sample media and files in Mac Knotch 2.4.2. Click any screenshot to see it at full resolution.*
 
 ## Install
 
