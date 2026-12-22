@@ -140,23 +140,28 @@ struct TimerDial: View {
 struct VolumeView: View {
     @EnvironmentObject var store: Store
     @ObservedObject var sys: SystemInfo
+    var floating = false
+    private var level: Binding<Double> {
+        Binding(get: { sys.volume }, set: { value in
+            guard sys.volume >= 0, value != sys.volume else { return }
+            sys.volume = value
+            Output.set(value)
+            store.showVolume(value, muted: sys.muted)
+        })
+    }
     var body: some View {
         HStack(spacing: 7) {
-            Glyph(sys.muted ? "speaker.slash.fill" : "speaker.wave.2.fill", "Mute", color: .sky, size: 26) {
+            Glyph(sys.muted ? "speaker.slash.fill" : "speaker.wave.2.fill",
+                  sys.muted ? "Unmute" : "Mute", color: floating ? .white : .sky, size: 26) {
                 Output.mute(!sys.muted)
             }
             if sys.volume < 0 {
                 Text("Fixed output").font(.caption).foregroundStyle(.secondary)
+            } else if floating {
+                GlassVolumeSlider(value: level)
             } else {
-                Slider(
-                    value: Binding(
-                        get: { sys.volume },
-                        set: { value in
-                            sys.volume = value
-                            Output.set(value)
-                            store.showVolume(value, muted: sys.muted)
-                        }), in: 0...1
-                ).tint(.white.opacity(0.9)).controlSize(.mini).frame(maxWidth: 150).accessibilityLabel("Volume")
+                Slider(value: level, in: 0...1).tint(.white.opacity(0.9)).controlSize(.mini)
+                    .frame(maxWidth: 150).accessibilityLabel("Volume")
             }
         }
     }

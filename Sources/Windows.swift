@@ -16,7 +16,7 @@ extension Tool {
         case .focus: CGSize(width: 350, height: 198)
         case .center: CGSize(width: 342, height: CGFloat(218 + min(4, (count + 3) / 4) * 81))
         case .camera: CGSize(width: 446, height: 337)
-        case .audio: CGSize(width: 345, height: 131)
+        case .audio: CGSize(width: 312, height: 82)
         case .clock: CGSize(width: 410, height: 206)
         case .prompt: CGSize(width: 663, height: 382)
         case .calendar: CGSize(width: 390, height: 520)

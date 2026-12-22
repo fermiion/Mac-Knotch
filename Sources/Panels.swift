@@ -207,7 +207,6 @@ struct UtilityView: View {
     @LocalState var begin = Date()
     @ViewBuilder var content: some View {
         switch tool {
-        case .audio: VolumeView(sys: sys)
         case .stats:
             StatsList(sys: sys).padding(18).plate(14)
             if sys.charge >= 0 {
@@ -303,6 +302,8 @@ struct PanelContent: View {
     @ViewBuilder private var panelBody: some View {
         if tool == .desk {
             Desk(player: s.player, timer: s.timer)
+        } else if tool == .audio {
+            AudioPanel(sys: s.system)
         } else if tool == .ring {
             RingView()
         } else if [.center, .floating, .focus, .music, .ribbon, .clipboard, .launcher, .calc, .stats]

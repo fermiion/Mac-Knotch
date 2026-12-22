@@ -51,7 +51,7 @@ import SwiftUI
         try render("Writing", island)
         for t in [
             Tool.center, .settings, .launcher, .clipboard, .music, .floating, .calendar, .clock, .stats,
-            .focus, .notes, .ring, .snap, .prompt, .qr,
+            .audio, .focus, .notes, .ring, .snap, .prompt, .qr,
         ] {
             let size = t.panelSize()
             try render(
@@ -211,7 +211,12 @@ import SwiftUI
         s.prefs.applyHomePreset(Tool.presets[0].1)
         m.page = .home
         try render("Populated", island)
-        for t in [Tool.center, .clipboard, .floating, .focus, .ribbon, .tasks] {
+        try expect(Tool.audio.panelSize() == CGSize(width: 312, height: 82)
+            && GlassVolumeSlider.level(at: -5, width: 196) == 0
+            && GlassVolumeSlider.level(at: 98, width: 196) == 0.5
+            && GlassVolumeSlider.level(at: 205, width: 196) == 1,
+            "Compact audio panel and volume slider bounds")
+        for t in [Tool.center, .audio, .clipboard, .floating, .focus, .ribbon, .tasks] {
             let sz = t.panelSize()
             try render(
                 "Filled " + t.rawValue,
