@@ -157,6 +157,8 @@ struct SettingsView: View {
         }
     }
     @ViewBuilder var general: some View {
+        UpdateSettings()
+        Divider()
         Text(
             "Hover or click at the top of a display. Swipe sideways to switch pages, swipe up to close or pin the shelf to keep it open."
         ).foregroundStyle(.secondary).lineSpacing(3)

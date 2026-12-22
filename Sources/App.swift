@@ -28,6 +28,15 @@ import UniformTypeIdentifiers
                         ).path),
                     Bundle.main.url(forResource: "MacKnotch", withExtension: "icns") != nil,
                     Artwork.logo != nil, Artwork.banner != nil, Artwork.idleBanner != nil,
+                    let key = Bundle.main.object(forInfoDictionaryKey: "SUPublicEDKey") as? String,
+                    Data(base64Encoded: key)?.count == 32,
+                    Bundle.main.object(forInfoDictionaryKey: "SUVerifyUpdateBeforeExtraction") as? Bool == true,
+                    Bundle.main.object(forInfoDictionaryKey: "SURequireFeedBundleIdentifier") as? Bool == true,
+                    Bundle.main.object(forInfoDictionaryKey: "SURequireSignedFeed") as? Bool == true,
+                    Bundle.main.object(forInfoDictionaryKey: "SUEnableAutomaticChecks") as? Bool == true,
+                    Bundle.main.object(forInfoDictionaryKey: "SUAllowsAutomaticUpdates") as? Bool == false,
+                    let feed = Bundle.main.object(forInfoDictionaryKey: "SUFeedURL") as? String,
+                    URL(string: feed)?.scheme == "https",
                     let version
                 else { exit(1) }
                 print("Mac Knotch \(version) · bundle resources and model checks passed")
@@ -93,6 +102,11 @@ import UniformTypeIdentifiers
     private func startDesktop() {
         guard !started else { return }
         started = true
+        #if !VERIFY
+        if let menu = NSApp.mainMenu?.items.first?.submenu {
+            AppUpdates.shared.start(in: menu)
+        }
+        #endif
         presentMain()
         AppRegistration.refreshIfInstalled()
 

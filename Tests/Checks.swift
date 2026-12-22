@@ -217,7 +217,7 @@ import SwiftUI
                 "Filled " + t.rawValue,
                 PanelContent(tool: t).environmentObject(s).frame(width: sz.width, height: sz.height))
         }
-        for section in SectionName.allCases where section != .general {
+        for section in SectionName.allCases {
             try render(
                 "Settings " + section.rawValue,
                 SettingsView(tab: section).environmentObject(s).frame(width: 746, height: 574).surface())
