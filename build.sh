@@ -10,6 +10,7 @@ if [[ ${1:-} = test ]]; then
   mkdir -p "${2:-$temp}"
   "$temp/Checks" "$temp" "${2:-$temp}"
   if [[ ${CHECK_LIFECYCLE:-0} = 1 ]]; then
+    "$temp/Checks" "$temp" "${2:-$temp}" --panel-clicks
     "$temp/Checks" "$temp" "${2:-$temp}" --transport-clicks
     "$temp/Checks" "$temp" "${2:-$temp}" --lifecycle | tee "$temp/lifecycle.log"
     grep -q "PASS · AppKit delivered willTerminate" "$temp/lifecycle.log"

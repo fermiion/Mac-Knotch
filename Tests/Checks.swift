@@ -10,6 +10,10 @@ import SwiftUI
         try FileManager.default.createDirectory(at: tmp, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: tmp) }
         let s = Store(root: tmp)
+        if CommandLine.arguments.contains("--panel-clicks") {
+            panelInteractionCheck(s)
+            return
+        }
         if CommandLine.arguments.contains("--transport-clicks") {
             transportClickCheck(s)
             return
