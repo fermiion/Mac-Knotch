@@ -28,6 +28,69 @@ import SwiftUI
         track.title = "Another song"
         try verify(snapshot.upcoming(for: track).isEmpty, "Reject stale track in " + bundle)
     }
+    let browserTrack = PlaybackSample(bundle: "com.apple.Safari", title: "Present", artist: "B", playing: true,
+        duration: 123, elapsed: 2, measured: now)
+    let unmarked = demoSongs.map { SharedQueue.Song(title: $0.title, artist: $0.artist, current: false) }
+    try verify(SharedQueue(bundle: browserTrack.bundle, songs: unmarked).upcoming(for: browserTrack).map(\.title)
+        == ["Next", "Later"], "Find a unique current song when a player omits the playing flag")
+    try verify(SharedQueue(bundle: browserTrack.bundle, songs: unmarked + unmarked).upcoming(for: browserTrack).isEmpty,
+        "Do not guess when unmarked titles repeat")
+    try verify(YouTubePlaylist.supports(bundle: "com.apple.Safari.WebApp.abc", name: "YouTube") &&
+        !YouTubePlaylist.supports(bundle: "com.apple.Safari.WebApp.abc", name: "Other") &&
+        !YouTubePlaylist.supports(bundle: "com.apple.Music", name: "Music"), "Limit playlist access to supported players")
+    func watch(_ id: String, _ index: Int?, _ list: String = "PL123") -> YouTubePlaylist.Video {
+        let base = "https://www.youtube.com/watch?v=\(id)&list=\(list)"
+        return YouTubePlaylist.Video(URL(string: base + (index.map { "&index=\($0)" } ?? ""))!)!
+    }
+    let links: [YouTubePlaylist.Link] = [
+        .init(video: watch("previous", 29), title: "Before"),
+        .init(video: watch("current", 30), title: "Present"),
+        .init(video: watch("later", 32), title: "Last"),
+        .init(video: watch("ad", 31, "Other"), title: "Elsewhere"),
+        .init(video: watch("next", 31), title: ""),
+        .init(video: watch("next", 31), title: "Next"),
+        .init(video: watch("missing", 34), title: "Unreachable")
+    ]
+    func upcoming(_ page: YouTubePlaylist.Video, _ title: String, _ rows: [YouTubePlaylist.Link]) -> [String] {
+        YouTubePlaylist.upcoming(page: page, pageTitle: "(2) Present - YouTube", track: title, links: rows).map(\.title)
+    }
+    try verify(upcoming(watch("current", nil), "Present", links) == ["Next", "Last"],
+        "YouTube playlist at track 30 handles duplicates, gaps and unrelated lists")
+    try verify(upcoming(watch("current", 30), "Present", Array(links.dropFirst(2))) == ["Next", "Last"],
+        "Use watch page title and index when the selected row has no link")
+    try verify(upcoming(watch("current", 30), "Changed", links).isEmpty &&
+        upcoming(watch("current", 31), "Present", links).isEmpty, "Ignore a stale tab or conflicting playlist position")
+    try verify(upcoming(watch("later", 32), "Last", links).isEmpty &&
+        upcoming(watch("current", nil), "Present", links + [.init(video: watch("current", 12), title: "Present")]).isEmpty,
+        "Do not suggest tracks beyond the end or guess between repeated videos")
+    try verify(YouTubePlaylist.Video(URL(string: "https://youtube.com.example/watch?v=ab&list=p")!) == nil &&
+        YouTubePlaylist.Video(URL(string: "https://www.youtube.com/watch?v=ab")!) == nil,
+        "Require YouTube watch links with a playlist")
+    // Opaque node identities only. All attributes come from the fixture, never a running player.
+    let nodes = (1...6).map { AXUIElementCreateApplication(pid_t($0)) }
+    let watchPage = "https://www.youtube.com/watch?v=current&list=PL123&index=30"
+    var tree: [[String: Any]] = [
+        ["AXRole": "AXWindow", "AXChildren": [nodes[1]]],
+        ["AXRole": "AXWebArea", "AXDocument": watchPage, "AXTitle": "Present - YouTube",
+         "AXChildren": [nodes[2]]],
+        ["AXRole": "AXGroup", "AXChildren": [nodes[3]]],
+        ["AXRole": "AXLink", "AXURL": "https://www.youtube.com/watch?v=next&list=PL123&index=31",
+         "AXChildren": [nodes[4], nodes[5]]],
+        ["AXRole": "AXStaticText", "AXValue": "3:42"],
+        ["AXRole": "AXStaticText", "AXValue": "Next"]
+    ]
+    var reader = YouTubePlaylist.Reader()
+    reader.fixture = { item in tree[nodes.firstIndex(where: { CFEqual($0, item) })!] }
+    try verify(reader.findPlayer(window: nodes[0], track: "Present").first?.title == "Next",
+        "Read a nested playlist link and skip its duration")
+    tree[1]["AXLinkUIElements"] = [nodes[3]]
+    tree[1]["AXChildren"] = nil
+    tree[3]["AXDescription"] = "Next via direct link"
+    try verify(reader.findPlayer(window: nodes[0], track: "Present").first?.title == "Next via direct link",
+        "Read a playlist from a web area that provides links directly")
+    tree[1]["AXDocument"] = "https://example.org/"
+    try verify(reader.findPlayer(window: nodes[0], track: "Present").isEmpty,
+        "Ignore unrelated pages even when they embed a playlist link")
     var frame: [String: Any] = ["playing": true, "title": "Song", "queueIndex": 4, "totalQueueCount": 10]
     try verify(PlaybackSample.decode(frame)?.queuePosition == .init(index: 4, count: 10),
         "Queue position remains available without shared titles")

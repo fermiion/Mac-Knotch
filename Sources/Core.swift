@@ -155,6 +155,7 @@ struct Preferences: Codable {
     var startPage = Page.home
     var directory = ""
     var reducedMotion = false
+    var youtubePlaylist: Bool? = nil
     var solidGlass: Bool? = nil
     var quickIcons: Bool? = nil
     var shelfRevision: Int?

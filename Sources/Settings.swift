@@ -310,6 +310,11 @@ struct SettingsView: View {
             "Auto follows the player that shares playback with macOS. For direct control, select Music or Spotify in Now Playing and allow Automation. Local tracks can use matching .lrc lyric files."
         )
         .foregroundStyle(.secondary).lineSpacing(3)
+        Toggle("Read YouTube playlists in Up Next", isOn: Binding(
+            get: { s.prefs.youtubePlaylist == true },
+            set: { s.prefs.youtubePlaylist = $0 }))
+        Text("When the player shares no queue, use Accessibility to read playlist links in the active YouTube window. Titles stay on this Mac.")
+            .font(.caption).foregroundStyle(.secondary)
         Pill("Open Now Playing", "play.circle.fill", tint: .sky) { s.route(.music) }
         Divider()
         Cap("Calendar", .sky)

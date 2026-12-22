@@ -28,7 +28,9 @@ static NSDictionary *snapshot(void) {
     id origin = g_mediaRemote.getLocalOrigin();
     if (!origin) return nil;
     id config = [(id<QueueAccess>)[configType alloc] initWithOrigin:origin];
-    id request = [requestType defaultPlaybackQueueRequestWithRange:NSMakeRange(0, 16)];
+    NSInteger start = NSProcessInfo.processInfo.environment[@"KNOTCH_QUEUE_START"].integerValue;
+    if (start < 0 || start > 1000000) start = 0;
+    id request = [requestType defaultPlaybackQueueRequestWithRange:NSMakeRange(start, 16)];
     if (!config || !request) return nil;
     [request setValue:@YES forKey:@"includeMetadata"];
     [config setValue:@YES forKey:@"requestPlaybackQueue"];
