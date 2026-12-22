@@ -10,13 +10,13 @@
   · <a href="Docs/Guide.md">User guide</a>
 </p>
 
-**Mac Knotch 2.4.2 · Build 16** adds daily update checks, a two-row File Tray with ten items per page, and an Up Next list for players that share their queue. [Version history](Docs/Releases.md)
+**Mac Knotch 2.4.2 · Build 17** adds a compact glass Audio panel and improves Up Next for long queues. If YouTube shares only the current song, you can [enable playlist reading](Docs/Guide.md#using-the-shelf). [Version history](Docs/Releases.md)
 
 ## Inside Mac Knotch
 
 ### Now Playing and Up Next
 
-Hover over the notch to control playback. Click the list button to the left of **Previous** to see what’s next. Choose a track to play it from your local queue. Other players can show upcoming titles when they share them with macOS.
+Hover over the notch to control playback. Click the list button to the left of **Previous** to see what’s next. Choose a track to play it from your local queue. Other players can show upcoming titles when they share them with macOS. For YouTube, **Read YouTube playlist** uses optional Accessibility access to show playlist order, which may differ from shuffle or autoplay.
 
 [![Up Next below the player with Harbour Lights, Daybreak and Low Tide queued after Afterglow](Docs/Mac%20Knotch%202.4.2/up-next.png)](Docs/Mac%20Knotch%202.4.2/up-next.png)
 
@@ -52,7 +52,7 @@ Choose up to four widgets, then drag them into place. The preview updates as you
 
 ## Install
 
-[Download the current installer with in-app updates](https://raw.githubusercontent.com/fermiion/Mac-Knotch/updates/Mac-Knotch.dmg). Older installations require a one-time replacement. After that, use **Settings → General → Check for Updates**. See the [update guide](Docs/Guide.md#software-updates).
+[Download the current installer with in-app updates](https://raw.githubusercontent.com/fermiion/Mac-Knotch/updates/Mac-Knotch.dmg). On Build 16 or later, use **Settings → General → Check for Updates**. Earlier builds need a one-time replacement. See the [update guide](Docs/Guide.md#software-updates).
 
 Mac Knotch requires **Apple Silicon and macOS 14 or later**. The sidebar and floating panels use Liquid Glass on macOS 26 and later.
 

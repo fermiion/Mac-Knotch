@@ -4,7 +4,11 @@
 
 ## Mac Knotch 2.4.2
 
-**Build 16** · [Download the current installer](https://raw.githubusercontent.com/fermiion/Mac-Knotch/updates/Mac-Knotch.dmg). Install it once to enable daily update checks and **Settings → General → Check for Updates**. You choose when to install each update.
+**Build 17** · [Download the current installer](https://raw.githubusercontent.com/fermiion/Mac-Knotch/updates/Mac-Knotch.dmg) or choose **Settings → General → Check for Updates** on Build 16.
+
+The floating Audio panel has a smaller glass layout and a wider slider. Up Next now requests songs from the current position in long queues. For YouTube playlists, you can [allow Mac Knotch to read playlist links](Guide.md#using-the-shelf) when the player shares no queue. This option starts off.
+
+**Build 16** · [Download Build 16](https://raw.githubusercontent.com/fermiion/Mac-Knotch/updates/build-16/Mac-Knotch.dmg). This build introduced daily update checks and **Settings → General → Check for Updates**. You choose when to install each update.
 
 Swipe through the File Tray in pages of ten. Click the list beside Previous to see upcoming local tracks or the queue shared by the active player. [Using the shelf](Guide.md#using-the-shelf)
 
