@@ -10,13 +10,15 @@
   · <a href="Docs/Guide.md">User guide</a>
 </p>
 
-**Mac Knotch 2.4.2 · Build 17** adds a compact glass Audio panel and improves Up Next for long queues. If YouTube shares only the current song, you can [enable playlist reading](Docs/Guide.md#using-the-shelf). [Version history](Docs/Releases.md)
+**Mac Knotch 2.4.2 · Build 18** makes the volume slider more responsive, fixes missed clicks in Command Center, and improves how Up Next finds the next song on YouTube. If you’re on Build 16 or 17, choose **Settings → General → Check for Updates**.
 
 ## Inside Mac Knotch
 
 ### Now Playing and Up Next
 
-Hover over the notch to control playback. Click the list button to the left of **Previous** to see what’s next. Choose a track to play it from your local queue. Other players can show upcoming titles when they share them with macOS. For YouTube, **Read YouTube playlist** uses optional Accessibility access to show playlist order, which may differ from shuffle or autoplay.
+Hover over the notch to control playback. Click the list button to the left of **Previous** to see what’s next. Choose a track to play it from your local queue. Other players can show upcoming titles when they share them with macOS.
+
+If YouTube shares only the current song, click **Read YouTube playlist** and [allow Accessibility access](Docs/Guide.md#using-the-shelf). Up Next checks again when you grant access. It can match the player’s Next link to a song title or read numbered playlist entries. Shuffle and autoplay can change the order.
 
 [![Up Next below the player with Harbour Lights, Daybreak and Low Tide queued after Afterglow](Docs/Mac%20Knotch%202.4.2/up-next.png)](Docs/Mac%20Knotch%202.4.2/up-next.png)
 
@@ -26,6 +28,12 @@ Hover over the notch to control playback. Click the list button to the left of *
 [![Now Playing with the queue closed and the list button on the left](Docs/Mac%20Knotch%202.4.2/now-playing.png)](Docs/Mac%20Knotch%202.4.2/now-playing.png)
 
 </details>
+
+### Audio and Command Center
+
+Open **Widgets → Audio** to adjust volume. The slider follows your drag and uses a subtle highlight for keyboard focus. Click the speaker to mute or unmute.
+
+In **Command Center**, click **…** to open Launcher, adjust audio output, close the panel, or quit Mac Knotch. The menu stays inside the panel so you can click anywhere on a row.
 
 ### File Tray
 
@@ -81,7 +89,7 @@ Run the checks in a temporary library with simulated playback and export the pre
 
     CHECK_LIFECYCLE=1 RENDER_MOTION=1 ./build.sh test "$PWD/build.noindex/previews"
 
-The lifecycle check runs a separate process that opens the main window, closes and reopens it, and sends Command-Q. See [verification results](Docs/Verification.md) for the checks and their limitations.
+The checks simulate rapid volume changes, clicks in Command Center, and a YouTube permission change. A separate process opens the main window, closes and reopens it, and sends Command-Q. See [Build 18 verification results](Docs/Verification.md#build-18) for coverage and limitations.
 
 ## Privacy and dependencies
 

@@ -4,7 +4,15 @@
 
 ## Mac Knotch 2.4.2
 
-**Build 17** · [Download the current installer](https://raw.githubusercontent.com/fermiion/Mac-Knotch/updates/Mac-Knotch.dmg) or choose **Settings → General → Check for Updates** on Build 16.
+**Build 18** · [Download Build 18](https://raw.githubusercontent.com/fermiion/Mac-Knotch/updates/build-18/Mac-Knotch.dmg) or choose **Settings → General → Check for Updates** on Build 16 or 17.
+
+- The floating Audio slider responds immediately to dragging and replaces the blue focus rectangle with a subtle track highlight.
+- Command Center keeps its menu inside the panel so selecting an action no longer dismisses the menu before the click registers.
+- **Read YouTube playlist** opens Accessibility settings when permission is missing. Up Next checks again after access is granted and can match YouTube’s Next link to a title even when the playlist has no numbered entries.
+
+[Build 18 verification results](Verification.md#build-18) · SHA-256 `e63ce2d0a517d4229e06b31e96f5e27e725de2eec7b80fab78a3454c44caa69c`
+
+**Build 17** · [Download Build 17](https://raw.githubusercontent.com/fermiion/Mac-Knotch/updates/build-17/Mac-Knotch.dmg)
 
 The floating Audio panel has a smaller glass layout and a wider slider. Up Next now requests songs from the current position in long queues. For YouTube playlists, you can [allow Mac Knotch to read playlist links](Guide.md#using-the-shelf) when the player shares no queue. This option starts off.
 
@@ -14,7 +22,7 @@ Swipe through the File Tray in pages of ten. Click the list beside Previous to s
 
 **Build 14** · [Original Mac Knotch 2.4.2.dmg](https://github.com/fermiion/Mac-Knotch/releases/download/v2.4.2/Mac-Knotch-2.4.2.dmg)
 
-Build 14 hides the shelf when idle. Pausing music hides its badge immediately, and files saved in the tray no longer keep the notch visible. Hover, click or drag to the top center to reopen it. The shelf now expands from the idle notch and carries the controls with it as it closes. [Verification results](Verification.md)
+Build 14 hides the shelf when idle. Pausing music hides its badge immediately, and files saved in the tray no longer keep the notch visible. Hover, click or drag to the top center to reopen it. The shelf now expands from the idle notch and carries the controls with it as it closes. [Verification results](Verification.md#build-14)
 
 This release also includes the changes from build 13. The compact volume control hides companion badges during adjustment. Shelf buttons respond to clicks without a white background.
 

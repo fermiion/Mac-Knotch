@@ -1,18 +1,28 @@
-# Mac Knotch 2.4.2 (build 14)
+# Mac Knotch 2.4.2 verification
+
+## Build 18
+
+All 161 automated checks passed. The panel tests sent clicks to all four Command Center menu actions, eight tiles, Settings, the queue button and the audio output button. A simulated audio device received the final volume level after 500 rapid inputs. The YouTube tests simulated a permission change and checked that Up Next matched a player’s Next link while ignoring unrelated recommendations and stale tabs.
+
+The published installer matched the local disk image and passed signature verification with Build 17’s update key. Sparkle offered Build 18 to Build 17 and reported Build 18 as current when checking the same public feed.
+
+These checks did not include a full install and relaunch, live YouTube playback, a real permission dialog or a physical audio device.
+
+## Build 14
 
 On 18 December 2026, 114 automated checks passed with synthetic data. The suite rendered 58 offscreen views plus the motion preview. The AppKit test process opened and reopened the window, received simulated Now Playing events and handled Command-Q. The recording test used a simulated callback and a temporary file. Concurrent export and watched-folder checks used real temporary files.
 
 The folder-watcher check failed in a separate run under /private/tmp. All checks passed using the same test executable with the temporary library inside the project build folder. The cause of the difference is unconfirmed.
 
-## Packaging
+### Packaging
 
 The local disk image passed checksum verification. The decompressed filesystem matched the prepared image. All 26 app entries matched the build, including executable permissions and framework links. Finder layout, Applications shortcut, local signature and bundle self-check passed.
 
-## Desktop limitations
+### Desktop limitations
 
 The test session reported zero visible displays and Launch Services errors. In the 2.4.0 test, running the extracted app bundle with the render flag aborted in macOS application registration during NSApplication initialization. Its identical executable outside the bundle rendered the shelf at 782 × 332. This leaves normal Finder launch and Apps grid registration unverified. A desktop test should also cover Music, Spotify, browser playback, live recording, permission dialogs, clipboard switches, VoiceOver, sleep and wake, multiple displays, glass contrast and animation smoothness.
 
-## Passed checks
+### Passed checks
 
 1. Skip ambiguous and excluded clipboard sources
 2. Duplicate clip updates source and keeps pin
