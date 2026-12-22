@@ -180,13 +180,13 @@ internal sealed partial class KnotchApp
                     Resize(home.Width + 64, queue ? 264 : 144, home.Space(0, 18)); break;
             }
         }
-        public void RefreshPlayer() { if (!expanded) { badge = ""; Activity(); } }
+        public void RefreshPlayer() { if (!expanded) Activity(); }
         public void RefreshFiles() { if (expanded && page == "File Tray") { trayPage = Math.Min(trayPage, Math.Max(0, (app.Paths.Count - 1) / 10)); ShowPage(page); } }
         public void Collapse() { expanded = false; queue = false; Strip.Visibility = Visibility.Hidden; arrived = Now + 600; badge = ""; Activity(); }
         public void ShowVolume()
         {
             if (expanded) return;
-            hud = Now + 1000;
+            hud = Now + 1000; face.Background = Brushes.Black;
             var level = app.output.Muted ? 0 : Math.Max(0, app.output.Level);
             var meter = new ProgressBar { Value = level, Maximum = 1, Width = 116, Height = 5, Foreground = Brushes.White, Background = Paint(Gray), BorderThickness = new Thickness(0) };
             var line = Row(Icon(level > 0 ? Symbol("Audio") : "\uE74F", 14), meter.Space(9), Txt($"{level * 100:0}%", 11).Space(7)).Space(0, 8);
@@ -199,8 +199,9 @@ internal sealed partial class KnotchApp
             var label = app.finish.HasValue ? Stamp(app.Remaining) : cfg.Battery && power.BatteryLifePercent <= 1 ? $"{power.BatteryLifePercent:P0}" : "";
             if (app.recording != null) label = "● REC";
             var active = app.music.Playing;
-            var key = active + "|" + label + "|" + app.music.Title;
+            var key = active + "|" + label + "|" + app.music.Title + "|" + app.music.Art?.GetHashCode();
             if (key == badge) return;
+            bool updateInPlace = badge.Length > 0 && badge != "hud" && badge.StartsWith(active + "|") && (badge.Split('|')[1].Length > 0) == (label.Length > 0);
             badge = key; face.Background = Brushes.Black;
             if (!active && label == "")
             {
@@ -214,6 +215,7 @@ internal sealed partial class KnotchApp
                 row.Children.Add(Icon("\uE9D9", 17, Orange).Space(72));
             }
             if (label != "") row.Children.Add(Txt(label, 12, Orange, true).Space(10));
+            if (updateInPlace) { contents.Content = row.Space(0, 6); return; }
             Resize((active ? 171 : 64) + (label.Length > 0 ? 59 : 0), 34, row.Space(0, 6));
         }
     }

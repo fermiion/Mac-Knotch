@@ -166,6 +166,7 @@ internal static class UI
             Content = content is string text ? Txt(text, 13, White, true) : content,
             Width = width,
             Height = height,
+            Foreground = Paint(White),
             Cursor = Cursors.Hand,
             Background = Paint(bg),
             BorderThickness = new Thickness(0),

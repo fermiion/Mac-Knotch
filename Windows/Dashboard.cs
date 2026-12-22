@@ -46,7 +46,7 @@ internal sealed partial class KnotchApp
         var bottom = Col(Btn("Open shelf", () => Open("Shelf")), Btn("Quit Mac Knotch", Quit, double.NaN, 38, Clear).Space(0, 6));
         bottom.VerticalAlignment = VerticalAlignment.Bottom;
         var nav = Box(new Grid { Children = { sidebar, bottom } }, "#303033", 23, 10).Space(12, 12, 12, 12); nav.Width = 208;
-        var heading = Line(Txt(section, 25, White, true), Btn("Test notch", () => Open("Shelf"), 108, 32));
+        var heading = Line(Txt(section, 25, White, true), Btn("Test notch", () => Open("Shelf"), 108, 32, "#343437"));
         var content = section switch
         {
             "General" => General(),
@@ -60,7 +60,7 @@ internal sealed partial class KnotchApp
         };
         var page = Col(heading.Space(0, 0, 0, 18), content).Space(14, 24, 28, 24);
         if (!prefs.Reduce) Fade(page);
-        dashboard.Content = Line(Scroll(page), null, nav);
+        dashboard.Content = Box(Line(Scroll(page), null, nav), Ink, 0);
     }
     FrameworkElement Live()
     {

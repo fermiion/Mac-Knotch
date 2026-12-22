@@ -80,6 +80,20 @@ internal sealed partial class KnotchApp
         var panel = Col(head, Box(new Grid(), "#42FFFFFF", 0).Space(0, 2, 0, 3), scroll);
         ((Border)panel.Children[1]).Height = 1;
         string? last = null;
+        string? requested = null;
+        string[] upcoming = [];
+        bool reading = false;
+        async void ReadPlaylist()
+        {
+            if (reading) return;
+            reading = true;
+            string title = music.Title;
+            requested = title;
+            upcoming = [];
+            try { upcoming = await Task.Run(() => Playlist.Read(title)).WaitAsync(TimeSpan.FromSeconds(6)); }
+            catch (Exception e) { Debug.WriteLine(e); }
+            finally { reading = false; last = null; Render(); }
+        }
         void Render()
         {
             string key = $"{music.Local}:{music.Index}:{music.Queue.Count}:{music.Source}:{music.Shuffle}:{music.Title}";
@@ -94,8 +108,14 @@ internal sealed partial class KnotchApp
                     item.HorizontalAlignment = HorizontalAlignment.Left; list.Children.Add(item);
                 }
             }
-            if (list.Children.Count == 0) list.Children.Add(Caption(music.Local || music.Title == "Not playing" ?
-                "Choose + to add songs to the queue." : "Windows shares the current track only. Open your player for its queue or add local songs with +."));
+            if (!music.Local && music.Title != "Not playing")
+            {
+                if (requested == music.Title && upcoming.Length > 0)
+                    foreach (string title in upcoming) list.Children.Add(Txt(title, 12).Space(2, 4, 2, 4));
+                else list.Children.Add(Caption(requested == music.Title && !reading ? "No indexed links found. Show the current YouTube playlist in your browser." : "Windows shares the current track. For YouTube, open the playlist tab."));
+                list.Children.Add(Btn(reading ? "Reading…" : "Read YouTube playlist", ReadPlaylist, double.NaN, 26));
+            }
+            if (list.Children.Count == 0) list.Children.Add(Caption("Choose + to add songs to the queue."));
         }
         Render(); Watch(panel, Render); return panel;
     }
@@ -148,9 +168,10 @@ internal sealed partial class KnotchApp
             grid.Children.Add(button.Space(4, 4, 4, 4));
         }
         var body = new ContentControl();
+        var controls = Col(Box(PlayerView(() => Open("Now Playing")), "#171719", 20, 14), grid.Space(0, 6));
         void Page(bool stats)
         {
-            body.Content = stats ? StatsView() : Col(Box(PlayerView(() => Open("Now Playing")), "#171719", 20, 14), grid.Space(0, 6));
+            body.Content = stats ? StatsView() : controls;
         }
         Page(false);
         var backdrop = Box(new Grid(), "#55000000", 24);

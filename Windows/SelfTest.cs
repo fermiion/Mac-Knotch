@@ -39,6 +39,13 @@ internal sealed partial class KnotchApp
             Report("Windows " + Environment.OSVersion + " · " + Version);
             prefs.Reduce = true;
             foreach (var name in sections) { ShowSection(name); dashboard.UpdateLayout(); Report("Opened " + name); }
+            var tracks = Playlist.Upcoming("Afterglow", [
+                ("Afterglow","https://www.youtube.com/watch?v=a&list=one&index=1"),
+                ("Unrelated","https://youtube.com/watch?v=x&list=two&index=2"),
+                ("Suggestion","https://youtube.com/watch?v=y"),
+                ("Daybreak","https://youtube.com/watch?v=b&list=one&index=2")]);
+            if (!tracks.SequenceEqual(new[] { "Daybreak" })) throw new Exception("YouTube playlist matching");
+            Report("Verified indexed playlist matching");
             ReadStats(); ToggleTimer(); if (!finish.HasValue) throw new Exception("Timer"); ResetTimer();
             var demo = Enumerable.Range(1, 12).Select(i => Path.Combine(root, $"File {i}.txt")).ToArray();
             foreach (var f in demo) File.WriteAllText(f, "Sample");
