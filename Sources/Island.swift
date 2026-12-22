@@ -138,30 +138,32 @@ struct TimerDial: View {
     }
 }
 struct VolumeView: View {
-    @EnvironmentObject var store: Store
-    @ObservedObject var sys: SystemInfo
+    @ObservedObject var output: VolumeControl
     var floating = false
+    var showLevel = false
     private var level: Binding<Double> {
-        Binding(get: { sys.volume }, set: { value in
-            guard sys.volume >= 0, value != sys.volume else { return }
-            sys.volume = value
-            Output.set(value)
-            store.showVolume(value, muted: sys.muted)
-        })
+        Binding(get: { max(0, output.value) }, set: { output.set($0) })
     }
     var body: some View {
-        HStack(spacing: 7) {
-            Glyph(sys.muted ? "speaker.slash.fill" : "speaker.wave.2.fill",
-                  sys.muted ? "Unmute" : "Mute", color: floating ? .white : .sky, size: 26) {
-                Output.mute(!sys.muted)
+        VStack(alignment: .leading, spacing: 12) {
+            if showLevel {
+                Text("Volume").foregroundStyle(.secondary)
+                Text(output.value < 0 ? "—" : output.value.formatted(.percent.precision(.fractionLength(0))))
+                    .font(.system(size: 27, weight: .semibold, design: .rounded)).monospacedDigit()
             }
-            if sys.volume < 0 {
-                Text("Fixed output").font(.caption).foregroundStyle(.secondary)
-            } else if floating {
-                GlassVolumeSlider(value: level)
-            } else {
-                Slider(value: level, in: 0...1).tint(.white.opacity(0.9)).controlSize(.mini)
-                    .frame(maxWidth: 150).accessibilityLabel("Volume")
+            HStack(spacing: 7) {
+                Glyph(output.muted ? "speaker.slash.fill" : "speaker.wave.2.fill",
+                      output.muted ? "Unmute" : "Mute", color: floating ? .white : .sky, size: 26) {
+                    output.toggleMute()
+                }
+                if output.value < 0 {
+                    Text("Fixed output").font(.caption).foregroundStyle(.secondary)
+                } else if floating {
+                    GlassVolumeSlider(value: level)
+                } else {
+                    Slider(value: level, in: 0...1).tint(.white.opacity(0.9)).controlSize(.mini)
+                        .frame(maxWidth: 150).accessibilityLabel("Volume")
+                }
             }
         }
     }

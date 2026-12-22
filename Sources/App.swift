@@ -211,6 +211,7 @@ import UniformTypeIdentifiers
         reposition?.cancel()
         s.player.stop()
         s.system.monitor?.invalidate()
+        s.system.output.stop()
         s.clipboard.timer?.invalidate()
         s.timer.token?.invalidate()
         if let activity = s.system.activity { ProcessInfo.processInfo.endActivity(activity) }

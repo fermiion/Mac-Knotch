@@ -4,7 +4,7 @@ struct AudioPanel: View {
     @EnvironmentObject private var store: Store
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.colorSchemeContrast) private var contrast
-    @ObservedObject var sys: SystemInfo
+    let sys: SystemInfo
     private let outline = RoundedRectangle(cornerRadius: 20, style: .continuous)
     private var solid: Bool {
         store.prefs.solidGlass == true || reduceTransparency || contrast == .increased
@@ -43,7 +43,7 @@ struct AudioPanel: View {
                 Glyph("slider.horizontal.3", "Settings", size: 26) { store.route(.settings) }
                 Glyph("xmark", "Close", size: 24, bg: .white.opacity(0.14)) { store.closePanel(.audio) }
             }
-            VolumeView(sys: sys, floating: true)
+            VolumeView(output: sys.output, floating: true)
         }
         .padding(.horizontal, 14).frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(backdrop).knotchStyle()
@@ -60,34 +60,45 @@ struct GlassVolumeSlider: View {
 
     private func adjust(_ delta: Double) { value = min(1, max(0, value + delta)) }
 
+    @FocusState private var focused: Bool
+    @GestureState private var dragging = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.reducedPressMotion) private var appReduce
+
     var body: some View {
         GeometryReader { geometry in
             let radius = Self.radius
             let x = radius + (geometry.size.width - 2 * radius) * min(1, max(0, value))
             ZStack(alignment: .leading) {
-                Capsule().fill(.black.opacity(0.24)).overlay {
-                    LinearGradient(colors: [.white.opacity(0.21), .clear, .white.opacity(0.15)],
-                                   startPoint: .top, endPoint: .bottom)
-                }
-                .overlay(alignment: .leading) {
-                    LinearGradient(colors: [.white, .white.opacity(0.64), .white.opacity(0.86)],
-                                   startPoint: .top, endPoint: .bottom).frame(width: x)
-                }
-                .clipShape(Capsule()).overlay(Capsule().strokeBorder(.white.opacity(0.32), lineWidth: 0.8))
-                .frame(height: 9)
-                Circle().fill(.thinMaterial)
-                    .overlay(Circle().fill(.linearGradient(colors: [.white, .white.opacity(0.45), .white.opacity(0.76)],
-                                                           startPoint: .topLeading, endPoint: .bottomTrailing)))
-                    .overlay(Circle().strokeBorder(.white.opacity(0.82)))
-                    .frame(width: radius * 2, height: radius * 2)
-                    .shadow(color: .black.opacity(0.26), radius: 2, y: 1).offset(x: x - radius)
+                Capsule()
+                    .fill(.white.opacity(focused ? 0.26 : 0.17))
+                    .overlay(alignment: .leading) {
+                        Capsule().fill(.white.opacity(0.93)).frame(width: x)
+                    }
+                    .frame(height: dragging ? 7 : 6)
+                Circle()
+                    .fill(.linearGradient(colors: [.white, Color(white: 0.90)],
+                                          startPoint: .top, endPoint: .bottom))
+                    .overlay(Circle().strokeBorder(.white.opacity(0.80), lineWidth: 0.8))
+                    .frame(width: 16, height: 16)
+                    .shadow(color: .black.opacity(0.30), radius: 2, y: 1)
+                    .scaleEffect(dragging ? 1.12 : 1)
+                    .offset(x: x - 8)
             }
             .frame(maxHeight: .infinity).contentShape(Rectangle())
-            .gesture(DragGesture(minimumDistance: 0).onChanged {
-                value = Self.level(at: $0.location.x, width: geometry.size.width)
-            })
+            .gesture(DragGesture(minimumDistance: 0)
+                .updating($dragging) { _, state, _ in state = true }
+                .onChanged { point in
+                    focused = true
+                    value = Self.level(at: point.location.x, width: geometry.size.width)
+                }
+                .onEnded { point in
+                    value = Self.level(at: point.location.x, width: geometry.size.width)
+                })
+            .animation(dragging || reduceMotion || appReduce ? nil : .easeOut(duration: 0.10), value: value)
         }
-        .frame(width: 196, height: 26).focusable()
+        .frame(width: 204, height: 26)
+        .focusable().focused($focused).focusEffectDisabled()
         .onMoveCommand { direction in
             switch direction {
             case .left, .down: adjust(-0.05)

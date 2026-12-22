@@ -205,7 +205,7 @@ import SwiftUI
         s.change(s.main) { $0.items = saved + extras }
         try render("Paged tray", island)
         s.change(s.main) { $0.items = saved }
-        s.system.volume = 0.62
+        s.system.output.value = 0.62
         s.system.cpu = 0.29
         s.system.ram = 0.55
         s.prefs.applyHomePreset(Tool.presets[0].1)

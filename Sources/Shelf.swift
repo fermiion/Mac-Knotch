@@ -83,12 +83,7 @@ struct ShelfWidget: View {
             case .music: MediaStrip(p: p, width: width, queue: queue)
             case .focus: FocusStrip(t: t, width: width)
             case .audio:
-                VStack(alignment: .leading, spacing: 12) {
-                    Text("Volume").foregroundStyle(.secondary)
-                    Text(sys.volume < 0 ? "—" : "\(Int(sys.volume*100))%").font(
-                        .system(size: 27, weight: .semibold, design: .rounded))
-                    VolumeView(sys: sys)
-                }
+                VolumeView(output: sys.output, showLevel: true)
             default:
                 Button {
                     go(tool)

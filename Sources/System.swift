@@ -127,8 +127,7 @@ struct MetricsSubscription: ViewModifier {
     @Published var cpu: Double = 0
     @Published var ram: Double = 0
     @Published var disk: Double = 0
-    @Published var volume: Double = -1
-    @Published var muted = false
+    let output = VolumeControl()
     @Published var agenda: [AgendaItem] = []
     let events = EKEventStore()
     var previous: (UInt64, UInt64, UInt64)?
@@ -156,6 +155,7 @@ struct MetricsSubscription: ViewModifier {
     }
     func start(_ store: Store) {
         monitor?.invalidate()
+        output.start(store)
         info()
         lastCaps = NSEvent.modifierFlags.contains(.capsLock)
         if store.prefs.calendars { refreshEvents() }
@@ -185,15 +185,8 @@ struct MetricsSubscription: ViewModifier {
                     }
                 }
                 if self.counter % 180 == 0 && store.prefs.calendars { self.refreshEvents() }
-                if let (v, m) = Output.read() {
-                    if abs(self.volume - v) > 0.001 || self.muted != m {
-                        if self.volume >= 0 { store.showVolume(v, muted: m) }
-                        self.volume = v
-                        self.muted = m
-                    }
-                } else if self.volume != -1 {
-                    self.volume = -1
-                }
+                // Poll as a fallback for device changes and outputs without listeners.
+                self.output.refresh()
             }
         }
         monitor?.tolerance = 0.06

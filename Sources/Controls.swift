@@ -269,7 +269,7 @@ struct MusicView: View {
                             }
                         }
                     }
-                    VolumeView(sys: s.system).tint(.white).frame(height: 24)
+                    VolumeView(output: s.system.output).tint(.white).frame(height: 24)
                     if s.prefs.externalMedia || s.prefs.automaticMedia != false {
                         Picker("", selection: Binding(get: { p.source }, set: { p.select($0) })) {
                             ForEach(
