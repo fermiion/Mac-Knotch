@@ -2,7 +2,7 @@
 
 <p align="center">Control playback, collect files, and check live activities from the top of your Mac screen.</p>
 
-<img src="Docs/Mac%20Knotch%202.4.2/Preview.gif" width="100%" alt="The shelf expands from the notch to show Now Playing, switches to File Tray, Widgets, and Clipboard, then folds back into the notch.">
+<img src="Docs/Mac%20Knotch%202.4.2/Preview.gif" width="100%" alt="The shelf expands from the notch to show Now Playing, reveals the next three songs, switches to the two-row File Tray, then folds back into the notch.">
 
 <p align="center">
   <strong><a href="https://raw.githubusercontent.com/fermiion/Mac-Knotch/updates/Mac-Knotch.dmg">Download for Apple Silicon</a></strong>
@@ -14,11 +14,26 @@
 
 ## Inside Mac Knotch
 
-Hover at the top center of the screen to pause a song, skip ahead, or switch audio outputs. Drag files onto the shelf to keep them handy while you move between apps.
+### Now Playing and Up Next
 
-| Now Playing | File Tray |
-| :---: | :---: |
-| [![Expanded player with track progress and playback controls](Docs/Mac%20Knotch%202.4.2/now-playing.png)](Docs/Mac%20Knotch%202.4.2/now-playing.png) | [![File Tray holding artwork, a color, a link, and a note](Docs/Mac%20Knotch%202.4.2/file-tray.png)](Docs/Mac%20Knotch%202.4.2/file-tray.png) |
+Hover over the notch to control playback. Click the list button to the left of **Previous** to see what’s next. Choose a track to play it from your local queue. Other players can show upcoming titles when they share them with macOS.
+
+[![Up Next below the player with Harbour Lights, Daybreak and Low Tide queued after Afterglow](Docs/Mac%20Knotch%202.4.2/up-next.png)](Docs/Mac%20Knotch%202.4.2/up-next.png)
+
+<details>
+<summary><strong>See the compact player</strong></summary>
+
+[![Now Playing with the queue closed and the list button on the left](Docs/Mac%20Knotch%202.4.2/now-playing.png)](Docs/Mac%20Knotch%202.4.2/now-playing.png)
+
+</details>
+
+### File Tray
+
+Drag files, links, notes, or colors onto the notch. Each page holds ten items in two rows. Swipe sideways or use the arrows below the grid to move between pages.
+
+[![Page one of two in File Tray, with artwork, a PDF, audio, links, color swatches, a note and a ZIP file](Docs/Mac%20Knotch%202.4.2/file-tray.png)](Docs/Mac%20Knotch%202.4.2/file-tray.png)
+
+### Live Activities
 
 Open **Live Activities** to check which app is playing audio, start a focus timer, or choose what appears in the notch.
 
@@ -33,7 +48,7 @@ Choose up to four widgets, then drag them into place. The preview updates as you
 
 </details>
 
-*The animation and screenshots show Mac Knotch 2.4.2 with sample media and files.*
+*These previews use sample media and files in Mac Knotch 2.4.2. Click any screenshot to see it at full resolution.*
 
 ## Install
 
