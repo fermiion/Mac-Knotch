@@ -8,6 +8,7 @@ namespace Knotch;
 
 internal sealed partial class KnotchApp
 {
+    readonly object memoLock = new();
     WaveInEvent? recording;
     WaveFileWriter? writer;
     string recordingFile = "";
@@ -16,7 +17,7 @@ internal sealed partial class KnotchApp
         var input = recording; recording = null;
         if (input == null) return;
         try { input.StopRecording(); } catch (Exception e) { Debug.WriteLine(e); }
-        input.Dispose(); writer?.Dispose(); writer = null;
+        input.Dispose(); lock (memoLock) { writer?.Dispose(); writer = null; }
         if (File.Exists(recordingFile)) Collect([recordingFile]);
     }
     void StartMemo()
@@ -29,7 +30,7 @@ internal sealed partial class KnotchApp
             writer = new WaveFileWriter(recordingFile, input.WaveFormat);
             input.DataAvailable += (_, e) =>
             {
-                try { if (recording == input) writer?.Write(e.Buffer, 0, e.BytesRecorded); }
+                try { lock (memoLock) if (recording == input) writer?.Write(e.Buffer, 0, e.BytesRecorded); }
                 catch (Exception error) { Dispatcher.BeginInvoke(() => { if (input == recording) { StopMemo(); Balloon("Memo failed", error.Message); } }); }
             };
             input.RecordingStopped += (_, e) => Dispatcher.BeginInvoke(() => { if (recording == input) { StopMemo(); if (e.Exception != null) Balloon("Memo failed", e.Exception.Message); } });

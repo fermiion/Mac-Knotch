@@ -120,6 +120,7 @@ internal sealed partial class KnotchApp
             Toggle("Show on every display", prefs.AllDisplays, v => { prefs.AllDisplays = v; RebuildShelves(); }),
             Toggle("Open on hover", prefs.Hover, v => prefs.Hover = v),
             Range("Hover delay", prefs.Delay, 0, 1, v => prefs.Delay = v, "s"), Range("Close delay", prefs.CloseDelay, .1, 2, v => prefs.CloseDelay = v, "s"),
+            Toggle("Show Caps Lock when enabled", prefs.Caps, v => prefs.Caps = v),
             Caption("MOTION"), Range("Animation speed", prefs.Speed, .5, 2, v => prefs.Speed = v, "×"),
             Toggle("Glass effects", prefs.Glass, v => { prefs.Glass = v; RebuildShelves(); }),
             Toggle("Reduce motion", prefs.Reduce, v => prefs.Reduce = v),

@@ -191,6 +191,7 @@ internal sealed class Output : IDisposable
             bool changed;
             lock (gate)
             {
+                if (result.Item1 < 0) { pending = null; toggle = false; }
                 if (pending.HasValue || toggle) return;
                 changed = Math.Abs(Level - result.Item1) > .002 || Muted != result.Item2;
                 var prior = Level; Level = result.Item1; Muted = result.Item2;

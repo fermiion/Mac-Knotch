@@ -13,6 +13,7 @@ internal sealed class Preferences
     public bool Glass { get; set; } = true;
     public bool Hud { get; set; } = true;
     public bool Reduce { get; set; }
+    public bool Caps { get; set; }
     public bool Battery { get; set; }
     public double Delay { get; set; } = .15;
     public double CloseDelay { get; set; } = .40;
@@ -192,7 +193,7 @@ internal sealed partial class KnotchApp : Application
     {
         if (msg != 0x312) return IntPtr.Zero;
         int id = w.ToInt32() - 1;
-        if (msg == 0x312 && id >= 0 && id < shortcutTools.Length) { Open(shortcutTools[id]); handled = true; }
+        if (id >= 0 && id < shortcutTools.Length) { Open(shortcutTools[id]); handled = true; }
         return IntPtr.Zero;
     }
     void DisplaysChanged(object? sender, EventArgs e) => Dispatcher.BeginInvoke(RebuildShelves);
@@ -209,7 +210,7 @@ internal sealed partial class KnotchApp : Application
     void Quit()
     {
         if (stopping) return;
-        stopping = true; beat.Stop(); Save(); RegisterKeys();
+        stopping = true; beat.Stop(); RegisterKeys();
         SystemEvents.DisplaySettingsChanged -= DisplaysChanged; watcher?.Dispose();
         StopMemo(); Save(); music.Dispose(); output.Dispose(); Native.SetThreadExecutionState(0x80000000);
         tray.Visible = false; tray.Dispose();

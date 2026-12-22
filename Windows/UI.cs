@@ -195,6 +195,24 @@ internal static class UI
             VerticalAlignment = VerticalAlignment.Center
         };
         AutomationProperties.SetName(slider, label);
+        void Update(MouseEventArgs e)
+        {
+            var width = slider.ActualWidth - 23;
+            if (width > 0) slider.Value = Math.Clamp((e.GetPosition(slider).X - 11.5) / width, 0, 1);
+        }
+        slider.PreviewMouseLeftButtonDown += (_, e) =>
+        {
+            slider.Focus();
+            if (slider.CaptureMouse()) { Update(e); e.Handled = true; }
+        };
+        slider.PreviewMouseMove += (_, e) =>
+        {
+            if (slider.IsMouseCaptured && e.LeftButton == MouseButtonState.Pressed) Update(e);
+        };
+        slider.PreviewMouseLeftButtonUp += (_, e) =>
+        {
+            if (slider.IsMouseCaptured) { Update(e); slider.ReleaseMouseCapture(); e.Handled = true; }
+        };
         slider.ValueChanged += (_, e) => changed(e.NewValue);
         return slider;
     }

@@ -51,6 +51,13 @@ internal sealed partial class KnotchApp
             foreach (var f in demo) File.WriteAllText(f, "Sample");
             var data = new DataObject(); data.SetData(DataFormats.FileDrop, demo); Accept(data); Accept(data);
             if (Paths.Count != 12) throw new Exception("Tray duplicates");
+            var testImage = Path.Combine(root, "sample.png");
+            var png = new PngBitmapEncoder(); png.Frames.Add(BitmapFrame.Create(Picture("logo.png")));
+            using (var output = File.Create(testImage)) png.Save(output);
+            await ConvertImage(testImage, true);
+            if (Paths.Count != 13 || !Paths[0].EndsWith(".jpg") || LoadImage(Paths[0]).PixelWidth == 0) throw new Exception("Image conversion");
+            Paths.RemoveAt(0);
+            Report("Converted a tray image to JPEG");
             clips.Add(new("Sample text")); prefs.RememberClips = true; ClipsChanged(); clips.Clear(); ReadClips();
             if (clips.Count != 1) throw new Exception("Clipboard round trip");
             clips.Clear(); prefs.RememberClips = false; ClipsChanged();
@@ -78,6 +85,14 @@ internal sealed partial class KnotchApp
             {
                 Open(tool); await Task.Delay(60); tools[tool].UpdateLayout(); CloseTool(tool); Report("Opened " + tool);
             }
+            Open("Command Center"); Click(tools["Command Center"], "More actions"); Click(tools["Command Center"], "Close Command Center");
+            if (tools.ContainsKey("Command Center")) throw new Exception("Close action");
+            prefs.Reduce = false;
+            shelf.ShowPage("Widgets"); await Task.Delay(400);
+            if (!Visuals<TextBlock>(shelf).Any(t => t.Text == "Launcher")) throw new Exception("Animated open");
+            shelf.Collapse(); await Task.Delay(400);
+            if (Visuals<TextBlock>(shelf).Any(t => t.Text == "Launcher")) throw new Exception("Animated close");
+            Report("Opened and closed with animation enabled");
             prefs.Notes = "Persisted"; Save();
             if (!File.ReadAllText(Path.Combine(root, "library.json")).Contains("Persisted")) throw new Exception("Preferences");
             Report("PASS"); exit = 0;

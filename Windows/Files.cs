@@ -117,11 +117,19 @@ internal sealed partial class KnotchApp
                 bool pin = prefs.Pins.Contains(path);
                 var info = Txt(Path.GetFileName(path), 11, White, true); info.Width = 78; info.TextAlignment = TextAlignment.Center;
                 var card = Box(Col(Icon(pin ? "\uE718" : Directory.Exists(path) ? "\uE8B7" : "\uE8A5", 25, pin ? Orange : Blue).Center(), info.Space(0, 7)), "#17FFFFFF", 13, 6).Space(3, 3, 3, 3);
+                if (!pin && IsImage(path)) LoadThumbnail(card, path);
                 card.Height = compact ? 82 : 89; card.Child.SetValue(FrameworkElement.VerticalAlignmentProperty, VerticalAlignment.Center);
                 card.Cursor = Cursors.Hand; card.ToolTip = path;
                 var menu = new ContextMenu(); card.ContextMenu = menu;
                 void Item(string name, Action click) { var entry = new MenuItem { Header = name }; entry.Click += (_, _) => click(); menu.Items.Add(entry); }
                 void Reveal() => Launch("explorer.exe", "/select,\"" + path + "\"");
+                if (IsImage(path) || Path.GetExtension(path).ToLowerInvariant() is ".txt" or ".md" or ".log" or ".csv")
+                    Item("Quick preview", () => Preview(path));
+                if (IsImage(path))
+                {
+                    Item("Convert to PNG", () => _ = ConvertImage(path, false));
+                    Item("Convert to JPEG", () => _ = ConvertImage(path, true));
+                }
                 Item("Show in Explorer", Reveal); Item("Copy path", () => CopyText(path));
                 Item(pin ? "Unpin" : "Pin", () => { if (pin) prefs.Pins.Remove(path); else prefs.Pins.Add(path); TrayChanged(); });
                 Item("Remove from tray", () => { Paths.Remove(path); prefs.Pins.Remove(path); TrayChanged(); });

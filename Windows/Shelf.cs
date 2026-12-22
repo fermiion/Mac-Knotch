@@ -40,6 +40,7 @@ internal sealed partial class KnotchApp
             strip.VerticalAlignment = VerticalAlignment.Top; strip.Visibility = Visibility.Hidden;
             strip.BorderThickness = new Thickness(1); strip.BorderBrush = Paint("#30FFFFFF");
             Content = new Grid { Children = { face, strip } };
+            SourceInitialized += (_, _) => HwndSource.FromHwnd(new WindowInteropHelper(this).Handle)?.AddHook(ScrollHorizontal);
             face.MouseLeftButtonUp += (_, _) => { if (!expanded) ShowPage("Shelf"); };
             var menu = new ContextMenu();
             foreach (var name in new[] { "Pin or unpin", "Settings", "Command Center", "Close shelf" })
@@ -75,6 +76,25 @@ internal sealed partial class KnotchApp
             Width = Math.Min(770, r.Width / dpi.DpiScaleX);
             int w = (int)Math.Round(Width * dpi.DpiScaleX);
             Native.SetWindowPos(hwnd, new IntPtr(-1), r.Left + (r.Width - w) / 2, r.Top, w, (int)Math.Ceiling(Height * dpi.DpiScaleY), 0x10);
+        }
+        long lastSlide;
+        int delta;
+        IntPtr ScrollHorizontal(IntPtr hwnd, int message, IntPtr w, IntPtr l, ref bool handled)
+        {
+            if (message != 0x20E || !expanded) return IntPtr.Zero;
+            handled = true;
+            if (Now - lastSlide < 290) return IntPtr.Zero;
+            delta += unchecked((short)(w.ToInt64() >> 16));
+            if (Math.Abs(delta) < 100) return IntPtr.Zero;
+            int direction = Math.Sign(delta); delta = 0; lastSlide = Now;
+            if (page == "File Tray")
+            {
+                int i = Math.Clamp(trayPage + direction, 0, Math.Max(0, (app.Paths.Count - 1) / 10));
+                if (i != trayPage) { trayPage = i; ShowPage(page); return IntPtr.Zero; }
+            }
+            string[] pages = ["Shelf", "File Tray", "Widgets", "Clipboard"];
+            ShowPage(pages[(Array.IndexOf(pages, page) + direction + pages.Length) % pages.Length]);
+            return IntPtr.Zero;
         }
         void Track()
         {
@@ -142,6 +162,7 @@ internal sealed partial class KnotchApp
             switch (page)
             {
                 case "File Tray":
+                    trayPage = Math.Min(trayPage, Math.Max(0, (app.Paths.Count - 1) / 10));
                     var files = app.TrayView(trayPage, i => { trayPage = i; ShowPage("File Tray"); }, true);
                     files.Width = 470; Resize(548, 264, files.Space(0, 16)); break;
                 case "Widgets":
@@ -181,7 +202,6 @@ internal sealed partial class KnotchApp
             }
         }
         public void RefreshPlayer() { if (!expanded) Activity(); }
-        public void RefreshFiles() { if (expanded && page == "File Tray") { trayPage = Math.Min(trayPage, Math.Max(0, (app.Paths.Count - 1) / 10)); ShowPage(page); } }
         public void Collapse() { expanded = false; queue = false; Strip.Visibility = Visibility.Hidden; arrived = Now + 600; badge = ""; Activity(); }
         public void ShowVolume()
         {
@@ -197,6 +217,7 @@ internal sealed partial class KnotchApp
             if (expanded || hud > Now) return;
             var power = Forms.SystemInformation.PowerStatus;
             var label = app.finish.HasValue ? Stamp(app.Remaining) : cfg.Battery && power.BatteryLifePercent <= 1 ? $"{power.BatteryLifePercent:P0}" : "";
+            if (cfg.Caps && Forms.Control.IsKeyLocked(Forms.Keys.CapsLock)) label = "CAPS";
             if (app.recording != null) label = "● REC";
             var active = app.music.Playing;
             var key = active + "|" + label + "|" + app.music.Title + "|" + app.music.Art?.GetHashCode();
