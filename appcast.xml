@@ -5,15 +5,15 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <title>Mac Knotch</title>
     <sparkle:bundleIdentifier>local.macknotch.desktop</sparkle:bundleIdentifier>
     <item>
-      <title>Mac Knotch 2.4.2 (build 18)</title>
-      <pubDate>Tue, 22 Dec 2026 21:41:30 GMT</pubDate>
-      <sparkle:version>18</sparkle:version>
+      <title>Mac Knotch 2.4.2 (build 19)</title>
+      <pubDate>Wed, 23 Dec 2026 18:34:45 GMT</pubDate>
+      <sparkle:version>19</sparkle:version>
       <sparkle:shortVersionString>2.4.2</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <enclosure url="https://raw.githubusercontent.com/fermiion/Mac-Knotch/updates/build-18/Mac-Knotch.dmg" length="3038844" type="application/octet-stream" sparkle:edSignature="rhSCbfyc0wP1An8U+z47Tx//UnK16ax6rFAVkofM8qVHKR9qKdUOF5wfL00vImkK3NnGacQJe3f55RR3TI7ODw=="></enclosure>
+      <enclosure url="https://raw.githubusercontent.com/fermiion/Mac-Knotch/updates/build-19/Mac-Knotch.dmg" length="3039664" type="application/octet-stream" sparkle:edSignature="SmHIwuyFx0F+CsNy2yRdYi7H4tltoZa8Ewl3YwAls6Be2MLBz/5WNiJ6TxUg6mGdKbiBwKodrx1pjyv8bHL8Cg=="></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: /VrMzcQkOr4y0WcekJTLdxMbJK6R4tPY+YhUMH03AnOIiOBuIOCpuYBGmjPxn5QrgA+eBKIkPLEmvD/YaZUgAw==
+edSignature: e1KI8BqABuVTk2L06YKc1Kuqe3EnGCQTKQOonP0bDB83G4y9tvM8+qiDYdOBs3fXdcMNewYGj80RbkkwyA4SAw==
 length: 1115
 -->
