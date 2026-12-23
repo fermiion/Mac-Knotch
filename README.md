@@ -1,18 +1,36 @@
 <h1 align="center"><img src="Artwork/Mac%20Knotch%20Logo.png" width="64" align="middle" alt=""> Mac Knotch</h1>
 
-<p align="center">Control playback, collect files, and check live activities from the top of your Mac screen.</p>
+<p align="center">Control playback, collect files, and check live activities from the top of your screen on macOS and Windows.</p>
 
 <img src="Docs/Mac%20Knotch%202.4.2/Preview.gif" width="100%" alt="Up Next shows three queued songs. The shelf switches to File Tray and closes. Command Center opens its menu, the volume slider moves up and down, and the shelf reopens.">
 
 <p align="center">
-  <strong><a href="https://raw.githubusercontent.com/fermiion/Mac-Knotch/updates/Mac-Knotch.dmg">Download for Apple Silicon</a></strong>
-  · <a href="Docs/Releases.md#mac-knotch-242">Release notes</a>
-  · <a href="Docs/Guide.md">User guide</a>
+  <strong><a href="https://raw.githubusercontent.com/fermiion/Mac-Knotch/updates/Mac-Knotch.dmg">Download for Mac · Apple Silicon</a></strong>
+  · <strong><a href="https://raw.githubusercontent.com/fermiion/Mac-Knotch/windows-dist/Mac-Knotch.exe">Download for Windows · x64 (.exe)</a></strong>
+  · <a href="Docs/Releases.md#mac-knotch-242">Mac releases</a>
+  · <a href="Docs/Guide.md">Mac guide</a>
+  · <a href="Windows/README.md">Windows guide</a>
 </p>
+
+## Windows preview
+
+**Mac Knotch 2.4.2 · Build 18 for Windows** brings the hover shelf, two-row File Tray, media controls, local Up Next queue, volume slider and Command Center to Windows. Save the standalone executable and double-click it. The preview is unsigned and includes its .NET runtime.
+
+[Windows setup and feature differences](Windows/README.md) · [Verify your download](https://github.com/fermiion/Mac-Knotch/tree/windows-dist) · [Windows source](Windows/)
+
+<details>
+<summary><strong>See the Windows dashboard and Command Center</strong></summary>
+
+<img src="Docs/Windows/dashboard.png" width="69%" alt="Windows dashboard with sample playback and a focus timer">
+<img src="Docs/Windows/command.png" width="28%" alt="Windows Command Center with eight shortcut tiles">
+
+</details>
+
+## macOS
 
 **Mac Knotch 2.4.2 · Build 18** makes the volume slider more responsive, fixes missed clicks in Command Center, and improves how Up Next finds the next song on YouTube. If you’re on Build 16 or 17, choose **Settings → General → Check for Updates**.
 
-## Inside Mac Knotch
+## Inside Mac Knotch on macOS
 
 *These previews show Mac Knotch 2.4.2 Build 18 with sample songs and files. Click a screenshot to view it at full resolution.*
 
@@ -64,7 +82,7 @@ Choose up to four widgets, then drag them into place. The preview updates as you
 
 </details>
 
-## Install
+## Install on macOS
 
 [Download the current installer with in-app updates](https://raw.githubusercontent.com/fermiion/Mac-Knotch/updates/Mac-Knotch.dmg). On Build 16 or later, use **Settings → General → Check for Updates**. Earlier builds need a one-time replacement. See the [update guide](Docs/Guide.md#software-updates).
 
@@ -80,7 +98,7 @@ The build is locally signed and has no Apple notarization. macOS may display a w
 
 [2.4.0](https://github.com/fermiion/Mac-Knotch/releases/tag/v2.4.0) · [2.3.2](https://github.com/fermiion/Mac-Knotch/releases/tag/v2.3.2) · [2.1.1](https://github.com/fermiion/Mac-Knotch/releases/tag/v2.1.1) · [All releases](https://github.com/fermiion/Mac-Knotch/releases)
 
-## Build from source
+## Build the Mac app from source
 
 Use a Mac with Apple Silicon and the Xcode Command Line Tools. From the repository root, run
 
@@ -89,7 +107,7 @@ Use a Mac with Apple Silicon and the Xcode Command Line Tools. From the reposito
 
 The build compiles the bundled media adapter, copies the app icon and signs the app locally. The first build downloads [Sparkle](https://sparkle-project.org/) 2.11.0 and checks its SHA-256 digest. Later builds use the cached archive. See [publishing updates](Docs/Updates.md) for signing and distribution. The [original SVG](Artwork/Mac%20Knotch%20Icon.svg) supplies the app and menu bar icons. To regenerate the bundled icon with Node.js and sharp installed, run `node Artwork/build-icon.cjs`. The [orange banner](Artwork/Mac%20Knotch%20Banner.svg) has idle and live versions. Regenerate both with `node Artwork/build-banner.cjs` using the same tools. The widget and settings tiles use built-in macOS symbols.
 
-## Test
+## Test the Mac app
 
 Run the checks in a temporary library with simulated playback and export the preview frames.
 
