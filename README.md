@@ -8,7 +8,7 @@
   <strong><a href="https://raw.githubusercontent.com/fermiion/Mac-Knotch/windows-dist/Mac-Knotch.exe">Download for Windows (.exe)</a></strong>
 </p>
 
-<p align="center">2.4.2 · Build 18 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; Windows x64 preview</p>
+<p align="center">2.4.2 · Build 19 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; Windows x64 preview</p>
 
 <img src="Docs/Mac%20Knotch%202.4.2/Preview.gif" width="100%" alt="Mac Knotch on macOS opens Up Next, switches to File Tray, closes, then shows Command Center and the volume slider.">
 
@@ -111,7 +111,7 @@ The first build downloads [Sparkle](https://sparkle-project.org/) 2.11.0 and che
 CHECK_LIFECYCLE=1 RENDER_MOTION=1 ./build.sh test "$PWD/build.noindex/previews"
 ```
 
-[Swift source](Sources/) · [Build 18 test results](Docs/Verification.md#build-18) · [Publishing Mac updates](Docs/Updates.md)
+[Swift source](Sources/) · [Build 19 test results](Docs/Verification.md#build-19) · [Publishing Mac updates](Docs/Updates.md)
 
 The [app icon](Artwork/Mac%20Knotch%20Icon.svg) and [dashboard banner](Artwork/Mac%20Knotch%20Banner.svg) can be regenerated with Node.js and sharp using `node Artwork/build-icon.cjs` and `node Artwork/build-banner.cjs`.
 

@@ -4,7 +4,15 @@
 
 ## Mac Knotch 2.4.2
 
-**Build 18** · [Download Build 18](https://raw.githubusercontent.com/fermiion/Mac-Knotch/updates/build-18/Mac-Knotch.dmg) or choose **Settings → General → Check for Updates** on Build 16 or 17.
+**Build 19** · [Download for Mac](https://raw.githubusercontent.com/fermiion/Mac-Knotch/updates/build-19/Mac-Knotch.dmg) · [Windows preview](../Windows/README.md)
+
+The shelf opens with a gentle bounce and settles more quickly when it closes. Moving the pointer back during closing reverses the motion smoothly. On Windows, the shortcut bar follows the shelf as it expands and collapses.
+
+Choose **General → Check for Updates** on Mac builds 16–18 or Windows build 18. On Windows, quit the app after downloading and replace the old executable.
+
+[Build 19 verification results](Verification.md#build-19) · Mac SHA-256 `64e1fbde5cc30527f0426a4eed28d41790119eb50e0494d23881985cd8eebe61`
+
+**Build 18** · [Download Build 18](https://raw.githubusercontent.com/fermiion/Mac-Knotch/updates/build-18/Mac-Knotch.dmg)
 
 - The floating Audio slider responds immediately to dragging and replaces the blue focus rectangle with a subtle track highlight.
 - Command Center keeps its menu inside the panel so selecting an action no longer dismisses the menu before the click registers.

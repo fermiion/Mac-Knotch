@@ -1,5 +1,13 @@
 # Mac Knotch 2.4.2 verification
 
+## Build 19
+
+All 172 Mac checks passed, including rapid hover reversals and rebound tests at three animation speeds. Both public Mac downloads matched the signed installer. Sparkle read the live feed, offered Build 19 to Build 18 and reported Build 19 as current.
+
+The [Windows desktop checks](https://github.com/fermiion/Mac-Knotch/actions/runs/51407728539) passed on the packaged x64 app. The tests checked that the shelf and shortcut bar settle together after rapid reversals and that Reduce Motion skips the spring.
+
+These tests did not measure frame rates on physical displays or perform an in-place upgrade.
+
 ## Build 18
 
 All 161 automated checks passed. The panel tests sent clicks to all four Command Center menu actions, eight tiles, Settings, the queue button and the audio output button. A simulated audio device received the final volume level after 500 rapid inputs. The YouTube tests simulated a permission change and checked that Up Next matched a player’s Next link while ignoring unrelated recommendations and stale tabs.
