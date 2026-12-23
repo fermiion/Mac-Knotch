@@ -87,12 +87,19 @@ internal sealed partial class KnotchApp
             }
             Open("Command Center"); Click(tools["Command Center"], "More actions"); Click(tools["Command Center"], "Close Command Center");
             if (tools.ContainsKey("Command Center")) throw new Exception("Close action");
+            shelf.Collapse();
+            if (!shelf.Settled) throw new Exception("Reduced motion did not settle immediately");
             prefs.Reduce = false;
-            shelf.ShowPage("Widgets"); await Task.Delay(400);
-            if (!Visuals<TextBlock>(shelf).Any(t => t.Text == "Launcher")) throw new Exception("Animated open");
-            shelf.Collapse(); await Task.Delay(400);
-            if (Visuals<TextBlock>(shelf).Any(t => t.Text == "Launcher")) throw new Exception("Animated close");
-            Report("Opened and closed with animation enabled");
+            prefs.Speed = 1;
+            shelf.ShowPage("Widgets"); await Task.Delay(80);
+            shelf.Collapse(); await Task.Delay(60);
+            shelf.ShowPage("Widgets"); await Task.Delay(750);
+            if (!shelf.Settled || !Visuals<TextBlock>(shelf).Any(t => t.Text == "Launcher"))
+                throw new Exception("Animated reopen");
+            shelf.Collapse(); await Task.Delay(650);
+            if (!shelf.Settled || Visuals<TextBlock>(shelf).Any(t => t.Text == "Launcher"))
+                throw new Exception("Animated close");
+            Report("Shelf and shortcut bar settle after rapid reversals");
             prefs.Notes = "Persisted"; Save();
             if (!File.ReadAllText(Path.Combine(root, "library.json")).Contains("Persisted")) throw new Exception("Preferences");
             Report("PASS"); exit = 0;

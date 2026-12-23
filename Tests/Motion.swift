@@ -21,9 +21,10 @@ struct MotionSample {
         let leave = min(1, max(0, (time - 6.90) / exit))
         return UnitCurve.easeOut.value(at: enter) * (1 - UnitCurve.easeIn.value(at: leave))
     }
-    var progress: Double {
-        let spring = Spring(response: 0.34, dampingRatio: 0.90)
+    func progress(idleHeight: CGFloat) -> Double {
         let closing = time >= 6.90
+        let motion = ShelfMotion(opening: !closing, targetHeight: idleHeight)
+        let spring = Spring(response: motion.response, dampingRatio: motion.damping)
         return spring.value(
             fromValue: closing ? 1.0 : 0.0, toValue: closing ? 0.0 : 1.0, initialVelocity: 0,
             time: max(0, time - (closing ? 6.90 : 0.45)))
@@ -37,10 +38,10 @@ struct MotionSample {
 }
 extension IslandView {
     func preview(_ v: MotionSample) -> some View {
-        let fraction = v.progress
-        let alpha = v.fade(inAt: 0.55, over: 0.15, outOver: 0.07)
-        let controls = v.fade(inAt: 0.55, over: 0.15, outOver: 0.06)
-        let visibility = v.fade(inAt: 0.45, over: 0.09, outOver: 0.24)
+        let fraction = v.progress(idleHeight: model.idleTarget.height)
+        let alpha = v.fade(inAt: 0.45 + ShelfMotion.revealDelay, over: ShelfMotion.revealDuration,
+            outOver: ShelfMotion.dismissDuration)
+        let visibility = v.fade(inAt: 0.45, over: 0.09, outOver: ShelfMotion.hideDuration)
         let prev = v.previous ?? v.page
         let width = pageWidth(prev) + (pageWidth(v.page) - pageWidth(prev)) * v.swap
         let base = model.bar + 114
@@ -67,8 +68,8 @@ extension IslandView {
                 .overlay(shape.stroke(.white.opacity(0.10), lineWidth: 0.8))
                 .shadow(color: .black.opacity(0.2), radius: 10, y: 5)
                 .opacity(visibility)
-            if controls > 0.001 {
-                dock.opacity(controls).scaleEffect(0.94 + 0.06 * controls).offset(y: h + model.dockGap)
+            if alpha > 0.001 {
+                dock.opacity(alpha).scaleEffect(0.94 + 0.06 * alpha).offset(y: h + model.dockGap)
             }
         }.frame(width: 704, height: 336, alignment: .top).background(KnotchBackdrop()).knotchStyle()
     }

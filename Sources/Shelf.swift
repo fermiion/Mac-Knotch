@@ -245,6 +245,28 @@ struct IconLibrary: View {
         }.animation(s.quick, value: second).animation(s.quick, value: small)
     }
 }
+
+// Keep the expansion spring separate from page changes and live activities.
+struct ShelfMotion {
+    let opening: Bool
+    let targetHeight: CGFloat
+    var speed: Double = 1
+
+    var response: Double { (opening ? 0.36 : 0.30) / speed }
+    var damping: Double {
+        // Leave enough height for the rebound on displays with a 5 pt idle target.
+        opening ? 0.68 : (targetHeight < 16 ? 0.81 : 0.735)
+    }
+    var animation: Animation {
+        .spring(response: response, dampingFraction: damping, blendDuration: 0.055 / speed)
+    }
+
+    static let revealDelay = 0.075
+    static let revealDuration = 0.16
+    static let dismissDuration = 0.085
+    static let hideDuration = 0.30
+}
+
 struct IslandView: View {
     @EnvironmentObject var s: Store
     @ObservedObject var model: IslandState
@@ -301,7 +323,7 @@ struct IslandView: View {
         // Keep the same frame alive at both ends so a hover reversal retargets
         // the in-flight spring instead of inserting a fully expanded shelf.
         let fade: Animation? = s.reduce ? nil : hidden
-            ? .easeIn(duration: 0.24 / s.prefs.speed)
+            ? .easeIn(duration: ShelfMotion.hideDuration / s.prefs.speed)
             : .easeOut(duration: 0.09 / s.prefs.speed)
         return ZStack(alignment: .top) {
             visibleShelf
@@ -319,6 +341,18 @@ struct IslandView: View {
         .frame(width: model.width + 48, height: model.windowHeight, alignment: .top)
         .onChange(of: hidden) { _, _ in model.refreshPointer() }
     }
+    private var expansion: Animation? {
+        s.reduce ? nil : ShelfMotion(opening: open, targetHeight: currentHeight, speed: s.prefs.speed).animation
+    }
+    private func entrance(scale: CGFloat, anchor: UnitPoint) -> AnyTransition {
+        if s.reduce { return .opacity.animation(.linear(duration: 0.08)) }
+        let speed = s.prefs.speed
+        return .opacity.combined(with: .scale(scale: scale, anchor: anchor))
+            .animation(.easeOut(duration: ShelfMotion.revealDuration / speed).delay(ShelfMotion.revealDelay / speed))
+    }
+    private var dismissal: AnyTransition {
+        .opacity.animation(.easeOut(duration: ShelfMotion.dismissDuration / s.prefs.speed))
+    }
     private var visibleShelf: some View {
         ZStack(alignment: .top) {
             ZStack(alignment: .top) {
@@ -331,11 +365,8 @@ struct IslandView: View {
                                     insertion: .opacity.combined(with: .scale(scale: 0.96, anchor: .top)),
                                     removal: .opacity))
                     }.animation(s.quick, value: model.page)
-                        .transition(
-                            .asymmetric(
-                                insertion: .opacity.combined(with: .scale(scale: 0.97, anchor: .top))
-                                    .animation(appear), removal: .opacity.animation(.easeOut(duration: 0.07)))
-                        )
+                        .transition(.asymmetric(
+                            insertion: entrance(scale: 0.97, anchor: .top), removal: dismissal))
                 } else if activity.primary != .quiet {
                     idle.frame(height: model.bar).transition(.opacity.animation(.easeOut(duration: 0.07)))
                 }
@@ -388,13 +419,12 @@ struct IslandView: View {
             ZStack {
                 if open {
                     dock.transition(.asymmetric(
-                        insertion: .opacity.combined(with: .scale(scale: 0.94)).animation(appear),
-                        removal: .opacity.animation(.easeOut(duration: 0.06))))
+                        insertion: entrance(scale: 0.94, anchor: .center), removal: dismissal))
                 }
             }
             .offset(y: currentHeight + model.dockGap)
         }
-        .animation(s.reduce ? nil : s.spring, value: open).animation(s.quick, value: model.page)
+        .animation(expansion, value: open).animation(s.quick, value: model.page)
         .animation(s.reduce ? nil : s.spring, value: model.upNext)
         .animation(s.quick, value: playerOnly).animation(s.quick, value: model.over).animation(
             s.spring, value: activity
@@ -402,10 +432,6 @@ struct IslandView: View {
         .padding(.top, model.top)
         .frame(width: model.width + 48, height: model.windowHeight, alignment: .top)
         .knotchStyle()
-    }
-    var appear: Animation {
-        s.reduce
-            ? .linear(duration: 0.08) : .easeOut(duration: 0.15 / s.prefs.speed).delay(0.10 / s.prefs.speed)
     }
     var dock: some View {
         HStack(spacing: 3) {

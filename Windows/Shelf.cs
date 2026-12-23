@@ -20,6 +20,12 @@ internal sealed partial class KnotchApp
         };
         readonly ContentControl contents = new() { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Top };
         readonly StackPanel dock = Row();
+        readonly TranslateTransform stripOffset = new();
+        ShelfSpring horizontal, vertical;
+        double start, duration, vx, vy;
+        bool moving, wasExpanded;
+        internal bool Settled => !moving && face.Width == width && face.Height == height
+            && stripOffset.Y == height + (cfg.Island ? 14 : 9);
         readonly DispatcherTimer hover = new() { Interval = TimeSpan.FromMilliseconds(32) };
         long arrived, departed, hold, hud;
         bool expanded, pinned, queue, context;
@@ -34,10 +40,12 @@ internal sealed partial class KnotchApp
             this.app = app; this.screen = screen;
             Title = "Mac Knotch shelf"; WindowStyle = WindowStyle.None; AllowsTransparency = true;
             Background = null; ShowInTaskbar = false; ShowActivated = false; Topmost = true; ResizeMode = ResizeMode.NoResize;
-            Width = 770; Height = 410; AllowDrop = true; FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI");
+            Width = 800; Height = 410; AllowDrop = true; FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI");
             face.Child = contents; face.SizeChanged += (_, _) => Shape();
             var strip = Box(dock, "#EF38393F", 19, 3).Center();
             strip.VerticalAlignment = VerticalAlignment.Top; strip.Visibility = Visibility.Hidden;
+            strip.RenderTransform = stripOffset;
+            strip.Opacity = 0;
             strip.BorderThickness = new Thickness(1); strip.BorderBrush = Paint("#30FFFFFF");
             Content = new Grid { Children = { face, strip } };
             SourceInitialized += (_, _) => HwndSource.FromHwnd(new WindowInteropHelper(this).Handle)?.AddHook(ScrollHorizontal);
@@ -63,7 +71,7 @@ internal sealed partial class KnotchApp
             Drop += (_, e) => { app.Accept(e.Data); e.Handled = true; };
             KeyDown += (_, e) => { if (e.Key == Key.Escape) { pinned = false; Collapse(); } };
             hover.Tick += (_, _) => Track();
-            Closed += (_, _) => hover.Stop();
+            Closed += (_, _) => { hover.Stop(); StopMotion(); };
             if (!app.Testing) hover.Start();
             Activity();
         }
@@ -73,7 +81,7 @@ internal sealed partial class KnotchApp
             var r = screen.Bounds; var hwnd = new WindowInteropHelper(this).Handle;
             Native.SetWindowPos(hwnd, new IntPtr(-1), r.Left + r.Width / 2 - 200, r.Top, 0, 0, 0x11);
             var dpi = VisualTreeHelper.GetDpi(this);
-            Width = Math.Min(770, r.Width / dpi.DpiScaleX);
+            Width = Math.Min(800, r.Width / dpi.DpiScaleX);
             int w = (int)Math.Round(Width * dpi.DpiScaleX);
             Native.SetWindowPos(hwnd, new IntPtr(-1), r.Left + (r.Width - w) / 2, r.Top, w, (int)Math.Ceiling(Height * dpi.DpiScaleY), 0x10);
         }
@@ -106,7 +114,7 @@ internal sealed partial class KnotchApp
             if (hit)
             {
                 departed = 0; if (arrived == 0) arrived = Now;
-                if (!expanded && hud == 0 && cfg.Hover && Now - arrived >= cfg.Delay * 1000) ShowPage("Shelf");
+                if (!expanded && hud == 0 && cfg.Hover && Now - arrived >= cfg.Delay * 1000) ShowPage("Shelf", 250);
             }
             else
             {
@@ -132,17 +140,81 @@ internal sealed partial class KnotchApp
             }
             g.Freeze(); face.Clip = g;
         }
+        void ApplySize(double w, double h)
+        {
+            face.Width = Math.Clamp(w, 1, Width);
+            face.Height = Math.Max(1, h);
+            stripOffset.Y = face.Height + (cfg.Island ? 14 : 9);
+        }
+        void StopMotion()
+        {
+            if (moving) CompositionTarget.Rendering -= RenderMotion;
+            moving = false;
+            vx = vy = 0;
+            if (!expanded) Strip.Visibility = Visibility.Hidden;
+        }
+        void RenderMotion(object? sender, EventArgs args)
+        {
+            double elapsed = app.uptime.Elapsed.TotalSeconds - start;
+            if (elapsed >= duration || !Animate)
+            {
+                ApplySize(width, height);
+                StopMotion();
+                return;
+            }
+            var x = horizontal.At(elapsed);
+            var y = vertical.At(elapsed);
+            vx = x.Velocity;
+            vy = y.Velocity;
+            ApplySize(x.Position, y.Position);
+        }
+        void FadeTo(UIElement view, double opacity, double seconds, double delay = 0)
+        {
+            double from = view.Opacity;
+            view.BeginAnimation(OpacityProperty, null);
+            view.Opacity = from;
+            if (!Animate || !IsLoaded || from == opacity) { view.Opacity = opacity; return; }
+            view.BeginAnimation(OpacityProperty, new DoubleAnimation(from, opacity, TimeSpan.FromSeconds(seconds / cfg.Speed))
+            {
+                BeginTime = TimeSpan.FromSeconds(delay / cfg.Speed),
+                EasingFunction = new QuadraticEase { EasingMode = opacity > from ? EasingMode.EaseOut : EasingMode.EaseIn }
+            });
+        }
         void Resize(double w, double h, FrameworkElement child)
         {
-            width = w; height = h;
+            bool toggled = expanded != wasExpanded;
+            wasExpanded = expanded;
             face.Margin = new Thickness(0, cfg.Island ? 5 : 0, 0, 0);
             contents.Content = child;
-            if (Animate) Fade(child);
-            var duration = TimeSpan.FromMilliseconds(Animate ? 285 / cfg.Speed : 0);
-            foreach (var (prop, target) in new[] { (WidthProperty, w), (HeightProperty, h) })
-                face.BeginAnimation(prop, new DoubleAnimation(target, duration) { EasingFunction = new QuarticEase { EasingMode = EasingMode.EaseOut } });
-            Strip.Margin = new Thickness(0, h + (cfg.Island ? 14 : 9), 0, 0);
-            if (expanded && Animate) Fade(Strip);
+            child.Opacity = 0;
+            FadeTo(child, 1, .16, toggled && expanded ? .075 : 0);
+            if (toggled)
+            {
+                Strip.IsHitTestVisible = Strip.IsEnabled = expanded;
+                FadeTo(Strip, expanded ? 1 : 0, expanded ? .16 : .085, expanded ? .075 : 0);
+            }
+            // Keep a nearly transparent hit target at the top edge when idle.
+            if ((height <= 5) != (h <= 5) || !IsLoaded)
+                FadeTo(face, h <= 5 ? 1.0 / 255 : 1, h <= 5 ? .30 : .09);
+
+            bool sameSize = width == w && height == h;
+            width = w; height = h;
+            if (!Animate || !IsLoaded)
+            {
+                ApplySize(w, h);
+                StopMotion();
+                return;
+            }
+            if (sameSize) return;
+            // Match the Mac shelf. Page switches and HUD changes stay more subdued.
+            double response = (toggled ? (expanded ? .36 : .30) : .26) / cfg.Speed;
+            double damping = toggled ? (expanded ? .68 : h < 16 ? .81 : .735) : .88;
+            horizontal = new ShelfSpring(face.Width, w, vx, response, damping);
+            vertical = new ShelfSpring(face.Height, h, vy, response, damping);
+            start = app.uptime.Elapsed.TotalSeconds;
+            duration = 1.7 * response;
+            if (!moving) CompositionTarget.Rendering += RenderMotion;
+            moving = true;
         }
         public void ShowPage(string next, int keep = 750)
         {
@@ -202,7 +274,7 @@ internal sealed partial class KnotchApp
             }
         }
         public void RefreshPlayer() { if (!expanded) Activity(); }
-        public void Collapse() { expanded = false; queue = false; Strip.Visibility = Visibility.Hidden; arrived = Now + 600; badge = ""; Activity(); }
+        public void Collapse() { expanded = false; queue = false; arrived = departed == 0 ? Now + 600 : 0; badge = ""; Activity(); }
         public void ShowVolume()
         {
             if (expanded) return;
@@ -226,7 +298,6 @@ internal sealed partial class KnotchApp
             badge = key; face.Background = Brushes.Black;
             if (!active && label == "")
             {
-                face.Background = Paint("#01000000");
                 Resize(170, 5, new Grid()); return;
             }
             var row = Row();

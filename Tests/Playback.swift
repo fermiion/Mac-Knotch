@@ -206,16 +206,31 @@ import SwiftUI
     host.layoutSubtreeIfNeeded()
     try verify(measurements.first?.0 == model.idleTarget, "Hidden shelf retains cutout geometry before hover")
     let expanded = CGSize(width: model.span(for: .home), height: model.height(for: .home))
-    for opening in [true, false] {
+    // Reverse twice before either spring has settled.
+    for opening in [true, false, true, false] {
         measurements.removeAll()
         model.expanded = opening
         host.layoutSubtreeIfNeeded()
         RunLoop.main.run(until: Date().addingTimeInterval(0.05))
         host.layoutSubtreeIfNeeded()
         let target = opening ? expanded : model.idleTarget
-        let expected: Animation? = s.reduce ? nil : s.spring
+        let expected: Animation? = s.reduce ? nil :
+            ShelfMotion(opening: opening, targetHeight: target.height, speed: s.prefs.speed).animation
         try verify(measurements.contains { $0.0 == target && $0.1 == expected },
             opening ? "Hover expands with the configured spring" : "Closing returns to the cutout with the configured spring")
+    }
+    for speed in [0.6, 1.0, 1.6] {
+        for target: CGFloat in [264, 32, 5] {
+            let motion = ShelfMotion(opening: target == 264, targetHeight: target, speed: speed)
+            let spring = Spring(response: motion.response, dampingRatio: motion.damping)
+            let samples = (0...72).map { frame in
+                spring.value(fromValue: 0.0, toValue: 1.0, initialVelocity: 0, time: Double(frame) / (120 * speed))
+            }
+            let peak = samples.max() ?? 0
+            let range = motion.opening ? 1.035...1.075 : (target == 5 ? 1.005...1.018 : 1.02...1.05)
+            try verify(range.contains(peak) && abs(samples[72] - 1) < 0.002,
+                "Shelf rebounds once and settles at speed \(speed) for height \(target)")
+        }
     }
     s.add([.text("Saved")], to: s.main)
     try verify(layout().primary == .quiet && s.tray(s.main).items.count == 1,
