@@ -1,47 +1,62 @@
 # Mac Knotch for Windows
 
-[Download Mac-Knotch.exe for x64](https://raw.githubusercontent.com/fermiion/Mac-Knotch/windows-dist/Mac-Knotch.exe) · [SHA-256 and build details](https://github.com/fermiion/Mac-Knotch/tree/windows-dist) · [Windows tests](https://github.com/fermiion/Mac-Knotch/actions/workflows/windows.yml)
+**Version 2.4.2 · Build 18 · Windows preview**
 
-**2.4.2 · Build 18 · Windows preview** targets 64-bit Windows 10 version 2004 (build 19041) and later, including Windows 11. The executable includes its .NET runtime. Save it in a permanent folder and double-click it. This build is unsigned. Windows may warn about an unknown publisher. Check the download against the published SHA-256 before running it.
+[Download Mac-Knotch.exe](https://raw.githubusercontent.com/fermiion/Mac-Knotch/windows-dist/Mac-Knotch.exe) · [Verify the download](https://github.com/fermiion/Mac-Knotch/tree/windows-dist) · [Full project overview](../README.md)
 
-![Windows dashboard showing playback, focus timer and shelf settings with sample data](../Docs/Windows/dashboard.png)
+## Install and update
 
-## Using the shelf
+Mac Knotch runs on x64 PCs with Windows 10 version 2004 (build 19041) or later, including Windows 11. The standalone executable includes the .NET runtime.
 
-- Move the pointer to the top center of your display or click **Open shelf**. Right-click the shelf to pin it. Use **General** to choose the floating island, hover timing, motion and monitors.
-- Click the notification-area icon to open **Command Center**. Right-click the icon for the full menu. Closing the dashboard keeps Mac Knotch running. Choose **Quit Mac Knotch** to exit.
-- Drag files or text onto **File Tray**. Scroll or use the arrows to page through ten items at a time. Drag a file out to copy it. Double-click to reveal it in Explorer. Right-click for pins, supported previews, image conversion and removal. Removing a reference leaves the original file in place.
-- In **Shortcuts**, turn on Ctrl+Alt with Space for Launcher, V for Clipboard, N for the shelf, B for Floating Tray or C for Command Center.
-- Choose **General → Check for Updates** to check the Windows version. To update, quit the app and replace the executable in the same folder. Automatic checks are optional. Installation is manual.
+1. Save `Mac-Knotch.exe` in a folder where you want to keep it.
+2. This preview is unsigned, so Windows may show an unknown publisher warning. To check the file, open PowerShell in that folder and run `Get-FileHash .\Mac-Knotch.exe -Algorithm SHA256`. Compare the result with the [published checksum](https://github.com/fermiion/Mac-Knotch/blob/windows-dist/SHA256SUMS).
+3. Double-click the executable. Choose **Test notch** to open the shelf.
 
-<details>
-<summary><strong>See the Windows shelf and audio controls</strong></summary>
+To update, choose **General → Check for Updates**. If a newer build is available, download it, quit Mac Knotch, and replace the executable in the same folder. **Check daily for updates** lets the app check automatically. You decide when to replace the file.
 
-![Two rows of sample files on the Windows shelf](../Docs/Windows/FileTray.png)
-![Widgets on the Windows shelf](../Docs/Windows/Widgets.png)
-<img src="../Docs/Windows/audio.png" width="312" alt="Windows volume slider and mute button">
+## Use the shelf
 
-</details>
+Hover at the top center of the screen or choose **Open shelf**. Right-click the shelf to pin it. In **General**, choose the notch or floating island, adjust the hover delay and animation speed, and choose whether to show the shelf on every display.
 
-## Music
+Click the Mac Knotch icon in the taskbar notification area to open **Command Center**. Right-click it for app commands. Closing the dashboard leaves the shelf running. Choose **Quit Mac Knotch** to exit.
 
-Windows media sessions provide title, artwork and playback controls when the player supports them. Use the list icon for **Up Next**. Choose **+** to add local tracks, or **Use Windows** to return to system playback. A matching `.lrc` file beside a local track supplies timed lyrics.
+### Music and volume
 
-For YouTube, keep the playing tab visible with its playlist expanded and click **Read YouTube playlist**. This asks Windows UI Automation for accessible links in a matching YouTube browser window. The app matches the current title and consecutive playlist positions. It does not send your browser activity to a server. Results depend on which links the browser exposes. Shuffle and autoplay can change the order. Other streaming queues may be unavailable.
+Play a track in a player or browser that shares a Windows media session. Click the list icon beside **Previous** to open **Up Next**.
 
-![Up Next on the Windows shelf with sample tracks](../Docs/Windows/queue.png)
+- **Local files** — Click **+** to add songs. Select a queued title to play it. For timed lyrics, place a matching `.lrc` file beside the track. Choose **Use Windows** in the full player to switch back to system playback.
+- **YouTube** — Keep the playing tab visible, expand the playlist and choose **Read YouTube playlist**. Mac Knotch uses Windows UI Automation to match the current title and consecutive numbered links in the browser. This happens locally. If the browser hides the links, the list may be empty. Shuffle and autoplay can change the order.
+- **Other players** — The player determines which controls, artwork and track details it shares. A player may share the current song without its queue.
 
-## Windows differences
+Choose **Widgets → Audio** to adjust the default output volume. Click the speaker to mute or unmute.
 
-This is a native Windows implementation with a translucent shelf and Windows controls. Apple Liquid Glass, AirDrop, Finder integrations and Sparkle are macOS-specific. Camera, Calculator, screenshots and recording open Windows tools. For recording, select the video mode in Snipping Tool on a supported Windows version. Calendar shows dates only. The Windows preview also lacks background removal, clipboard tags and some Mac file actions.
+### Files and tools
 
-## Data and permissions
+Drop files or text onto **File Tray**. Each page holds ten items. Scroll or use the arrows to change pages. Drag a file out to copy it, double-click to reveal it in Explorer, or right-click to pin, preview, convert or remove it. Available actions depend on the file type. Removing a tray entry leaves the original file in place.
 
-Settings, notes, tasks, tray paths and generated files are stored under `%LOCALAPPDATA%\Mac Knotch`. Tray files and notes are ordinary local files. Clipboard collection starts off. If enabled, it keeps up to 30 items in memory. Optional persistence encrypts the history for the current Windows account using Windows Data Protection. App exclusions and confidential clipboard markers are best effort. Pause collection before copying secrets. Voice Memo uses the default microphone when you start recording.
+**Media & tools** includes Notes, Tasks, Pomodoro, Voice Memo and other utilities. Camera, Calculator and screen capture open Windows apps. For screen recording, select video mode in Snipping Tool on a supported Windows version. Calendar shows dates only. The preview uses translucent Windows panels and omits AirDrop, background removal and clipboard tags.
+
+### Keyboard shortcuts
+
+Turn on **Shortcuts → Enable global shortcuts** to use these combinations.
+
+| Action | Shortcut |
+| --- | --- |
+| Launcher | Ctrl + Alt + Space |
+| Clipboard | Ctrl + Alt + V |
+| Shelf | Ctrl + Alt + N |
+| Floating Tray | Ctrl + Alt + B |
+| Command Center | Ctrl + Alt + C |
+
+## Local data
+
+Mac Knotch stores settings, notes, tasks, tray paths and generated files in `%LOCALAPPDATA%\Mac Knotch`. Notes and generated files are ordinary local files. Voice Memo uses the default microphone when you start recording.
+
+Clipboard history starts off. If enabled, it keeps up to 30 items in memory. Optional persistence uses Windows Data Protection to encrypt history for the current account. App exclusions and confidential clipboard markers can miss sensitive content. Pause collection before copying secrets.
 
 ## Build and test
 
-With the .NET 10 SDK installed, run these commands from the repository root in PowerShell.
+Install the .NET 10 SDK and run these commands in PowerShell from the repository root.
 
 ```powershell
 dotnet restore Windows/MacKnotch.csproj --locked-mode
@@ -51,6 +66,6 @@ if ($app.ExitCode -ne 0) { throw "Windows checks failed" }
 Get-Content .\smoke-results\checks.txt
 ```
 
-The Windows workflow runs the packaged executable with an isolated library and sample tracks. It checks the dashboard, shelf, tray, image conversion, encrypted clipboard round trip, playlist matching and Command Center actions. It also opens the tool panels and saves screenshots. It does not verify real streaming sessions, microphone or speaker hardware, multi-monitor placement or the feel of pointer gestures.
+The [Windows workflow](https://github.com/fermiion/Mac-Knotch/actions/workflows/windows.yml) runs the packaged app with an isolated library and sample tracks. It checks shelf animation, tray paging, image conversion, encrypted clipboard storage, playlist matching and Command Center actions. Live streaming sessions, microphone and speaker hardware, multiple displays and pointer responsiveness need hands-on testing.
 
 The app uses WPF, Windows Forms, Windows media and OCR APIs, NAudio, ZXing.Net and QRCoder. See the [distribution notices](https://github.com/fermiion/Mac-Knotch/tree/windows-dist/notices).
