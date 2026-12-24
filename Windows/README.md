@@ -1,6 +1,6 @@
 # Mac Knotch for Windows
 
-**Version 2.4.2 · Build 22 · Windows preview**
+**Version 2.4.2 · Build 23 · Windows preview**
 
 [Download Mac-Knotch.exe](https://raw.githubusercontent.com/fermiion/Mac-Knotch/windows-dist/Mac-Knotch.exe) · [Verify the download](https://github.com/fermiion/Mac-Knotch/tree/windows-dist) · [Full project overview](../README.md)
 
@@ -8,17 +8,19 @@
 
 Mac Knotch runs on x64 PCs with Windows 10 version 2004 (build 19041) or later, including Windows 11. The standalone executable includes the .NET runtime.
 
-1. Save `Mac-Knotch.exe` in a folder you can write to. Keep it there so the updater can install future builds in place.
-2. This preview is unsigned, so Windows may show an unknown publisher warning. To check the file, open PowerShell in that folder and run `Get-FileHash .\Mac-Knotch.exe -Algorithm SHA256`. Compare the result with the [published checksum](https://github.com/fermiion/Mac-Knotch/blob/windows-dist/SHA256SUMS).
-3. Double-click the executable. Choose **Test notch** to open the shelf.
+1. Download `Mac-Knotch.exe`. For a published build, run `Get-FileHash .\Mac-Knotch.exe -Algorithm SHA256` in PowerShell in the download folder and compare it with the [published checksum](https://github.com/fermiion/Mac-Knotch/blob/windows-dist/SHA256SUMS). Windows may show an unknown publisher warning because the preview is unsigned.
+2. Quit any older copy from its notification area menu, then open the downloaded EXE. Starting with Build 23, it installs for your account in `%LOCALAPPDATA%\Programs\Mac Knotch`. No administrator password is required.
+3. Open **Start** and search for **Mac Knotch**. The shortcut opens the installed copy, so you can delete the original download once installation finishes. Choose **Test notch** to open the shelf.
+
+Windows also lists **Mac Knotch** under **Settings → Apps → Installed apps** (**Apps & features** on Windows 10). To uninstall, quit the app from the notification area and select **Uninstall** there. Your library in `%LOCALAPPDATA%\Mac Knotch` is kept separately.
 
 ### Updating Windows
 
 **Build 21 and later** · Choose **General → Check for Updates**. Approve the download and restart when you’re ready. Mac Knotch checks the signed update details and file checksum, saves your library, replaces the app at its current location and restarts. If the new app fails to launch, the updater attempts to restore the previous version. **Check daily for updates** is optional and still asks before installing.
 
-Finish any voice memo first. The restart stops active timers and local playback. If the folder is read-only, move the app to a folder you own and try again.
+Finish any voice memo first. The restart stops active timers and local playback. The first update from a portable build installs the app in your account and keeps your existing sign-in preference. If the old copy is in a read-only folder, use a fresh download instead.
 
-**Build 20 and earlier** · The old updater opens a browser. Download and open the latest build once. Quit the older copy before launching the new EXE and keep the new file at your usual app path so existing shortcuts still work.
+**Build 20 and earlier** · The old updater opens a browser. Download and open the latest build once. Use the new Start menu shortcut instead of any old shortcuts to the downloaded file.
 
 ## Use the shelf
 

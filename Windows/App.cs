@@ -77,13 +77,26 @@ internal sealed partial class KnotchApp : Application
     internal string Version => typeof(KnotchApp).Assembly.GetName().Version!.ToString();
     int Remaining => finish.HasValue ? Math.Max(0, (int)Math.Ceiling((finish.Value - DateTime.UtcNow).TotalSeconds)) : held;
     internal static string[] Widgets = ["Now Playing", "Calendar", "Audio", "Notes", "Pomodoro", "Camera", "Clipboard", "System Stats", "Launcher", "File Tray"];
+    internal const string InstanceName = @"Local\MacKnotch.Windows";
     [STAThread]
     public static int Main(string[] args)
     {
         if (args.FirstOrDefault() == UpdateInstaller.Apply)
             return UpdateInstaller.Run(args, message => MessageBox.Show(message, "Mac Knotch"));
         var test = args.Contains("--self-test");
-        using var single = new System.Threading.Mutex(true, "Local\\MacKnotch.Windows" + (test ? ".Test" : ""), out bool created);
+        if (!test)
+        {
+            try
+            {
+                if (Installation.Bootstrap(args) is int result) return result;
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show("Couldn’t install or remove Mac Knotch. Quit any running copy and try again.\n" + e.Message, "Mac Knotch");
+                return 1;
+            }
+        }
+        using var single = new System.Threading.Mutex(true, InstanceName + (test ? ".Test" : ""), out bool created);
         if (!created) { System.Threading.EventWaitHandle.TryOpenExisting("Local\\MacKnotch.Show" + (test ? ".Test" : ""), out var already); already?.Set(); return 0; }
         try
         {
@@ -134,6 +147,8 @@ internal sealed partial class KnotchApp : Application
                 menu.Items.Add(name, null, (_, _) => { if (name == "Quit") Quit(); else Open(name); });
             tray.ContextMenuStrip = menu;
             tray.MouseClick += (_, e) => { if (e.Button == Forms.MouseButtons.Left) Open("Command Center"); };
+            try { Installation.Register(); }
+            catch (Exception e) { Balloon("Couldn’t register Mac Knotch in Windows", e.Message); }
             SystemEvents.DisplaySettingsChanged += DisplaysChanged;
             ReadClips(); StartWatcher();
         }

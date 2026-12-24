@@ -93,7 +93,7 @@ internal sealed partial class KnotchApp
             check.IsEnabled = updateCancellation == null;
             last.Text = updateStatus ?? "Last successful check · " + (prefs.LastCheck == "" ? "Never" : prefs.LastCheck);
         });
-        const string run = @"Software\Microsoft\Windows\CurrentVersion\Run";
+        const string run = Installation.RunKey;
         bool login = false;
         if (!Testing) { using var key = Registry.CurrentUser.OpenSubKey(run); login = key?.GetValue("Mac Knotch") != null; }
         return Col(Line(Txt("Software updates", 16, White, true), check),

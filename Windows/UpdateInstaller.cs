@@ -55,6 +55,20 @@ internal static class UpdateInstaller
         catch { Remove(helper); throw; }
     }
 
+    internal static int WaitForMigration(Guid id, Process child)
+    {
+        if (!OperatingSystem.IsWindows() || !EventWaitHandle.TryOpenExisting(Signal(id, "started"), out var started)) return 1;
+        using (started)
+        {
+            for (int i = 0; i < 300; i++)
+            {
+                if (started.WaitOne(100)) return 0;
+                if (child.HasExited) return 1;
+            }
+        }
+        return 1;
+    }
+
     internal static void ConfirmStartup(Guid id)
     {
         if (!OperatingSystem.IsWindows()) return;

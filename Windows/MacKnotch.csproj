@@ -8,8 +8,10 @@
     <Nullable>enable</Nullable>
     <AssemblyName>Mac-Knotch</AssemblyName>
     <RootNamespace>Knotch</RootNamespace>
+    <AssemblyTitle>Mac Knotch</AssemblyTitle>
+    <Company>fermiion</Company>
     <Product>Mac Knotch for Windows</Product>
-    <Version>2.4.2.22</Version>
+    <Version>2.4.2.23</Version>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
     <PublishSingleFile>true</PublishSingleFile>
