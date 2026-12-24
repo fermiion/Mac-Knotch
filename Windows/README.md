@@ -1,6 +1,6 @@
 # Mac Knotch for Windows
 
-**Version 2.4.2 · Build 19 · Windows preview**
+**Version 2.4.2 · Build 20 · Windows preview**
 
 [Download Mac-Knotch.exe](https://raw.githubusercontent.com/fermiion/Mac-Knotch/windows-dist/Mac-Knotch.exe) · [Verify the download](https://github.com/fermiion/Mac-Knotch/tree/windows-dist) · [Full project overview](../README.md)
 

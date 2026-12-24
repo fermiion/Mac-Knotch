@@ -249,22 +249,42 @@ struct IconLibrary: View {
 // Keep the expansion spring separate from page changes and live activities.
 struct ShelfMotion {
     let opening: Bool
-    let targetHeight: CGFloat
     var speed: Double = 1
 
-    var response: Double { (opening ? 0.36 : 0.30) / speed }
-    var damping: Double {
-        // Leave enough height for the rebound on displays with a 5 pt idle target.
-        opening ? 0.68 : (targetHeight < 16 ? 0.81 : 0.735)
-    }
+    var response: Double { (opening ? 0.40 : 0.36) / speed }
+    var damping: Double { opening ? 0.47 : 0.46 }
     var animation: Animation {
         .spring(response: response, dampingFraction: damping, blendDuration: 0.055 / speed)
     }
 
-    static let revealDelay = 0.075
+    static let revealDelay = 0.09
     static let revealDuration = 0.16
     static let dismissDuration = 0.085
-    static let hideDuration = 0.30
+    static let hideDuration = 0.46
+    static let splitDelay = 0.20
+    static let splitResponse = 0.37
+    static let splitDamping = 0.38
+
+    // Compress only the undershoot. A full spring excursion can exceed the
+    // height of the closed shelf, especially on a display without a camera.
+    static func bounded(_ length: CGFloat, compact: CGFloat) -> CGFloat {
+        guard length < compact else { return length }
+        let travel = compact * 0.28
+        return compact - travel * (compact - length) / (travel + compact - length)
+    }
+}
+
+private struct ShelfFrame: ViewModifier, Animatable {
+    var animatableData: AnimatablePair<CGFloat, CGFloat>
+    let compact: CGSize
+    let maxWidth: CGFloat
+    let cutoutHeight: CGFloat
+
+    func body(content: Content) -> some View {
+        let width = ShelfMotion.bounded(animatableData.first, compact: compact.width)
+        let height = ShelfMotion.bounded(animatableData.second, compact: compact.height)
+        content.frame(width: min(width, maxWidth), height: max(cutoutHeight, height), alignment: .top)
+    }
 }
 
 struct IslandView: View {
@@ -285,13 +305,17 @@ struct IslandView: View {
     var playerOnly: Bool { s.prefs.playerOnly }
     func pageWidth(_ page: Page) -> CGFloat { model.span(for: page, compact: playerOnly) }
     func pageHeight(_ page: Page) -> CGFloat { model.height(for: page, compact: playerOnly) }
+    var compactSize: CGSize {
+        activity.primary == .quiet ? model.idleTarget :
+            CGSize(width: activity.width, height: model.bar + model.hoverLift)
+    }
     var currentWidth: CGFloat {
         if open { return pageWidth(model.page) }
-        return activity.primary == .quiet ? model.idleTarget.width : activity.width
+        return compactSize.width
     }
     var currentHeight: CGFloat {
         if open { return pageHeight(model.page) }
-        return activity.primary == .quiet ? model.idleTarget.height : model.bar + model.hoverLift
+        return compactSize.height
     }
     var quick: Bool { s.prefs.quickIcons == true && s.prefs.home.count <= 2 && model.width > 575 }
     #if VERIFY
@@ -340,9 +364,10 @@ struct IslandView: View {
         }
         .frame(width: model.width + 48, height: model.windowHeight, alignment: .top)
         .onChange(of: hidden) { _, _ in model.refreshPointer() }
+        .onChange(of: activity.extras) { _, _ in model.refreshPointer() }
     }
     private var expansion: Animation? {
-        s.reduce ? nil : ShelfMotion(opening: open, targetHeight: currentHeight, speed: s.prefs.speed).animation
+        s.reduce ? nil : ShelfMotion(opening: open, speed: s.prefs.speed).animation
     }
     private func entrance(scale: CGFloat, anchor: UnitPoint) -> AnyTransition {
         if s.reduce { return .opacity.animation(.linear(duration: 0.08)) }
@@ -352,6 +377,16 @@ struct IslandView: View {
     }
     private var dismissal: AnyTransition {
         .opacity.animation(.easeOut(duration: ShelfMotion.dismissDuration / s.prefs.speed))
+    }
+    private var tileTransition: AnyTransition {
+        guard !s.reduce else { return .opacity }
+        let merged = AnyTransition.offset(x: activity.tileSide, y: 0)
+            .combined(with: .scale(scale: 0.55)).combined(with: .opacity)
+        return .asymmetric(
+            insertion: merged.animation(
+                .spring(response: ShelfMotion.splitResponse / s.prefs.speed, dampingFraction: ShelfMotion.splitDamping)
+                    .delay(ShelfMotion.splitDelay / s.prefs.speed)),
+            removal: merged.animation(.easeIn(duration: 0.11 / s.prefs.speed)))
     }
     private var visibleShelf: some View {
         ZStack(alignment: .top) {
@@ -368,9 +403,15 @@ struct IslandView: View {
                         .transition(.asymmetric(
                             insertion: entrance(scale: 0.97, anchor: .top), removal: dismissal))
                 } else if activity.primary != .quiet {
-                    idle.frame(height: model.bar).transition(.opacity.animation(.easeOut(duration: 0.07)))
+                    idle.frame(height: model.bar).transition(.asymmetric(
+                        insertion: .opacity.animation(s.reduce ? nil : .easeOut(duration: 0.10 / s.prefs.speed)
+                            .delay(0.17 / s.prefs.speed)),
+                        removal: .opacity.animation(.easeOut(duration: 0.07 / s.prefs.speed))))
                 }
-            }.frame(width: currentWidth, height: currentHeight, alignment: .top)
+            }.modifier(ShelfFrame(
+                animatableData: AnimatablePair(currentWidth, currentHeight),
+                compact: CGSize(width: min(model.idleTarget.width, compactSize.width), height: compactSize.height),
+                maxWidth: model.width + 24, cutoutHeight: model.cutoutSize.height))
                 #if VERIFY
                 .background {
                     if let measureShelf {
@@ -407,7 +448,13 @@ struct IslandView: View {
                     Button("Close shelf") { model.closeAction() }
                 }
                 .shadow(color: .black.opacity(open ? 0.30 : 0.10), radius: open ? 14 : 3, y: open ? 6 : 1)
-            if !open && !activity.extras.isEmpty {
+            if !open, let item = activity.tile {
+                activityTile(item)
+                    .offset(x: activity.tileRect.midX, y: activity.tileRect.minY)
+                    .transition(tileTransition)
+                    .zIndex(-1)
+            }
+            if !open && activity.extraWidth > 0 {
                 companions
                     .offset(
                         x: activity.width / 2 + activity.extraWidth / 2 + 3, y: max(0, (model.bar - 30) / 2)

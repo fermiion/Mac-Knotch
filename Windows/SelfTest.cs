@@ -65,6 +65,12 @@ internal sealed partial class KnotchApp
             music.Duration = 238; music.Queue = ["Afterglow.mp3", "Harbour Lights.mp3", "Daybreak.mp3", "Low Tide.mp3"];
             ShowSection("Live Activities"); await Task.Delay(240); Capture(dashboard, "dashboard");
             var shelf = shelves.First();
+            music.Playing = true;
+            ToggleTimer();
+            if (!shelf.HasCompanion) throw new Exception("Missing music activity");
+            Click(shelf, "Now Playing activity");
+            if (shelf.HasCompanion) throw new Exception("Companion remained visible");
+            ResetTimer(); music.Playing = false;
             shelf.ShowPage("Shelf"); await Task.Delay(160); Click(shelf, "Up Next"); await Task.Delay(100);
             if (!Visuals<TextBlock>(shelf).Any(t => t.Text == "Daybreak")) throw new Exception("Missing next track");
             Capture(shelf, "queue");
@@ -93,10 +99,10 @@ internal sealed partial class KnotchApp
             prefs.Speed = 1;
             shelf.ShowPage("Widgets"); await Task.Delay(80);
             shelf.Collapse(); await Task.Delay(60);
-            shelf.ShowPage("Widgets"); await Task.Delay(750);
+            shelf.ShowPage("Widgets"); await Task.Delay(1250);
             if (!shelf.Settled || !Visuals<TextBlock>(shelf).Any(t => t.Text == "Launcher"))
                 throw new Exception("Animated reopen");
-            shelf.Collapse(); await Task.Delay(650);
+            shelf.Collapse(); await Task.Delay(1150);
             if (!shelf.Settled || Visuals<TextBlock>(shelf).Any(t => t.Text == "Launcher"))
                 throw new Exception("Animated close");
             Report("Shelf and shortcut bar settle after rapid reversals");

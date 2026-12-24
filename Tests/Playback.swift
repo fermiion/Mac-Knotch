@@ -215,21 +215,25 @@ import SwiftUI
         host.layoutSubtreeIfNeeded()
         let target = opening ? expanded : model.idleTarget
         let expected: Animation? = s.reduce ? nil :
-            ShelfMotion(opening: opening, targetHeight: target.height, speed: s.prefs.speed).animation
+            ShelfMotion(opening: opening, speed: s.prefs.speed).animation
         try verify(measurements.contains { $0.0 == target && $0.1 == expected },
             opening ? "Hover expands with the configured spring" : "Closing returns to the cutout with the configured spring")
     }
     for speed in [0.6, 1.0, 1.6] {
         for target: CGFloat in [264, 32, 5] {
-            let motion = ShelfMotion(opening: target == 264, targetHeight: target, speed: speed)
+            let motion = ShelfMotion(opening: target == 264, speed: speed)
             let spring = Spring(response: motion.response, dampingRatio: motion.damping)
-            let samples = (0...72).map { frame in
+            let samples = (0...144).map { frame in
                 spring.value(fromValue: 0.0, toValue: 1.0, initialVelocity: 0, time: Double(frame) / (120 * speed))
             }
             let peak = samples.max() ?? 0
-            let range = motion.opening ? 1.035...1.075 : (target == 5 ? 1.005...1.018 : 1.02...1.05)
-            try verify(range.contains(peak) && abs(samples[72] - 1) < 0.002,
-                "Shelf rebounds once and settles at speed \(speed) for height \(target)")
+            let second = samples[38...70].min() ?? 1
+            try verify((1.16...1.22).contains(peak) && second < 0.98 && abs(samples[144] - 1) < 0.001,
+                "Shelf overshoots, rebounds and settles at speed \(speed) for height \(target)")
+            if !motion.opening {
+                let low = ShelfMotion.bounded(264 - (264 - target) * peak, compact: target)
+                try verify(low > 0 && low < target, "Closing spring stays visible at \(target) points")
+            }
         }
     }
     s.add([.text("Saved")], to: s.main)
@@ -278,13 +282,18 @@ import SwiftUI
         "Duplicate player snapshots reuse artwork without republishing metadata")
     try render("Song starting", island)
     s.timer.toggle()
-    try verify(layout().primary == .song && layout().extras.contains(.timer), "Timer and song coexist")
+    try verify(layout().primary == .timer && layout().tile == .song, "Timer and song coexist")
     try render("Live Activities", SettingsView().frame(width: 888, height: 650).surface(13))
+    let square = layout().tileRect
+    try verify(square.maxX < -layout().width / 2 && square.width == square.height &&
+        layout().containsCompanion(x: square.midX, depth: square.midY) &&
+        !layout().containsCompanion(x: square.maxX + 2, depth: square.midY) && layout().extraWidth == 0,
+        "Album has its own left square and the gap passes clicks through")
     try render("Song with timer", island)
     player.banner = false
     s.recording = true
     try verify(
-        layout().extras.contains(.voice) && layout().extras.contains(.timer),
+        layout().primary == .voice && layout().tile == .song && layout().extras.contains(.timer),
         "Recording, music and timer fit together")
     try render("Simultaneous activities", island)
     let previous = layout()

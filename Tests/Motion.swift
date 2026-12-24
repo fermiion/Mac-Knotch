@@ -21,13 +21,21 @@ struct MotionSample {
         let leave = min(1, max(0, (time - 6.90) / exit))
         return UnitCurve.easeOut.value(at: enter) * (1 - UnitCurve.easeIn.value(at: leave))
     }
-    func progress(idleHeight: CGFloat) -> Double {
+    var progress: Double {
         let closing = time >= 6.90
-        let motion = ShelfMotion(opening: !closing, targetHeight: idleHeight)
+        let motion = ShelfMotion(opening: !closing)
         let spring = Spring(response: motion.response, dampingRatio: motion.damping)
         return spring.value(
             fromValue: closing ? 1.0 : 0.0, toValue: closing ? 0.0 : 1.0, initialVelocity: 0,
             time: max(0, time - (closing ? 6.90 : 0.45)))
+    }
+    var tileProgress: Double {
+        if time < 6.90 {
+            return 1 - UnitCurve.easeIn.value(at: min(1, max(0, (time - 0.45) / 0.11)))
+        }
+        return Spring(response: ShelfMotion.splitResponse, dampingRatio: ShelfMotion.splitDamping)
+            .value(fromValue: 0.0, toValue: 1.0, initialVelocity: 0,
+                time: max(0, time - 6.90 - ShelfMotion.splitDelay))
     }
     var swap: Double {
         guard page != .home else { return 1 }
@@ -38,23 +46,34 @@ struct MotionSample {
 }
 extension IslandView {
     func preview(_ v: MotionSample) -> some View {
-        let fraction = v.progress(idleHeight: model.idleTarget.height)
+        let fraction = v.progress
         let alpha = v.fade(inAt: 0.45 + ShelfMotion.revealDelay, over: ShelfMotion.revealDuration,
             outOver: ShelfMotion.dismissDuration)
-        let visibility = v.fade(inAt: 0.45, over: 0.09, outOver: ShelfMotion.hideDuration)
+        let compact = compactSize
+        let idleAlpha = v.time < 6.90 ? 1 - v.fade(inAt: 0.45, over: 0.07, outOver: 0.07)
+            : UnitCurve.easeOut.value(at: min(1, max(0, (v.time - 7.07) / 0.10)))
         let prev = v.previous ?? v.page
         let width = pageWidth(prev) + (pageWidth(v.page) - pageWidth(prev)) * v.swap
         let base = model.bar + 114
         let height = v.queue && v.page == .home
             ? base + (pageHeight(.home) - base) * v.reveal
             : pageHeight(prev) + (pageHeight(v.page) - pageHeight(prev)) * v.swap
-        let w = model.idleTarget.width + (width - model.idleTarget.width) * fraction
-        let h = model.idleTarget.height + (height - model.idleTarget.height) * fraction
+        let w = ShelfMotion.bounded(compact.width + (width - compact.width) * fraction,
+            compact: min(model.idleTarget.width, compact.width))
+        let h = max(model.cutoutSize.height,
+            ShelfMotion.bounded(compact.height + (height - compact.height) * fraction, compact: compact.height))
         return ZStack(alignment: .top) {
-            // The physical camera cutout remains when the shelf is invisible.
             shape.fill(.black).frame(width: model.idleTarget.width, height: model.idleTarget.height)
+            if let item = activity.tile, v.tileProgress > 0 {
+                activityTile(item)
+                    .scaleEffect(0.55 + 0.45 * v.tileProgress)
+                    .offset(x: activity.tileRect.midX + (1 - v.tileProgress) * activity.tileSide,
+                        y: activity.tileRect.minY)
+                    .opacity(min(1, v.tileProgress))
+            }
             ZStack(alignment: .top) {
                 Glass(solid: fraction < 0.04)
+                if idleAlpha > 0 { idle.frame(height: model.bar).opacity(idleAlpha) }
                 if alpha > 0.001 {
                     ZStack(alignment: .top) {
                         if let former = v.previous, v.swap < 0.999 {
@@ -67,7 +86,6 @@ extension IslandView {
             }.frame(width: w, height: h, alignment: .top).clipShape(shape)
                 .overlay(shape.stroke(.white.opacity(0.10), lineWidth: 0.8))
                 .shadow(color: .black.opacity(0.2), radius: 10, y: 5)
-                .opacity(visibility)
             if alpha > 0.001 {
                 dock.opacity(alpha).scaleEffect(0.94 + 0.06 * alpha).offset(y: h + model.dockGap)
             }
@@ -107,6 +125,8 @@ private final class PreviewWindow: NSWindow {
 @MainActor func exportMotion(_ out: URL, _ s: Store) throws {
     let gif = out.appendingPathComponent("Mac Knotch Motion.gif")
     s.prefs.applyHomePreset([.music])
+    s.timer.end = Date().addingTimeInterval(1500)
+    s.timer.left = 1500
     s.player.source = "Local"
     s.player.application = "Local audio"
     s.player.tracks = ["Harbour Lights", "Daybreak", "Low Tide"].map {
@@ -145,9 +165,9 @@ private final class PreviewWindow: NSWindow {
         _ = try capture(SettingsView(tab: tab).environmentObject(s)
             .frame(width: 888, height: 650).surface(), scale: 2, name: name)
     }
-    let hold: [Int: Int] = [0: 22, 50: 26, 102: 103, 227: 118, 373: 10]
+    let hold: [Int: Int] = [0: 22, 69: 7, 102: 73, 227: 78, 405: 10]
     var frames = [0]
-    for (a, b) in [(23, 50), (76, 102), (205, 227), (345, 373)] { frames += Array(a...b) }
+    for (a, b) in [(23, 69), (76, 102), (205, 227), (345, 405)] { frames += Array(a...b) }
     guard
         let dest = CGImageDestinationCreateWithURL(
             gif as CFURL, UTType.gif.identifier as CFString, frames.count, nil)

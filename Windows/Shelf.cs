@@ -20,6 +20,13 @@ internal sealed partial class KnotchApp
         };
         readonly ContentControl contents = new() { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Top };
         readonly StackPanel dock = Row();
+        const double StatusWidth = 124, TileSize = 32, TileGap = 5;
+        readonly Button companion;
+        readonly Border strip;
+        readonly TranslateTransform tileOffset = new();
+        string? secondary;
+        double compactHeight = 5, compactWidth = 160;
+        internal bool HasCompanion => secondary != null;
         readonly TranslateTransform stripOffset = new();
         ShelfSpring horizontal, vertical;
         double start, duration, vx, vy;
@@ -42,12 +49,23 @@ internal sealed partial class KnotchApp
             Background = null; ShowInTaskbar = false; ShowActivated = false; Topmost = true; ResizeMode = ResizeMode.NoResize;
             Width = 800; Height = 410; AllowDrop = true; FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI");
             face.Child = contents; face.SizeChanged += (_, _) => Shape();
-            var strip = Box(dock, "#EF38393F", 19, 3).Center();
+            strip = Box(dock, "#EF38393F", 19, 3).Center();
             strip.VerticalAlignment = VerticalAlignment.Top; strip.Visibility = Visibility.Hidden;
             strip.RenderTransform = stripOffset;
             strip.Opacity = 0;
             strip.BorderThickness = new Thickness(1); strip.BorderBrush = Paint("#30FFFFFF");
-            Content = new Grid { Children = { face, strip } };
+            companion = Btn("", () =>
+            {
+                if (secondary == "Now Playing" && cfg.Home.Contains("Now Playing")) ShowPage("Shelf");
+                else if (secondary != null) app.Open(secondary);
+            }, TileSize, TileSize, "#000000");
+            companion.VerticalAlignment = VerticalAlignment.Top;
+            companion.HorizontalAlignment = HorizontalAlignment.Center;
+            companion.Padding = new Thickness(0);
+            companion.RenderTransform = tileOffset;
+            companion.Opacity = 0;
+            companion.IsHitTestVisible = companion.IsEnabled = false;
+            Content = new Grid { Children = { companion, face, strip } };
             SourceInitialized += (_, _) => HwndSource.FromHwnd(new WindowInteropHelper(this).Handle)?.AddHook(ScrollHorizontal);
             face.MouseLeftButtonUp += (_, _) => { if (!expanded) ShowPage("Shelf"); };
             var menu = new ContextMenu();
@@ -75,7 +93,6 @@ internal sealed partial class KnotchApp
             if (!app.Testing) hover.Start();
             Activity();
         }
-        Border Strip => (Border)((Grid)Content).Children[1];
         public void Place()
         {
             var r = screen.Bounds; var hwnd = new WindowInteropHelper(this).Handle;
@@ -109,7 +126,7 @@ internal sealed partial class KnotchApp
             var mouse = Forms.Cursor.Position; var r = screen.Bounds; var dpi = VisualTreeHelper.GetDpi(this);
             double x = Math.Abs(mouse.X - r.Left - r.Width * .5) / dpi.DpiScaleX, y = (mouse.Y - r.Top) / dpi.DpiScaleY;
             bool hit = y >= 0 && x <= width / 2 + 3 && y <= height + (expanded ? 54 : cfg.Island ? 8 : 1);
-            if (!expanded && y >= 0 && y <= 5 && x < 85) hit = true;
+            if (!expanded && height <= 5 && y >= 0 && y <= 5 && x < 85) hit = true;
             if (hud != 0 && Now > hud) { hud = 0; badge = ""; Activity(); }
             if (hit)
             {
@@ -142,8 +159,8 @@ internal sealed partial class KnotchApp
         }
         void ApplySize(double w, double h)
         {
-            face.Width = Math.Clamp(w, 1, Width);
-            face.Height = Math.Max(1, h);
+            face.Width = Math.Min(ShelfSpring.Bound(w, compactWidth), Width);
+            face.Height = ShelfSpring.Bound(h, compactHeight);
             stripOffset.Y = face.Height + (cfg.Island ? 14 : 9);
         }
         void StopMotion()
@@ -151,7 +168,7 @@ internal sealed partial class KnotchApp
             if (moving) CompositionTarget.Rendering -= RenderMotion;
             moving = false;
             vx = vy = 0;
-            if (!expanded) Strip.Visibility = Visibility.Hidden;
+            if (!expanded) strip.Visibility = Visibility.Hidden;
         }
         void RenderMotion(object? sender, EventArgs args)
         {
@@ -182,20 +199,21 @@ internal sealed partial class KnotchApp
         }
         void Resize(double w, double h, FrameworkElement child)
         {
+            if (!expanded) { compactHeight = h; compactWidth = w; }
             bool toggled = expanded != wasExpanded;
             wasExpanded = expanded;
             face.Margin = new Thickness(0, cfg.Island ? 5 : 0, 0, 0);
             contents.Content = child;
             child.Opacity = 0;
-            FadeTo(child, 1, .16, toggled && expanded ? .075 : 0);
+            FadeTo(child, 1, .16, toggled ? (expanded ? .09 : .17) : 0);
             if (toggled)
             {
-                Strip.IsHitTestVisible = Strip.IsEnabled = expanded;
-                FadeTo(Strip, expanded ? 1 : 0, expanded ? .16 : .085, expanded ? .075 : 0);
+                strip.IsHitTestVisible = strip.IsEnabled = expanded;
+                FadeTo(strip, expanded ? 1 : 0, expanded ? .16 : .085, expanded ? .075 : 0);
             }
             // Keep a nearly transparent hit target at the top edge when idle.
             if ((height <= 5) != (h <= 5) || !IsLoaded)
-                FadeTo(face, h <= 5 ? 1.0 / 255 : 1, h <= 5 ? .30 : .09);
+                FadeTo(face, h <= 5 ? 1.0 / 255 : 1, h <= 5 ? .46 : .09);
 
             bool sameSize = width == w && height == h;
             width = w; height = h;
@@ -207,21 +225,22 @@ internal sealed partial class KnotchApp
             }
             if (sameSize) return;
             // Match the Mac shelf. Page switches and HUD changes stay more subdued.
-            double response = (toggled ? (expanded ? .36 : .30) : .26) / cfg.Speed;
-            double damping = toggled ? (expanded ? .68 : h < 16 ? .81 : .735) : .88;
+            double response = (toggled ? (expanded ? .40 : .36) : .26) / cfg.Speed;
+            double damping = toggled ? (expanded ? .47 : .46) : .88;
             horizontal = new ShelfSpring(face.Width, w, vx, response, damping);
             vertical = new ShelfSpring(face.Height, h, vy, response, damping);
             start = app.uptime.Elapsed.TotalSeconds;
-            duration = 1.7 * response;
+            duration = (toggled ? 2.6 : 1.7) * response;
             if (!moving) CompositionTarget.Rendering += RenderMotion;
             moving = true;
         }
         public void ShowPage(string next, int keep = 750)
         {
+            SetCompanion(null);
             if (next != "Shelf") queue = false;
             page = next; expanded = true; hud = 0; hold = Now + keep; departed = 0; badge = "";
             face.Background = cfg.Glass ? new LinearGradientBrush(Colors.Black, Paint("#EA1D2027").Color, 90) : Brushes.Black;
-            dock.Children.Clear(); Strip.Visibility = Visibility.Visible;
+            dock.Children.Clear(); strip.Visibility = Visibility.Visible;
             foreach (string name in new[] { "Shelf", "File Tray", "Widgets", "Clipboard", "Command Center" })
             {
                 dock.Children.Add(Glyph(Symbol(name), name, () =>
@@ -278,37 +297,80 @@ internal sealed partial class KnotchApp
         public void ShowVolume()
         {
             if (expanded) return;
+            SetCompanion(null, immediate: true);
             hud = Now + 1000; face.Background = Brushes.Black;
             var level = app.output.Muted ? 0 : Math.Max(0, app.output.Level);
             var meter = new ProgressBar { Value = level, Maximum = 1, Width = 116, Height = 5, Foreground = Brushes.White, Background = Paint(Gray), BorderThickness = new Thickness(0) };
             var line = Row(Icon(level > 0 ? Symbol("Audio") : "\uE74F", 14), meter.Space(9), Txt($"{level * 100:0}%", 11).Space(7)).Space(0, 8);
             if (badge != "hud") { badge = "hud"; Resize(252, 34, line); } else contents.Content = line;
         }
+        void SetCompanion(string? tool, bool immediate = false)
+        {
+            bool shown = tool != null;
+            if (shown)
+            {
+                companion.ToolTip = tool == "Now Playing" ? app.music.Title : tool;
+                System.Windows.Automation.AutomationProperties.SetName(companion, tool + " activity");
+                companion.Content = tool == "Now Playing"
+                    ? new Image { Source = app.music.Art ?? Picture("logo.png"), Width = 23, Height = 23,
+                        Stretch = Stretch.UniformToFill, Clip = new RectangleGeometry(new Rect(0, 0, 23, 23), 6, 6) }
+                    : Icon(Symbol(tool!), 15, Orange);
+            }
+            if (secondary == tool && !immediate) return;
+            secondary = tool;
+            companion.IsHitTestVisible = companion.IsEnabled = shown;
+            tileOffset.Y = cfg.Island ? 6 : 1;
+            const double restingX = -(StatusWidth + TileSize) / 2 - TileGap;
+            double target = shown ? restingX : restingX + TileSize;
+            double from = tileOffset.X == 0 ? restingX + TileSize : tileOffset.X;
+            tileOffset.BeginAnimation(TranslateTransform.XProperty, null);
+            tileOffset.X = target;
+            if (immediate || !Animate || !IsLoaded)
+            {
+                companion.BeginAnimation(OpacityProperty, null);
+                companion.Opacity = shown ? 1 : 0;
+                return;
+            }
+            double delay = shown && wasExpanded ? .20 : 0;
+            tileOffset.X = from;
+            tileOffset.BeginAnimation(TranslateTransform.XProperty,
+                new DoubleAnimation(from, target, TimeSpan.FromSeconds((shown ? .34 : .11) / cfg.Speed))
+                {
+                    BeginTime = TimeSpan.FromSeconds(delay / cfg.Speed),
+                    EasingFunction = shown ? new BackEase { Amplitude = .65, EasingMode = EasingMode.EaseOut }
+                        : new QuadraticEase { EasingMode = EasingMode.EaseIn }
+                });
+            FadeTo(companion, shown ? 1 : 0, .11, delay);
+        }
         public void Activity()
         {
             if (expanded || hud > Now) return;
             var power = Forms.SystemInformation.PowerStatus;
-            var label = app.finish.HasValue ? Stamp(app.Remaining) : cfg.Battery && power.BatteryLifePercent <= 1 ? $"{power.BatteryLifePercent:P0}" : "";
-            if (cfg.Caps && Forms.Control.IsKeyLocked(Forms.Keys.CapsLock)) label = "CAPS";
-            if (app.recording != null) label = "● REC";
+            bool caps = cfg.Caps && Forms.Control.IsKeyLocked(Forms.Keys.CapsLock);
+            bool timer = app.finish.HasValue;
+            var label = app.recording != null ? "● REC" : caps ? "CAPS" : timer ? Stamp(app.Remaining)
+                : cfg.Battery && power.BatteryLifePercent <= 1 ? $"{power.BatteryLifePercent:P0}" : "";
             var active = app.music.Playing;
-            var key = active + "|" + label + "|" + app.music.Title + "|" + app.music.Art?.GetHashCode();
+            string? tile = active && label != "" ? "Now Playing"
+                : timer && (caps || app.recording != null) ? "Pomodoro" : null;
+            var key = $"{active}|{label}|{tile}|{app.music.Title}|{app.music.Art?.GetHashCode()}";
             if (key == badge) return;
-            bool updateInPlace = badge.Length > 0 && badge != "hud" && badge.StartsWith(active + "|") && (badge.Split('|')[1].Length > 0) == (label.Length > 0);
             badge = key; face.Background = Brushes.Black;
+            SetCompanion(tile);
             if (!active && label == "")
             {
                 Resize(170, 5, new Grid()); return;
             }
             var row = Row();
-            if (active)
+            if (active && tile == null)
             {
                 row.Children.Add(new Image { Source = app.music.Art ?? Picture("logo.png"), Width = 22, Height = 22 });
                 row.Children.Add(Icon("\uE9D9", 17, Orange).Space(72));
             }
             if (label != "") row.Children.Add(Txt(label, 12, Orange, true).Space(10));
-            if (updateInPlace) { contents.Content = row.Space(0, 6); return; }
-            Resize((active ? 171 : 64) + (label.Length > 0 ? 59 : 0), 34, row.Space(0, 6));
+            double w = label.Length > 0 ? StatusWidth : 171;
+            if (!wasExpanded && width == w && height == 34) { contents.Content = row.Space(0, 6); return; }
+            Resize(w, 34, row.Space(0, 6));
         }
     }
     void ShelfPage(string page, int ms = 3000)

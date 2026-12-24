@@ -51,7 +51,7 @@ struct IslandShape: Shape {
     var bar: CGFloat = 34
     var width: CGFloat = 734
     var top: CGFloat { pill ? 6 : 0 }
-    var windowHeight: CGFloat { height(for: .widgets) + top + 68 }
+    var windowHeight: CGFloat { height(for: .widgets) + top + 112 }
     var dockGap: CGFloat { 9 }
     var hoverLift: CGFloat { over ? 1 : 0 }
 

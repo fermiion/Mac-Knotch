@@ -26,9 +26,21 @@ struct ActivityLayout: Equatable {
     var width: CGFloat
     var detailed: Bool
     var showingVolume: Bool
-    var extraWidth: CGFloat { CGFloat(extras.count) * 86 }
+    var tileSide: CGFloat
+    var tile: ActivityKind? { extras.first }
+    var extraWidth: CGFloat { CGFloat(max(0, extras.count - 1)) * 86 }
+    // Coordinates relative to the top center of the shelf, shared with AppKit.
+    var tileRect: CGRect {
+        guard tile != nil else { return .zero }
+        return CGRect(x: -width / 2 - 5 - tileSide, y: 1, width: tileSide, height: tileSide)
+    }
+    func containsCompanion(x: CGFloat, depth: CGFloat) -> Bool {
+        tileRect.contains(CGPoint(x: x, y: depth)) ||
+            (extraWidth > 0 && x > width / 2 && x <= width / 2 + extraWidth && depth >= 0 && depth <= tileSide + 2)
+    }
     @MainActor init(_ s: Store, model: IslandState) {
         // The volume display owns both sides of the cutout, including hit testing.
+        tileSide = min(34, model.bar - 2)
         showingVolume = s.volumeNotice != nil
         if showingVolume {
             primary = .notice
@@ -40,10 +52,11 @@ struct ActivityLayout: Equatable {
         var active = [ActivityKind]()
         if s.trialUntil != nil { active.append(.test) }
         if s.notice != nil { active.append(.notice) }
-        if s.player.visible { active.append(.song) }
         if s.screencasting { active.append(.screen) }
         if s.recording { active.append(.voice) }
         if s.timer.running { active.append(.timer) }
+        // Keep elapsed time visible beside the camera and artwork in the left tile.
+        if s.player.visible { active.insert(.song, at: min(1, active.count)) }
         if s.busy > 0 { active.append(.transfer) }
         if s.prefs.showPowerActivity == true && s.system.plugged && s.system.charge >= 0 {
             active.append(.power)
@@ -63,7 +76,8 @@ struct ActivityLayout: Equatable {
             return
         }
         width = min(model.width, model.safeWidth + add + (model.over ? 4 : 0))
-        let capacity = max(0, Int((model.width - width + 32) / 172))
+        let room = (model.width - width) / 2 + 16
+        let capacity = room >= tileSide + 5 ? 1 + Int(room / 86) : 0
         extras = Array(active.dropFirst().prefix(capacity))
     }
 }
@@ -188,19 +202,43 @@ struct ActivityNumber: View {
 }
 extension IslandView {
     var activity: ActivityLayout { ActivityLayout(s, model: model) }
+    private func openActivity(_ item: ActivityKind) {
+        switch item {
+        case .song: model.select(.home)
+        case .voice: s.route(.memo)
+        case .screen: s.route(.record)
+        case .timer: s.route(.focus)
+        case .power: s.route(.stats)
+        default: model.select(.tray)
+        }
+    }
+
+    func activityTile(_ item: ActivityKind) -> some View {
+        let side = activity.tileSide
+        let outline = RoundedRectangle(cornerRadius: side * 0.38, style: .continuous)
+        return Button { openActivity(item) } label: {
+            Group {
+                if item == .song {
+                    Album(player: p, size: side - 9)
+                } else if item == .notice {
+                    Image(systemName: s.notice?.icon ?? "bell.fill")
+                } else {
+                    ActivitySymbol(kind: item)
+                }
+            }
+            .frame(width: side, height: side)
+            .background(.black, in: outline)
+            .overlay(outline.strokeBorder(.white.opacity(0.13), lineWidth: 0.75))
+            .contentShape(outline)
+        }
+        .accessibilityLabel(item.label)
+        .help(item == .song ? p.title : item.label)
+    }
+
     var companions: some View {
         HStack(spacing: 6) {
-            ForEach(activity.extras) { item in
-                Button {
-                    switch item {
-                    case .song: s.route(.music)
-                    case .voice: s.route(.memo)
-                    case .screen: s.route(.record)
-                    case .timer: s.route(.focus)
-                    case .power: s.route(.stats)
-                    default: model.select(.tray)
-                    }
-                } label: {
+            ForEach(activity.extras.dropFirst()) { item in
+                Button { openActivity(item) } label: {
                     HStack(spacing: 5) {
                         if item == .song {
                             Album(player: p, size: 20)

@@ -94,6 +94,41 @@ import SwiftUI
             exit(1)
         }
         print("PASS · Command Center menu, eight tiles, Settings, queue and output each handle a single click")
+        let model = IslandState()
+        store.player.active = true
+        store.timer.end = Date().addingTimeInterval(120)
+        var selected: [Page] = []
+        model.openAction = { selected.append($0) }
+        let size = CGSize(width: model.width + 48, height: model.windowHeight)
+        let livePanel = Panel(size: size, tool: nil)
+        var heights: [CGFloat] = []
+        let live = IslandView(model: model, p: store.player, timer: store.timer, sys: store.system,
+            measureShelf: { size, _ in heights.append(size.height) }).environmentObject(store)
+        let liveHost = livePanel.install(live)
+        livePanel.setFrameOrigin(CGPoint(x: 50, y: 40))
+        livePanel.orderFrontRegardless()
+        liveHost.layoutSubtreeIfNeeded()
+        let rect = ActivityLayout(store, model: model).tileRect
+        await click(size.width / 2 + rect.midX, size.height - rect.midY, in: livePanel)
+        if !store.reduce {
+            model.expanded = true
+            try? await Task.sleep(for: .milliseconds(900))
+            let target = model.height(for: .home, compact: store.prefs.playerOnly)
+            guard heights.contains(where: { $0 > target + 3 }) else {
+                print("FAIL · Live shelf did not overshoot", heights); exit(1)
+            }
+            heights.removeAll()
+            model.expanded = false
+            try? await Task.sleep(for: .milliseconds(900))
+            guard heights.contains(where: { $0 < model.bar - 1 }),
+                abs((heights.last ?? 0) - model.bar) < 1 else {
+                print("FAIL · Live shelf did not rebound", heights); exit(1)
+            }
+            print("PASS · Live shelf overshoots and returns to compact height")
+        }
+        livePanel.orderOut(nil)
+        guard selected == [.home] else { print("FAIL · Album tile click", selected); exit(1) }
+        print("PASS · Left activity square opens Now Playing exactly once")
         guard !device.wroteOnMain, device.writes.count <= 2, device.writes.last == 1, output.value == 1 else {
             print("FAIL · Volume coalescing or final level", device.writes)
             exit(1)

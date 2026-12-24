@@ -220,28 +220,34 @@ struct Jiggle {
         model.targeted = false
         panel.ignoresMouseEvents = !contains(NSEvent.mouseLocation)
     }
-    func contains(_ p: CGPoint) -> Bool {
+    func contains(_ p: CGPoint) -> Bool { pointerTarget(p) != nil }
+
+    private enum PointerTarget { case shelf, companion }
+    private func pointerTarget(_ p: CGPoint) -> PointerTarget? {
         let frame = screen.frame
         let depth = frame.maxY - p.y - model.top
         let x = p.x - frame.midX
         if model.expanded {
             return model.containsExpanded(x: x, depth: max(0, depth), compact: s.prefs.playerOnly)
-                && p.y <= frame.maxY
+                && p.y <= frame.maxY ? .shelf : nil
         }
         // Skip activity resolution for pointer events far from the menu bar.
         guard depth <= model.bar + model.hoverLift, p.y <= frame.maxY, abs(x) <= model.width / 2 + 24 else {
-            return false
+            return nil
         }
         let layout = ActivityLayout(s, model: model)
         if layout.primary == .quiet {
-            return model.containsIdle(x: x, depth: frame.maxY - p.y)
+            return model.containsIdle(x: x, depth: frame.maxY - p.y) ? .shelf : nil
         }
-        return x >= -layout.width / 2 && x <= layout.width / 2 + layout.extraWidth
+        if layout.containsCompanion(x: x, depth: depth) { return .companion }
+        return abs(x) <= layout.width / 2 ? .shelf : nil
     }
     func track(_ p: CGPoint, drag: Bool = false) {
-        let hit = contains(p)
+        let target = pointerTarget(p)
+        // A companion needs its own click without triggering the main hover timer.
+        let hit = target == .shelf || (drag && target == .companion)
         // The panel stays at full size during animation. Outside the live shape it passes pointer events through.
-        if panel.ignoresMouseEvents == hit { panel.ignoresMouseEvents = !hit }
+        if panel.ignoresMouseEvents != (target == nil) { panel.ignoresMouseEvents = target == nil }
         if hit != inside {
             inside = hit
             model.over = hit
