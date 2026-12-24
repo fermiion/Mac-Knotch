@@ -4,6 +4,8 @@ namespace Knotch;
 
 internal sealed class Preferences
 {
+    internal static readonly string[] Pages = ["Shelf", "File Tray", "Widgets", "Clipboard"];
+    public string StartPage { get; set; } = "Shelf";
     public bool Hover { get; set; } = true;
     public bool AllDisplays { get; set; } = true;
     public bool Island { get; set; }
@@ -65,6 +67,7 @@ internal sealed class Preferences
     void Normalize(string[] widgets, string[] tools)
     {
         var defaults = new Preferences();
+        if (!Pages.Contains(StartPage)) StartPage = "Shelf";
         Delay = Math.Clamp(Delay, 0, 1);
         CloseDelay = Math.Clamp(CloseDelay, .1, 2);
         Speed = Math.Clamp(Speed, .5, 2);

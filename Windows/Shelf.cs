@@ -79,7 +79,7 @@ internal sealed partial class KnotchApp
             companion.IsHitTestVisible = companion.IsEnabled = false;
             Content = new Grid { Children = { companion, face, strip } };
             SourceInitialized += (_, _) => HwndSource.FromHwnd(new WindowInteropHelper(this).Handle)?.AddHook(ScrollHorizontal);
-            face.MouseLeftButtonUp += (_, _) => { if (!expanded) ShowPage("Shelf"); };
+            face.MouseLeftButtonUp += (_, _) => { if (!expanded) ShowPage(cfg.StartPage); };
             var menu = new ContextMenu();
             foreach (var name in new[] { "Pin or unpin", "Settings", "Command Center", "Close shelf" })
             {
@@ -116,12 +116,16 @@ internal sealed partial class KnotchApp
         }
         long lastSlide;
         int delta;
+        long lastWheel;
         IntPtr ScrollHorizontal(IntPtr hwnd, int message, IntPtr w, IntPtr l, ref bool handled)
         {
             if (message != 0x20E || !expanded) return IntPtr.Zero;
             handled = true;
             if (Now - lastSlide < 290) return IntPtr.Zero;
-            delta += unchecked((short)(w.ToInt64() >> 16));
+            int step = unchecked((short)(w.ToInt64() >> 16));
+            if (Now - lastWheel > 220 || Math.Sign(delta) != Math.Sign(step)) delta = 0;
+            lastWheel = Now;
+            delta += step;
             if (Math.Abs(delta) < 100) return IntPtr.Zero;
             int direction = Math.Sign(delta); delta = 0; lastSlide = Now;
             if (page == "File Tray")
@@ -129,7 +133,7 @@ internal sealed partial class KnotchApp
                 int i = Math.Clamp(trayPage + direction, 0, Math.Max(0, (app.Paths.Count - 1) / 10));
                 if (i != trayPage) { trayPage = i; ShowPage(page); return IntPtr.Zero; }
             }
-            string[] pages = ["Shelf", "File Tray", "Widgets", "Clipboard"];
+            var pages = Preferences.Pages;
             ShowPage(pages[(Array.IndexOf(pages, page) + direction + pages.Length) % pages.Length]);
             return IntPtr.Zero;
         }
@@ -143,7 +147,7 @@ internal sealed partial class KnotchApp
             if (hit)
             {
                 departed = 0; if (arrived == 0) arrived = Now;
-                if (!expanded && hud == 0 && cfg.Hover && Now - arrived >= cfg.Delay * 1000) ShowPage("Shelf", 250);
+                if (!expanded && hud == 0 && cfg.Hover && Now - arrived >= cfg.Delay * 1000) ShowPage(cfg.StartPage, 250);
             }
             else
             {
@@ -313,7 +317,8 @@ internal sealed partial class KnotchApp
                     var clips = app.ClipsView(true); clips.Width = 510; Resize(580, 204, clips.Space(0, 15)); break;
                 default:
                     var home = Col();
-                    var cards = Cells(Math.Min(4, cfg.Home.Count));
+                    // Reserve space for the five transport controls even in a four-card layout.
+                    var cards = new Grid();
                     foreach (var name in cfg.Home.Take(4))
                     {
                         FrameworkElement item = name switch
@@ -323,6 +328,12 @@ internal sealed partial class KnotchApp
                             "Audio" => Col(Txt("Volume", 14, Soft, true).Space(0, 15, 0, 12), app.AudioView()),
                             _ => Btn(Col(Icon(Symbol(name), 25, Accent(name)), Txt(name, 13, White, true).Center().Space(0, 8)), () => app.Open(name), double.NaN, 96, "#12FFFFFF", name)
                         };
+                        cards.ColumnDefinitions.Add(new ColumnDefinition
+                        {
+                            Width = name == "Now Playing" && cfg.Home.Count >= 3
+                                ? new GridLength(246) : new GridLength(1, GridUnitType.Star)
+                        });
+                        Grid.SetColumn(item, cards.Children.Count);
                         cards.Children.Add(item.Space(5));
                     }
                     home.Children.Add(cards);
@@ -330,6 +341,12 @@ internal sealed partial class KnotchApp
                     home.Width = cfg.Home.Count == 1 ? 328 : Math.Min(680, cfg.Home.Count * 262);
                     Resize(home.Width + 64, queue ? 264 : 144, home.Space(0, 18)); break;
             }
+        }
+        public void RefreshHome()
+        {
+            if (!expanded || page != "Shelf") return;
+            if (!cfg.Home.Contains("Now Playing")) queue = false;
+            ShowPage("Shelf");
         }
         public void RefreshPlayer() { if (!expanded) Activity(); }
         public void Collapse() { expanded = false; queue = false; arrived = departed == 0 ? Now + 600 : 0; badge = ""; Activity(); }
@@ -414,6 +431,7 @@ internal sealed partial class KnotchApp
     }
     void ShelfPage(string page, int ms = 3000)
     {
+        if (page == "Shelf") page = prefs.StartPage;
         var index = shelves.FindIndex(s => s.IsMouseOver);
         if (shelves.Count > 0) shelves[Math.Max(0, index)].ShowPage(page, ms);
     }

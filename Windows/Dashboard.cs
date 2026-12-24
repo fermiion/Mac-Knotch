@@ -96,9 +96,20 @@ internal sealed partial class KnotchApp
         const string run = Installation.RunKey;
         bool login = false;
         if (!Testing) { using var key = Registry.CurrentUser.OpenSubKey(run); login = key?.GetValue("Mac Knotch") != null; }
+        var pages = Cells(4);
+        void DrawPages()
+        {
+            pages.Children.Clear();
+            foreach (var page in Preferences.Pages)
+                pages.Children.Add(Btn(page == "Shelf" ? "Home" : page, () =>
+                {
+                    prefs.StartPage = page; Dirty(); DrawPages();
+                }, double.NaN, 32, prefs.StartPage == page ? "#654124" : Gray).Space(2));
+        }
+        DrawPages();
         return Col(Line(Txt("Software updates", 16, White, true), check),
             Toggle("Check daily for updates", prefs.AutoCheck, v => prefs.AutoCheck = v), last,
-            Caption("TOP OF SCREEN"), Toggle("Floating island", prefs.Island, v => { prefs.Island = v; RebuildShelves(); }),
+            Caption("START PAGE"), pages, Caption("TOP OF SCREEN"), Toggle("Floating island", prefs.Island, v => { prefs.Island = v; RebuildShelves(); }),
             Toggle("Show on every display", prefs.AllDisplays, v => { prefs.AllDisplays = v; RebuildShelves(); }),
             Toggle("Open on hover", prefs.Hover, v => prefs.Hover = v),
             Range("Hover delay", prefs.Delay, 0, 1, v => prefs.Delay = v, "s"), Range("Close delay", prefs.CloseDelay, .1, 2, v => prefs.CloseDelay = v, "s"),
@@ -123,8 +134,34 @@ internal sealed partial class KnotchApp
         var items = center ? prefs.Tiles : prefs.Home;
         var grid = Cells(center ? 4 : 2);
         var choices = Cells(3); int selected = 0;
+        void Changed()
+        {
+            Dirty(); Draw();
+            if (center) { CloseTool("Command Center"); CloseTool("Action Ring"); }
+            else foreach (var shelf in shelves) shelf.RefreshHome();
+        }
+        void Move(int delta)
+        {
+            int target = selected + delta;
+            if (target < 0 || target >= items.Count) return;
+            (items[selected], items[target]) = (items[target], items[selected]);
+            selected = target; Changed();
+        }
+        void Preset(bool work)
+        {
+            var defaults = new Preferences();
+            items.Clear();
+            if (center) items.AddRange(work ? new[] { "Notes", "Tasks", "Pomodoro", "Clipboard", "Launcher", "Audio", "Window Snap", "Stay Awake" } : defaults.Tiles);
+            else items.AddRange(work ? new[] { "Now Playing", "Pomodoro", "Notes" } : defaults.Home);
+            selected = 0; Changed();
+        }
+        Button left = null!, right = null!;
+        left = Btn("Move left", () => Move(-1));
+        right = Btn("Move right", () => Move(1));
         void Draw()
         {
+            left.IsEnabled = selected > 0;
+            right.IsEnabled = selected + 1 < items.Count;
             grid.Children.Clear(); choices.Children.Clear();
             for (int i = 0; i < items.Count; i++)
             {
@@ -141,12 +178,13 @@ internal sealed partial class KnotchApp
                     else { int other = items.IndexOf(option); if (other >= 0) items[other] = items[selected]; items[selected] = option; }
                     if (items.Count == 0) items.Add("Now Playing");
                     selected = Math.Min(items.Count - 1, selected);
-                    Dirty(); Draw(); CloseTool("Command Center");
+                    Changed();
                 }, double.NaN, 35, items.Contains(option) ? "#604329" : Gray).Space(3, 3, 3, 3));
             }
         }
         Draw();
-        return Col(Caption(center ? "Select a tile, then choose a tool to replace it." : "Choose up to four widgets. Select an active widget below to remove it."), grid,
+        return Col(Caption(center ? "Select a tile, then choose a tool to replace it." : "Choose up to four widgets. Click a tool below to add or remove it."), grid,
+            Cells(4, left.Space(3), right.Space(3), Btn("Work preset", () => Preset(true)).Space(3), Btn("Reset layout", () => Preset(false)).Space(3)).Space(0, 6),
             Caption("AVAILABLE TOOLS"), choices, Btn(center ? "Open Command Center" : "Show shelf", () => Open(center ? "Command Center" : "Shelf")).Space(3, 10, 3));
     }
     FrameworkElement TraySettings()

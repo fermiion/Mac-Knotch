@@ -75,6 +75,14 @@ internal sealed partial class KnotchApp
             music.Duration = 238; music.Queue = ["Afterglow.mp3", "Harbour Lights.mp3", "Daybreak.mp3", "Low Tide.mp3"];
             ShowSection("Live Activities"); await Task.Delay(240); Capture(dashboard, "dashboard");
             var shelf = shelves.First();
+            prefs.StartPage = "Widgets";
+            Open("Shelf"); await Task.Delay(120);
+            if (!Visuals<TextBlock>(shelf).Any(t => t.Text == "Launcher")) throw new Exception("Shelf start page");
+            prefs.StartPage = "Shelf";
+            ShowSection("Home widgets"); Click(dashboard, "Work preset"); Click(dashboard, "Move right");
+            if (!prefs.Home.SequenceEqual(new[] { "Pomodoro", "Now Playing", "Notes" })) throw new Exception("Widget order");
+            Click(dashboard, "Reset layout"); shelf.Collapse();
+            Report("Verified shelf start page, presets and reordering");
             music.Playing = true;
             ToggleTimer();
             if (!shelf.HasCompanion) throw new Exception("Missing music activity");
