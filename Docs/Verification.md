@@ -1,5 +1,13 @@
 # Mac Knotch 2.4.2 verification
 
+## Build 20
+
+All 181 Mac checks passed. They covered opening and closing at three animation speeds, reversing direction mid-animation, clicking the left activity tile and hiding its click target during volume changes. The disk image passed checksum verification, and all 178 entries in the packaged app matched the original bundle.
+
+The [Windows desktop checks](https://github.com/fermiion/Mac-Knotch/actions/runs/51472394312) passed on the packaged x64 app. They exercised the Now Playing tile with a running timer and checked that the shelf and shortcut bar settled together after rapid reversals. The downloaded executable matched the SHA-256 recorded by the Windows build.
+
+These checks used simulated playback and did not include an in-place upgrade.
+
 ## Build 19
 
 All 172 Mac checks passed, including rapid hover reversals and rebound tests at three animation speeds. Both public Mac downloads matched the signed installer. Sparkle read the live feed, offered Build 19 to Build 18 and reported Build 19 as current.

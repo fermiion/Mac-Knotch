@@ -4,6 +4,17 @@
 
 ## Mac Knotch 2.4.2
 
+**Build 20** · [Mac DMG](https://github.com/fermiion/Mac-Knotch/releases/download/v2.4.2-build.20/Mac-Knotch-2.4.2-build20.dmg) · [Windows x64 EXE](https://github.com/fermiion/Mac-Knotch/releases/download/v2.4.2-build.20/Mac-Knotch-2.4.2-build20.exe)
+
+The shelf has a stronger bounce when it opens and closes. Move the pointer back during closing and the motion reverses smoothly. Your saved settings stay the same.
+
+Play music while a focus timer is running to see a separate album art tile on the left of the collapsed shelf. Click it to open Now Playing. The tile hides while you adjust volume.
+
+[Build 20 verification results](Verification.md#build-20)
+
+- Mac SHA-256 `6473ef7d33cdf4b59ff1de2c2b00534690038729d3b41fbfa11a357372d4cf63`
+- Windows SHA-256 `c586f0ca37245ef831f4454dfaff5fdd8f98eb0d9d8e432186e47a013fd2d0c3`
+
 **Build 19** · [Download for Mac](https://raw.githubusercontent.com/fermiion/Mac-Knotch/updates/build-19/Mac-Knotch.dmg) · [Windows preview](../Windows/README.md)
 
 The shelf opens with a gentle bounce and settles more quickly when it closes. Moving the pointer back during closing reverses the motion smoothly. On Windows, the shortcut bar follows the shelf as it expands and collapses.

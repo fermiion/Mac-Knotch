@@ -1,18 +1,18 @@
-<h1 align="center"><img src="Artwork/Mac%20Knotch%20Logo.png" width="64" align="middle" alt=""> Mac Knotch</h1>
+# Mac Knotch
 
-<p align="center">Hover at the top of your screen to control music, drop files, or start a focus timer.</p>
+Mac Knotch puts music controls, a file tray, timers and live activities at the top of your screen. Hover over the notch or floating island to open the shelf. Move away to close it.
 
-<p align="center">
-  <strong><a href="https://raw.githubusercontent.com/fermiion/Mac-Knotch/updates/Mac-Knotch.dmg">Download for macOS (.dmg)</a></strong>
-  &nbsp; · &nbsp;
-  <strong><a href="https://raw.githubusercontent.com/fermiion/Mac-Knotch/windows-dist/Mac-Knotch.exe">Download for Windows (.exe)</a></strong>
-</p>
+**Version 2.4.2 · Build 20** · [Release notes and downloads](https://github.com/fermiion/Mac-Knotch/releases/tag/v2.4.2-build.20)
 
-<p align="center">2.4.2 · Build 19 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; Windows x64 preview</p>
+[Download for macOS (.dmg)](https://raw.githubusercontent.com/fermiion/Mac-Knotch/updates/Mac-Knotch.dmg) · [Download for Windows (.exe)](https://raw.githubusercontent.com/fermiion/Mac-Knotch/windows-dist/Mac-Knotch.exe)
 
-<img src="Docs/Mac%20Knotch%202.4.2/Preview.gif" width="100%" alt="Mac Knotch on macOS opens Up Next, switches to File Tray, closes, then shows Command Center and the volume slider.">
+Already using Mac Knotch? Choose **General → Check for Updates**. See [Updates](#updates) for platform-specific steps.
 
-<p align="center"><em>The demo and screenshots show the macOS app with sample songs and files.</em></p>
+## What’s new in Build 20
+
+- The shelf rebounds more visibly as it opens and closes. If you move the pointer back halfway through, the motion reverses smoothly. Your existing settings stay the same.
+- When music and a timer are active together, a rounded square to the left of the collapsed shelf shows the album art. Click it to open **Now Playing**.
+- The extra square hides while you adjust volume and returns if both activities are still running.
 
 ## Get started
 
@@ -46,42 +46,6 @@ For a local queue, choose **+** in the player to add tracks. Click an upcoming t
 
 For YouTube, keep the playing tab visible, expand the playlist and choose **Up Next → Read YouTube playlist**. On Mac, allow [Accessibility access](Docs/Guide.md#using-the-shelf) when prompted. On Windows, the [playlist reader](Windows/README.md#music-and-volume) looks for consecutive numbered links in the browser. Hidden links can leave the list empty, and shuffle or autoplay can change the order.
 
-## macOS gallery
-
-Click any screenshot to view it at full size. The Windows preview uses its own translucent panels and Windows controls. Liquid Glass is available on macOS 26 and later.
-
-### Now Playing and Up Next
-
-[![Up Next with Harbour Lights, Daybreak and Low Tide queued after Afterglow](Docs/Mac%20Knotch%202.4.2/up-next.png)](Docs/Mac%20Knotch%202.4.2/up-next.png)
-
-<details>
-<summary>Compact player</summary>
-
-[![Compact playback controls with the queue closed](Docs/Mac%20Knotch%202.4.2/now-playing.png)](Docs/Mac%20Knotch%202.4.2/now-playing.png)
-
-</details>
-
-### File Tray
-
-[![Two rows of artwork, documents, audio, links, colors and notes on the first File Tray page](Docs/Mac%20Knotch%202.4.2/file-tray.png)](Docs/Mac%20Knotch%202.4.2/file-tray.png)
-
-### Command Center
-
-[![Playback and eight shortcuts in Command Center alongside the open actions menu](Docs/Mac%20Knotch%202.4.2/command-center.png)](Docs/Mac%20Knotch%202.4.2/command-center.png)
-
-### Audio
-
-[![Floating Audio panel with a mute button and the volume set to 68 percent](Docs/Mac%20Knotch%202.4.2/audio.png)](Docs/Mac%20Knotch%202.4.2/audio.png)
-
-<details>
-<summary>Live Activities and Home widgets</summary>
-
-[![Live Activities dashboard showing the player, focus timer and activity settings](Docs/Mac%20Knotch%202.4.2/live-activities.png)](Docs/Mac%20Knotch%202.4.2/live-activities.png)
-
-[![Home widget gallery with a shelf preview and layout options](Docs/Mac%20Knotch%202.4.2/widget-gallery.png)](Docs/Mac%20Knotch%202.4.2/widget-gallery.png)
-
-</details>
-
 ## Updates
 
 Choose **General → Check for Updates** on either platform.
@@ -111,9 +75,7 @@ The first build downloads [Sparkle](https://sparkle-project.org/) 2.11.0 and che
 CHECK_LIFECYCLE=1 RENDER_MOTION=1 ./build.sh test "$PWD/build.noindex/previews"
 ```
 
-[Swift source](Sources/) · [Build 19 test results](Docs/Verification.md#build-19) · [Publishing Mac updates](Docs/Updates.md)
-
-The [app icon](Artwork/Mac%20Knotch%20Icon.svg) and [dashboard banner](Artwork/Mac%20Knotch%20Banner.svg) can be regenerated with Node.js and sharp using `node Artwork/build-icon.cjs` and `node Artwork/build-banner.cjs`.
+[Swift source](Sources/) · [Build 20 test results](Docs/Verification.md#build-20) · [Publishing Mac updates](Docs/Updates.md)
 
 </details>
 
