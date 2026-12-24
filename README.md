@@ -2,17 +2,21 @@
 
 Mac Knotch puts music controls, a file tray, timers and live activities at the top of your screen. Hover over the notch or floating island to open the shelf. Move away to close it.
 
-**Version 2.4.2** · macOS Build 20 · Windows Build 21 · [Version history](Docs/Releases.md#mac-knotch-242)
+**Version 2.4.2** · Build 22 · macOS and Windows · [Version history](Docs/Releases.md#mac-knotch-242)
 
 [Download for macOS (.dmg)](https://raw.githubusercontent.com/fermiion/Mac-Knotch/updates/Mac-Knotch.dmg) · [Download for Windows (.exe)](https://raw.githubusercontent.com/fermiion/Mac-Knotch/windows-dist/Mac-Knotch.exe)
 
 Already using Mac Knotch? Choose **General → Check for Updates**. See [Updates](#updates) for platform-specific steps.
 
-## Windows Build 21
+## Build 22 on both platforms
+
+Artwork, titles, playback controls and the shortcut bar now bounce with the shelf as it opens and closes. Move the pointer back mid-animation to reverse it. Your motion settings stay the same.
+
+## Windows updates
 
 Choose **General → Check for Updates** and approve the restart. Mac Knotch downloads the signed update, checks the file, saves your library and restarts from the same path. If the new app fails to launch, the updater attempts to restore the previous copy.
 
-**Coming from Windows Build 20 or earlier?** Quit the old copy and [download Build 21](https://raw.githubusercontent.com/fermiion/Mac-Knotch/windows-dist/Mac-Knotch.exe) once. Open it from a folder you can write to. Future updates install in the app.
+**Coming from Windows Build 20 or earlier?** Quit the old copy and [download the latest Windows build](https://raw.githubusercontent.com/fermiion/Mac-Knotch/windows-dist/Mac-Knotch.exe) once. Open it from a folder you can write to. Future updates install in the app.
 
 ## Build 20 on both platforms
 
@@ -81,7 +85,7 @@ The first build downloads [Sparkle](https://sparkle-project.org/) 2.11.0 and che
 CHECK_LIFECYCLE=1 RENDER_MOTION=1 ./build.sh test "$PWD/build.noindex/previews"
 ```
 
-[Swift source](Sources/) · [Build 20 test results](Docs/Verification.md#build-20) · [Publishing Mac updates](Docs/Updates.md)
+[Swift source](Sources/) · [Build 22 test results](Docs/Verification.md#build-22) · [Publishing Mac updates](Docs/Updates.md)
 
 </details>
 

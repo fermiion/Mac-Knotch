@@ -1,5 +1,11 @@
 # Mac Knotch 2.4.2 verification
 
+## Build 22
+
+All 182 Mac checks passed, including a live panel check that measured content scaling during opening and closing. Both public Mac downloads matched the signed disk image. Sparkle offered Build 22 to Build 20 and reported Build 22 as current.
+
+The [Windows workflow](https://github.com/fermiion/Mac-Knotch/actions/runs/51477979223) passed its desktop and restart tests. The executable matched the SHA-256 recorded by that job. The Windows client verified the signed manifest and the executable before publication.
+
 ## Windows Build 21
 
 The [Windows workflow](https://github.com/fermiion/Mac-Knotch/actions/runs/51474901206) ran the updater from a disposable test executable. The helper waited for that process to exit, replaced it with the packaged Windows app and removed its backup after the new app confirmed startup. The workflow checked the path and SHA-256 of the running copy. It also ran the desktop tests on the packaged app.
