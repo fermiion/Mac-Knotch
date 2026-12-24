@@ -1,6 +1,6 @@
 # Mac Knotch for Windows
 
-**Version 2.4.2 · Build 20 · Windows preview**
+**Version 2.4.2 · Build 21 · Windows preview**
 
 [Download Mac-Knotch.exe](https://raw.githubusercontent.com/fermiion/Mac-Knotch/windows-dist/Mac-Knotch.exe) · [Verify the download](https://github.com/fermiion/Mac-Knotch/tree/windows-dist) · [Full project overview](../README.md)
 
@@ -8,11 +8,17 @@
 
 Mac Knotch runs on x64 PCs with Windows 10 version 2004 (build 19041) or later, including Windows 11. The standalone executable includes the .NET runtime.
 
-1. Save `Mac-Knotch.exe` in a folder where you want to keep it.
+1. Save `Mac-Knotch.exe` in a folder you can write to. Keep it there so the updater can install future builds in place.
 2. This preview is unsigned, so Windows may show an unknown publisher warning. To check the file, open PowerShell in that folder and run `Get-FileHash .\Mac-Knotch.exe -Algorithm SHA256`. Compare the result with the [published checksum](https://github.com/fermiion/Mac-Knotch/blob/windows-dist/SHA256SUMS).
 3. Double-click the executable. Choose **Test notch** to open the shelf.
 
-To update, choose **General → Check for Updates**. If a newer build is available, download it, quit Mac Knotch, and replace the executable in the same folder. **Check daily for updates** lets the app check automatically. You decide when to replace the file.
+### Updating Windows
+
+**Build 21 and later** · Choose **General → Check for Updates**. Approve the download and restart when you’re ready. Mac Knotch checks the signed update details and file checksum, saves your library, replaces the app at its current location and restarts. If the new app fails to launch, the updater attempts to restore the previous version. **Check daily for updates** is optional and still asks before installing.
+
+Finish any voice memo first. The restart stops active timers and local playback. If the folder is read-only, move the app to a folder you own and try again.
+
+**Build 20 and earlier** · The old updater opens a browser. Download and open Build 21 once. Quit the older copy before launching the new EXE and keep the new file at your usual app path so existing shortcuts still work.
 
 ## Use the shelf
 

@@ -80,6 +80,8 @@ internal sealed partial class KnotchApp : Application
     [STAThread]
     public static int Main(string[] args)
     {
+        if (args.FirstOrDefault() == UpdateInstaller.Apply)
+            return UpdateInstaller.Run(args, message => MessageBox.Show(message, "Mac Knotch"));
         var test = args.Contains("--self-test");
         using var single = new System.Threading.Mutex(true, "Local\\MacKnotch.Windows" + (test ? ".Test" : ""), out bool created);
         if (!created) { System.Threading.EventWaitHandle.TryOpenExisting("Local\\MacKnotch.Show" + (test ? ".Test" : ""), out var already); already?.Set(); return 0; }
@@ -140,7 +142,12 @@ internal sealed partial class KnotchApp : Application
         RebuildShelves();
         if (Testing) { Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(SelfTest)); return; }
         beat.Tick += (_, _) => Tick(); beat.Start(); Tick();
-        if (prefs.AutoCheck) _ = CheckUpdates(true);
+        var args = Environment.GetCommandLineArgs();
+        if (args.Length == 3 && args[1] == UpdateInstaller.Updated && Guid.TryParseExact(args[2], "N", out var id))
+        {
+            Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(() => UpdateInstaller.ConfirmStartup(id)));
+        }
+        else if (prefs.AutoCheck) _ = CheckUpdates(true);
     }
     void Tick()
     {
@@ -172,11 +179,11 @@ internal sealed partial class KnotchApp : Application
         if (!Testing && tray.Visible) tray.ShowBalloonTip(3500, title, text, Forms.ToolTipIcon.Info);
     }
     void Dirty() { saveTimer.Stop(); saveTimer.Start(); }
-    void Save()
+    bool Save()
     {
         saveTimer.Stop(); var file = Path.Combine(root, "library.json");
-        try { File.WriteAllText(file + ".tmp", JsonSerializer.Serialize(prefs)); File.Move(file + ".tmp", file, true); }
-        catch (Exception e) { Balloon("Couldn’t save changes", e.Message); }
+        try { File.WriteAllText(file + ".tmp", JsonSerializer.Serialize(prefs)); File.Move(file + ".tmp", file, true); return true; }
+        catch (Exception e) { Balloon("Couldn’t save changes", e.Message); return false; }
     }
     void RegisterKeys()
     {
@@ -210,6 +217,12 @@ internal sealed partial class KnotchApp : Application
     void Quit()
     {
         if (stopping) return;
+        if (updateCancellation != null)
+        {
+            quitAfterCancellation = true;
+            updateCancellation.Cancel();
+            return;
+        }
         stopping = true; beat.Stop(); RegisterKeys();
         SystemEvents.DisplaySettingsChanged -= DisplaysChanged; watcher?.Dispose();
         StopMemo(); Save(); music.Dispose(); output.Dispose(); Native.SetThreadExecutionState(0x80000000);

@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'Windows/**'
+      - 'Tests/WindowsUpdates/**'
       - '.github/workflows/windows.yml'
       - 'Resources/Banner*.png'
       - 'Artwork/Mac Knotch Logo.png'
@@ -22,6 +23,14 @@ jobs:
           dotnet-version: '10.0.x'
       - run: dotnet restore Windows/MacKnotch.csproj --locked-mode
       - run: dotnet publish Windows/MacKnotch.csproj --no-restore -c Release -o dist
+      - name: Test signed updates, rollback and packaged restart
+        shell: pwsh
+        run: |
+          dotnet publish Tests/WindowsUpdates/Checks.csproj -r win-x64 -c Release --self-contained false -p:PublishSingleFile=true -o updater-tests
+          if ($LASTEXITCODE) { throw "Updater tests failed to build" }
+          ./updater-tests/Checks.exe
+          if ($LASTEXITCODE) { throw "Updater checks failed" }
+          ./Tests/WindowsUpdates/Restart.ps1
       - name: Exercise the packaged Windows desktop app
         shell: pwsh
         run: |

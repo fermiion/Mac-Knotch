@@ -1,35 +1,11 @@
 using Microsoft.Win32;
-using System.Net.Http;
-using System.Text.Json;
 
 namespace Knotch;
 
 internal sealed partial class KnotchApp
 {
     static readonly string[] sections = ["Live Activities", "General", "Home widgets", "Command Center", "File Tray", "Clipboard", "Media & tools", "Shortcuts"];
-    const string Distribution = "https://raw.githubusercontent.com/fermiion/Mac-Knotch/windows-dist/";
     string section = "Live Activities";
-    bool checking;
-    async Task CheckUpdates(bool quiet)
-    {
-        if (checking || Testing) return;
-        checking = true;
-        try
-        {
-            using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
-            using var info = JsonDocument.Parse(await client.GetStringAsync(Distribution + "version.json"));
-            var latest = System.Version.Parse(info.RootElement.GetProperty("version").GetString()!);
-            prefs.LastCheck = DateTime.Now.ToString("g"); Dirty();
-            if (latest > System.Version.Parse(Version))
-            {
-                if (MessageBox.Show($"Mac Knotch {latest} is available. Download the Windows app?", "Mac Knotch", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
-                    Launch(Distribution + "Mac-Knotch.exe");
-            }
-            else if (!quiet) MessageBox.Show($"You’re up to date. You have Mac Knotch {Version}.", "Mac Knotch");
-        }
-        catch (Exception e) { if (!quiet) MessageBox.Show("Can’t check for updates.\n" + e.Message, "Mac Knotch"); }
-        finally { checking = false; }
-    }
     void ShowSection(string name) { section = name; BuildDashboard(); ShowMain(); }
     void BuildDashboard()
     {
@@ -110,11 +86,17 @@ internal sealed partial class KnotchApp
     }
     FrameworkElement General()
     {
-        var last = Caption(""); Watch(last, () => last.Text = "Last successful check · " + (prefs.LastCheck == "" ? "Never" : prefs.LastCheck));
+        var last = Caption("");
+        var check = Btn("Check for Updates", () => _ = CheckUpdates(false), 152, 34, "#573E2A");
+        Watch(last, () =>
+        {
+            check.IsEnabled = updateCancellation == null;
+            last.Text = updateStatus ?? "Last successful check · " + (prefs.LastCheck == "" ? "Never" : prefs.LastCheck);
+        });
         const string run = @"Software\Microsoft\Windows\CurrentVersion\Run";
         bool login = false;
         if (!Testing) { using var key = Registry.CurrentUser.OpenSubKey(run); login = key?.GetValue("Mac Knotch") != null; }
-        return Col(Line(Txt("Software updates", 16, White, true), Btn("Check for Updates", () => _ = CheckUpdates(false), 152, 34, "#573E2A")),
+        return Col(Line(Txt("Software updates", 16, White, true), check),
             Toggle("Check daily for updates", prefs.AutoCheck, v => prefs.AutoCheck = v), last,
             Caption("TOP OF SCREEN"), Toggle("Floating island", prefs.Island, v => { prefs.Island = v; RebuildShelves(); }),
             Toggle("Show on every display", prefs.AllDisplays, v => { prefs.AllDisplays = v; RebuildShelves(); }),
