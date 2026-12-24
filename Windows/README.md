@@ -1,6 +1,6 @@
 # Mac Knotch for Windows
 
-**Version 2.4.2 · Build 21 · Windows preview**
+**Version 2.4.2 · Build 22 · Windows preview**
 
 [Download Mac-Knotch.exe](https://raw.githubusercontent.com/fermiion/Mac-Knotch/windows-dist/Mac-Knotch.exe) · [Verify the download](https://github.com/fermiion/Mac-Knotch/tree/windows-dist) · [Full project overview](../README.md)
 
@@ -18,7 +18,7 @@ Mac Knotch runs on x64 PCs with Windows 10 version 2004 (build 19041) or later, 
 
 Finish any voice memo first. The restart stops active timers and local playback. If the folder is read-only, move the app to a folder you own and try again.
 
-**Build 20 and earlier** · The old updater opens a browser. Download and open Build 21 once. Quit the older copy before launching the new EXE and keep the new file at your usual app path so existing shortcuts still work.
+**Build 20 and earlier** · The old updater opens a browser. Download and open the latest build once. Quit the older copy before launching the new EXE and keep the new file at your usual app path so existing shortcuts still work.
 
 ## Use the shelf
 

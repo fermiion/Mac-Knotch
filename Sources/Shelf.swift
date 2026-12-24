@@ -259,7 +259,7 @@ struct ShelfMotion {
 
     static let revealDelay = 0.09
     static let revealDuration = 0.16
-    static let dismissDuration = 0.085
+    static let dismissDuration = 0.15
     static let hideDuration = 0.46
     static let splitDelay = 0.20
     static let splitResponse = 0.37
@@ -271,6 +271,23 @@ struct ShelfMotion {
         guard length < compact else { return length }
         let travel = compact * 0.28
         return compact - travel * (compact - length) / (travel + compact - length)
+    }
+}
+
+// Keep the transform alive across insertion and removal. SwiftUI drives this
+// progress with the same spring and reversal as the outer frame.
+struct ShelfContentBounce: AnimatableModifier {
+    var animatableData: CGFloat
+    #if VERIFY
+        var measure: ((CGFloat) -> Void)? = nil
+    #endif
+
+    func body(content: Content) -> some View {
+        let scale = 0.48 + 0.52 * animatableData
+        #if VERIFY
+            let _ = measure?(scale)
+        #endif
+        return content.scaleEffect(scale, anchor: UnitPoint(x: 0.5, y: -0.24))
     }
 }
 
@@ -320,6 +337,7 @@ struct IslandView: View {
     var quick: Bool { s.prefs.quickIcons == true && s.prefs.home.count <= 2 && model.width > 575 }
     #if VERIFY
         var sample: MotionSample? = nil
+        var measureContent: ((CGFloat) -> Void)? = nil
         var measureShelf: ((CGSize, Animation?) -> Void)? = nil
     #endif
     var body: some View {
@@ -369,14 +387,14 @@ struct IslandView: View {
     private var expansion: Animation? {
         s.reduce ? nil : ShelfMotion(opening: open, speed: s.prefs.speed).animation
     }
-    private func entrance(scale: CGFloat, anchor: UnitPoint) -> AnyTransition {
+    private var entrance: AnyTransition {
         if s.reduce { return .opacity.animation(.linear(duration: 0.08)) }
         let speed = s.prefs.speed
-        return .opacity.combined(with: .scale(scale: scale, anchor: anchor))
+        return .opacity
             .animation(.easeOut(duration: ShelfMotion.revealDuration / speed).delay(ShelfMotion.revealDelay / speed))
     }
     private var dismissal: AnyTransition {
-        .opacity.animation(.easeOut(duration: ShelfMotion.dismissDuration / s.prefs.speed))
+        .opacity.animation(.easeIn(duration: ShelfMotion.dismissDuration / s.prefs.speed))
     }
     private var tileTransition: AnyTransition {
         guard !s.reduce else { return .opacity }
@@ -392,22 +410,34 @@ struct IslandView: View {
         ZStack(alignment: .top) {
             ZStack(alignment: .top) {
                 Glass(solid: !open || solidShelf)
-                if open {
-                    ZStack(alignment: .top) {
-                        pageContent(model.page).id(model.page)
-                            .transition(
-                                .asymmetric(
+                ZStack(alignment: .top) {
+                    if open {
+                        ZStack(alignment: .top) {
+                            pageContent(model.page).id(model.page)
+                                .transition(.asymmetric(
                                     insertion: .opacity.combined(with: .scale(scale: 0.96, anchor: .top)),
                                     removal: .opacity))
-                    }.animation(s.quick, value: model.page)
-                        .transition(.asymmetric(
-                            insertion: entrance(scale: 0.97, anchor: .top), removal: dismissal))
-                } else if activity.primary != .quiet {
-                    idle.frame(height: model.bar).transition(.asymmetric(
-                        insertion: .opacity.animation(s.reduce ? nil : .easeOut(duration: 0.10 / s.prefs.speed)
-                            .delay(0.17 / s.prefs.speed)),
-                        removal: .opacity.animation(.easeOut(duration: 0.07 / s.prefs.speed))))
+                        }.animation(s.quick, value: model.page)
+                            .transition(.asymmetric(insertion: entrance, removal: dismissal))
+                    }
                 }
+                #if VERIFY
+                .modifier(ShelfContentBounce(animatableData: open ? 1 : 0, measure: measureContent))
+                #else
+                .modifier(ShelfContentBounce(animatableData: open ? 1 : 0))
+                #endif
+                .allowsHitTesting(open)
+                // Move the compact row vertically so the camera clearance never narrows.
+                ZStack(alignment: .top) {
+                    if !open && activity.primary != .quiet {
+                        idle.frame(height: model.bar).transition(.asymmetric(
+                            insertion: .opacity.animation(s.reduce ? nil : .easeOut(duration: 0.10 / s.prefs.speed)
+                                .delay(0.17 / s.prefs.speed)),
+                            removal: .opacity.animation(.easeOut(duration: 0.07 / s.prefs.speed))))
+                    }
+                }
+                .offset(y: open ? 9 : 0)
+                .allowsHitTesting(!open)
             }.modifier(ShelfFrame(
                 animatableData: AnimatablePair(currentWidth, currentHeight),
                 compact: CGSize(width: min(model.idleTarget.width, compactSize.width), height: compactSize.height),
@@ -466,10 +496,12 @@ struct IslandView: View {
             ZStack {
                 if open {
                     dock.transition(.asymmetric(
-                        insertion: entrance(scale: 0.94, anchor: .center), removal: dismissal))
+                        insertion: entrance, removal: dismissal))
                 }
             }
+            .scaleEffect(open ? 1 : 0.64)
             .offset(y: currentHeight + model.dockGap)
+            .allowsHitTesting(open)
         }
         .animation(expansion, value: open).animation(s.quick, value: model.page)
         .animation(s.reduce ? nil : s.spring, value: model.upNext)

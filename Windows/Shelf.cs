@@ -19,6 +19,14 @@ internal sealed partial class KnotchApp
             ClipToBounds = true
         };
         readonly ContentControl contents = new() { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Top };
+        readonly ContentControl pageLayer = new()
+        {
+            HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Top, Opacity = 0,
+            HorizontalContentAlignment = HorizontalAlignment.Center, RenderTransformOrigin = new Point(.5, -.24)
+        };
+        readonly ScaleTransform pageScale = new(), stripScale = new();
+        double openHeight;
+        bool followSpring;
         readonly StackPanel dock = Row();
         const double StatusWidth = 124, TileSize = 32, TileGap = 5;
         readonly Button companion;
@@ -27,11 +35,12 @@ internal sealed partial class KnotchApp
         string? secondary;
         double compactHeight = 5, compactWidth = 160;
         internal bool HasCompanion => secondary != null;
-        readonly TranslateTransform stripOffset = new();
+        readonly TranslateTransform stripOffset = new(), compactOffset = new();
         ShelfSpring horizontal, vertical;
         double start, duration, vx, vy;
         bool moving, wasExpanded;
         internal bool Settled => !moving && face.Width == width && face.Height == height
+            && (!expanded || (pageScale.ScaleX == 1 && stripScale.ScaleX == 1))
             && stripOffset.Y == height + (cfg.Island ? 14 : 9);
         readonly DispatcherTimer hover = new() { Interval = TimeSpan.FromMilliseconds(32) };
         long arrived, departed, hold, hud;
@@ -48,10 +57,13 @@ internal sealed partial class KnotchApp
             Title = "Mac Knotch shelf"; WindowStyle = WindowStyle.None; AllowsTransparency = true;
             Background = null; ShowInTaskbar = false; ShowActivated = false; Topmost = true; ResizeMode = ResizeMode.NoResize;
             Width = 800; Height = 410; AllowDrop = true; FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI");
-            face.Child = contents; face.SizeChanged += (_, _) => Shape();
+            contents.RenderTransform = compactOffset;
+            pageLayer.RenderTransform = pageScale;
+            face.Child = new Grid { Children = { contents, pageLayer } }; face.SizeChanged += (_, _) => Shape();
             strip = Box(dock, "#EF38393F", 19, 3).Center();
             strip.VerticalAlignment = VerticalAlignment.Top; strip.Visibility = Visibility.Hidden;
-            strip.RenderTransform = stripOffset;
+            strip.RenderTransformOrigin = new Point(.5, .5);
+            strip.RenderTransform = new TransformGroup { Children = { stripScale, stripOffset } };
             strip.Opacity = 0;
             strip.BorderThickness = new Thickness(1); strip.BorderBrush = Paint("#30FFFFFF");
             companion = Btn("", () =>
@@ -161,6 +173,12 @@ internal sealed partial class KnotchApp
         {
             face.Width = Math.Min(ShelfSpring.Bound(w, compactWidth), Width);
             face.Height = ShelfSpring.Bound(h, compactHeight);
+            // Use the same sampled height as the shell, before it clamps the closing undershoot.
+            double progress = followSpring && openHeight > compactHeight
+                ? (h - compactHeight) / (openHeight - compactHeight) : (expanded ? 1 : 0);
+            compactOffset.Y = 9 * progress;
+            pageScale.ScaleX = pageScale.ScaleY = ShelfSpring.ContentScale(progress);
+            stripScale.ScaleX = stripScale.ScaleY = .64 + .36 * progress;
             stripOffset.Y = face.Height + (cfg.Island ? 14 : 9);
         }
         void StopMotion()
@@ -168,7 +186,12 @@ internal sealed partial class KnotchApp
             if (moving) CompositionTarget.Rendering -= RenderMotion;
             moving = false;
             vx = vy = 0;
-            if (!expanded) strip.Visibility = Visibility.Hidden;
+            followSpring = false;
+            if (!expanded)
+            {
+                strip.Visibility = Visibility.Hidden;
+                pageLayer.Content = null;
+            }
         }
         void RenderMotion(object? sender, EventArgs args)
         {
@@ -203,13 +226,27 @@ internal sealed partial class KnotchApp
             bool toggled = expanded != wasExpanded;
             wasExpanded = expanded;
             face.Margin = new Thickness(0, cfg.Island ? 5 : 0, 0, 0);
-            contents.Content = child;
-            child.Opacity = 0;
-            FadeTo(child, 1, .16, toggled ? (expanded ? .09 : .17) : 0);
+            if (expanded)
+            {
+                openHeight = h;
+                contents.Content = null;
+                pageLayer.Content = child;
+                if (!toggled) pageLayer.Opacity = 0;
+            }
+            else
+            {
+                contents.Content = child;
+                child.Opacity = 0;
+                FadeTo(child, 1, .16, toggled ? .17 : 0);
+            }
+            // Keep the outgoing controls visible during contraction, but never clickable.
+            pageLayer.IsHitTestVisible = pageLayer.IsEnabled = expanded;
+            if (expanded || toggled)
+                FadeTo(pageLayer, expanded ? 1 : 0, expanded ? .16 : .15, expanded && toggled ? .09 : 0);
             if (toggled)
             {
                 strip.IsHitTestVisible = strip.IsEnabled = expanded;
-                FadeTo(strip, expanded ? 1 : 0, expanded ? .16 : .085, expanded ? .075 : 0);
+                FadeTo(strip, expanded ? 1 : 0, expanded ? .16 : .15, expanded ? .075 : 0);
             }
             // Keep a nearly transparent hit target at the top edge when idle.
             if ((height <= 5) != (h <= 5) || !IsLoaded)
@@ -224,6 +261,8 @@ internal sealed partial class KnotchApp
                 return;
             }
             if (sameSize) return;
+            followSpring = toggled;
+            if (toggled) ApplySize(face.Width, face.Height);
             // Match the Mac shelf. Page switches and HUD changes stay more subdued.
             double response = (toggled ? (expanded ? .40 : .36) : .26) / cfg.Speed;
             double damping = toggled ? (expanded ? .47 : .46) : .88;

@@ -73,7 +73,7 @@ extension IslandView {
             }
             ZStack(alignment: .top) {
                 Glass(solid: fraction < 0.04)
-                if idleAlpha > 0 { idle.frame(height: model.bar).opacity(idleAlpha) }
+                if idleAlpha > 0 { idle.frame(height: model.bar).offset(y: 9 * fraction).opacity(idleAlpha) }
                 if alpha > 0.001 {
                     ZStack(alignment: .top) {
                         if let former = v.previous, v.swap < 0.999 {
@@ -81,13 +81,13 @@ extension IslandView {
                         }
                         pageContent(v.page).opacity(min(1, v.swap)).scaleEffect(
                             0.96 + 0.04 * v.swap, anchor: .top)
-                    }.opacity(alpha).scaleEffect(0.97 + 0.03 * alpha, anchor: .top)
+                    }.opacity(alpha).modifier(ShelfContentBounce(animatableData: fraction))
                 }
             }.frame(width: w, height: h, alignment: .top).clipShape(shape)
                 .overlay(shape.stroke(.white.opacity(0.10), lineWidth: 0.8))
                 .shadow(color: .black.opacity(0.2), radius: 10, y: 5)
             if alpha > 0.001 {
-                dock.opacity(alpha).scaleEffect(0.94 + 0.06 * alpha).offset(y: h + model.dockGap)
+                dock.opacity(alpha).scaleEffect(0.64 + 0.36 * fraction).offset(y: h + model.dockGap)
             }
         }.frame(width: 704, height: 336, alignment: .top).background(KnotchBackdrop()).knotchStyle()
     }

@@ -6,6 +6,8 @@ namespace Knotch;
 // A reversal starts at the previous frame's position and velocity.
 internal readonly record struct ShelfSpring(double From, double Target, double Velocity, double Response, double Damping)
 {
+    public static double ContentScale(double progress) => .48 + .52 * progress;
+
     public static double Bound(double length, double compact)
     {
         if (length >= compact) return length;

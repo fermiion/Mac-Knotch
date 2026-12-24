@@ -102,8 +102,9 @@ import SwiftUI
         let size = CGSize(width: model.width + 48, height: model.windowHeight)
         let livePanel = Panel(size: size, tool: nil)
         var heights: [CGFloat] = []
+        var scales: [CGFloat] = []
         let live = IslandView(model: model, p: store.player, timer: store.timer, sys: store.system,
-            measureShelf: { size, _ in heights.append(size.height) }).environmentObject(store)
+            measureContent: { scales.append($0) }, measureShelf: { size, _ in heights.append(size.height) }).environmentObject(store)
         let liveHost = livePanel.install(live)
         livePanel.setFrameOrigin(CGPoint(x: 50, y: 40))
         livePanel.orderFrontRegardless()
@@ -117,6 +118,10 @@ import SwiftUI
             guard heights.contains(where: { $0 > target + 3 }) else {
                 print("FAIL · Live shelf did not overshoot", heights); exit(1)
             }
+            guard scales.contains(where: { $0 > 1.055 }), abs((scales.last ?? 0) - 1) < 0.01 else {
+                print("FAIL · Content did not bounce with the shelf", scales); exit(1)
+            }
+            scales.removeAll()
             heights.removeAll()
             model.expanded = false
             try? await Task.sleep(for: .milliseconds(900))
@@ -124,6 +129,10 @@ import SwiftUI
                 abs((heights.last ?? 0) - model.bar) < 1 else {
                 print("FAIL · Live shelf did not rebound", heights); exit(1)
             }
+            guard scales.contains(where: { $0 > 0.55 && $0 < 0.98 }), scales.contains(where: { $0 < 0.46 }) else {
+                print("FAIL · Content did not follow closing spring", scales); exit(1)
+            }
+            print("PASS · Shelf contents follow opening and closing springs")
             print("PASS · Live shelf overshoots and returns to compact height")
         }
         livePanel.orderOut(nil)
