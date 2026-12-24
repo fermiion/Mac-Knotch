@@ -2,13 +2,19 @@
 
 Mac Knotch puts music controls, a file tray, timers and live activities at the top of your screen. Hover over the notch or floating island to open the shelf. Move away to close it.
 
-**Version 2.4.2 · Build 20** · [Release notes and downloads](https://github.com/fermiion/Mac-Knotch/releases/tag/v2.4.2-build.20)
+**Version 2.4.2** · macOS Build 20 · Windows Build 21 · [Version history](Docs/Releases.md#mac-knotch-242)
 
 [Download for macOS (.dmg)](https://raw.githubusercontent.com/fermiion/Mac-Knotch/updates/Mac-Knotch.dmg) · [Download for Windows (.exe)](https://raw.githubusercontent.com/fermiion/Mac-Knotch/windows-dist/Mac-Knotch.exe)
 
 Already using Mac Knotch? Choose **General → Check for Updates**. See [Updates](#updates) for platform-specific steps.
 
-## What’s new in Build 20
+## Windows Build 21
+
+Choose **General → Check for Updates** and approve the restart. Mac Knotch downloads the signed update, checks the file, saves your library and restarts from the same path. If the new app fails to launch, the updater attempts to restore the previous copy.
+
+**Coming from Windows Build 20 or earlier?** Quit the old copy and [download Build 21](https://raw.githubusercontent.com/fermiion/Mac-Knotch/windows-dist/Mac-Knotch.exe) once. Open it from a folder you can write to. Future updates install in the app.
+
+## Build 20 on both platforms
 
 - The shelf rebounds more visibly as it opens and closes. If you move the pointer back halfway through, the motion reverses smoothly. Your existing settings stay the same.
 - When music and a timer are active together, a rounded square to the left of the collapsed shelf shows the album art. Click it to open **Now Playing**.
@@ -51,7 +57,7 @@ For YouTube, keep the playing tab visible, expand the playlist and choose **Up N
 Choose **General → Check for Updates** on either platform.
 
 - **macOS** — Build 16 and later can download, verify and install updates in the app. For an earlier build, quit and replace the app in Applications once using the current disk image. See the [Mac update guide](Docs/Guide.md#software-updates) or [older releases](https://github.com/fermiion/Mac-Knotch/releases).
-- **Windows** — If a newer build is available, download it, quit Mac Knotch and replace the executable in the same folder. Daily checks are optional. The [Windows download](https://raw.githubusercontent.com/fermiion/Mac-Knotch/windows-dist/Mac-Knotch.exe) stays at the same address.
+- **Windows** — Starting with Build 21, updates install in place after you confirm. Optional daily checks ask before restarting. See [Windows update instructions](Windows/README.md#updating-windows) and [how to publish signed updates](Docs/Updates.md#windows-updates).
 
 ## Privacy
 

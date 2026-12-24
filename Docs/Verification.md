@@ -1,5 +1,13 @@
 # Mac Knotch 2.4.2 verification
 
+## Windows Build 21
+
+The [Windows workflow](https://github.com/fermiion/Mac-Knotch/actions/runs/51474901206) ran the updater from a disposable test executable. The helper waited for that process to exit, replaced it with the packaged Windows app and removed its backup after the new app confirmed startup. The workflow checked the path and SHA-256 of the running copy. It also ran the desktop tests on the packaged app.
+
+Separate tests rejected altered manifests, incomplete or oversized downloads and changed bytes. Simulating an unsuccessful startup restored the original file. The restart test used an isolated signing key. Build 21 is the first Windows version that can install future updates in place.
+
+The Windows client’s download code verified the public manifest using the embedded public key and downloaded all 82,779,200 bytes from the pinned GitHub commit. The downloaded EXE matched the tested file.
+
 ## Build 20
 
 All 181 Mac checks passed. They covered opening and closing at three animation speeds, reversing direction mid-animation, clicking the left activity tile and hiding its click target during volume changes. The disk image passed checksum verification, and all 178 entries in the packaged app matched the original bundle.

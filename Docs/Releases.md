@@ -4,6 +4,12 @@
 
 ## Mac Knotch 2.4.2
 
+**Windows Build 21** · [Download Windows x64 EXE](https://raw.githubusercontent.com/fermiion/Mac-Knotch/8d363aac26ac5ec5aa832eae89a52ede4665b159/Mac-Knotch.exe) · [Verification results](Verification.md#windows-build-21)
+
+Choose **General → Check for Updates** and confirm the restart. Mac Knotch verifies a signed Windows update, saves your library and replaces the executable in place. The updater keeps a backup until the new app starts. If you use Build 20 or earlier on Windows, [download the new copy once](../Windows/README.md#updating-windows) to enable in-app updates. macOS remains on Build 20.
+
+Windows SHA-256 `b11b5b95baa387a394059d89a0df01c70a0c4aa91295df6c8556c1fc74b27898`
+
 **Build 20** · [Mac DMG](https://github.com/fermiion/Mac-Knotch/releases/download/v2.4.2-build.20/Mac-Knotch-2.4.2-build20.dmg) · [Windows x64 EXE](https://github.com/fermiion/Mac-Knotch/releases/download/v2.4.2-build.20/Mac-Knotch-2.4.2-build20.exe)
 
 The shelf has a stronger bounce when it opens and closes. Move the pointer back during closing and the motion reverses smoothly. Your saved settings stay the same.
