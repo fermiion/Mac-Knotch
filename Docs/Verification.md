@@ -1,5 +1,15 @@
 # Mac Knotch 2.4.2 verification
 
+## Windows Build 23
+
+The [Windows run](https://github.com/fermiion/Mac-Knotch/actions/runs/51669800249) tested [2.4.2.23](https://github.com/fermiion/Mac-Knotch/tree/2bf58dff878d1e70e938f48ba4f8d21eb36f50d3/Windows) on Windows build 26100. It verified migration from a portable copy, sign-in startup, Installed apps registration and launch from Start after deleting the download. Fresh installation and uninstall passed, and the library survived uninstall.
+
+The packaged desktop checks passed, including Command Center, Up Next, Audio and rapid animation reversals. The updater rejected altered or incomplete downloads and restored the old copy after a simulated startup failure.
+
+The public feed offered Build 23 to Build 22 and reported Build 23 as current. The signed download matched the tested EXE byte for byte.
+
+Windows x64 SHA-256 — `7628995d69527c2d294387fd08422b3df25e82abac0c8a1d5f084d7e663aeacc`
+
 ## Build 22
 
 All 182 Mac checks passed, including a live panel check that measured content scaling during opening and closing. Both public Mac downloads matched the signed disk image. Sparkle offered Build 22 to Build 20 and reported Build 22 as current.

@@ -4,6 +4,10 @@
 
 ## Mac Knotch 2.4.2
 
+**Windows Build 23** · [Windows x64 EXE](https://raw.githubusercontent.com/fermiion/Mac-Knotch/cda39dd4ab0bd2c7b39e5d322b51758f7c155f1c/Mac-Knotch.exe) · [Verification results](Verification.md#windows-build-23)
+
+Mac Knotch now installs for your account, adds a Start menu shortcut and appears in Installed apps. On Windows Build 21 or 22, choose **General → Check for Updates** to migrate your portable copy. macOS remains on Build 22.
+
 **Build 22** · [Mac DMG](https://raw.githubusercontent.com/fermiion/Mac-Knotch/updates/build-22/Mac-Knotch.dmg) · [Windows x64 EXE](https://raw.githubusercontent.com/fermiion/Mac-Knotch/01baa5480664541e328107af6cd9d655b6ab14a7/Mac-Knotch.exe) · [Verification results](Verification.md#build-22)
 
 The artwork, text, controls and shortcut bar now bounce with the shelf as it opens and closes. Your existing motion preferences stay in effect. Choose **General → Check for Updates** on Mac Build 16 or later or Windows Build 21 or later.

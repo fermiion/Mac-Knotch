@@ -2,11 +2,15 @@
 
 Mac Knotch puts music controls, a file tray, timers and live activities at the top of your screen. Hover over the notch or floating island to open the shelf. Move away to close it.
 
-**Version 2.4.2** · Build 22 · macOS and Windows · [Version history](Docs/Releases.md#mac-knotch-242)
+**Version 2.4.2** · macOS Build 22 · Windows Build 23 · [Version history](Docs/Releases.md#mac-knotch-242)
 
 [Download for macOS (.dmg)](https://raw.githubusercontent.com/fermiion/Mac-Knotch/updates/Mac-Knotch.dmg) · [Download for Windows (.exe)](https://raw.githubusercontent.com/fermiion/Mac-Knotch/windows-dist/Mac-Knotch.exe)
 
 Already using Mac Knotch? Choose **General → Check for Updates**. See [Updates](#updates) for platform-specific steps.
+
+## Windows Build 23
+
+Search for **Mac Knotch** in Start after installing or updating. The app now installs for your Windows account and appears in **Settings → Apps → Installed apps**. You can delete the original download once the Start shortcut works. Uninstalling keeps your library.
 
 ## Build 22 on both platforms
 
@@ -14,9 +18,9 @@ Artwork, titles, playback controls and the shortcut bar now bounce with the shel
 
 ## Windows updates
 
-Choose **General → Check for Updates** and approve the restart. Mac Knotch downloads the signed update, checks the file, saves your library and restarts from the same path. If the new app fails to launch, the updater attempts to restore the previous copy.
+Choose **General → Check for Updates** and approve the restart. Mac Knotch verifies the signed update details and download, saves your library and restarts. The first update from a portable copy moves you to the installed app and keeps your sign-in preference. If the new app fails to launch, the updater attempts to restore the previous copy.
 
-**Coming from Windows Build 20 or earlier?** Quit the old copy and [download the latest Windows build](https://raw.githubusercontent.com/fermiion/Mac-Knotch/windows-dist/Mac-Knotch.exe) once. Open it from a folder you can write to. Future updates install in the app.
+**Coming from Windows Build 20 or earlier?** Quit the old copy and [download the latest Windows build](https://raw.githubusercontent.com/fermiion/Mac-Knotch/windows-dist/Mac-Knotch.exe) once. Open it once to install for your account. Future updates install in the app.
 
 ## Build 20 on both platforms
 
@@ -33,7 +37,7 @@ Choose **General → Check for Updates** and approve the restart. Mac Knotch dow
 
 **On a Mac**, open the disk image, drag **Mac Knotch** to **Applications**, eject the disk image and launch the app from Applications. The app is locally signed and has no Apple notarization, so macOS may warn you or block launch.
 
-**On Windows**, save `Mac-Knotch.exe` in a folder where you want to keep it. The executable includes its .NET runtime. Windows may show an unknown publisher warning because the preview is unsigned. [Check the file against the published SHA-256](Windows/README.md#install-and-update) before opening it.
+**On Windows**, download `Mac-Knotch.exe` and open it to install Mac Knotch. The executable includes its .NET runtime. Windows may show an unknown publisher warning because the preview is unsigned. [Check the file against the published SHA-256](Windows/README.md#install-and-update) before opening it.
 
 Choose **Test notch** in the dashboard to see the shelf. Move the pointer away to collapse it, then hover at the top center of the screen to bring it back. Closing the dashboard leaves the shelf running. Choose **Quit Mac Knotch** to exit.
 
@@ -99,7 +103,7 @@ dotnet publish Windows/MacKnotch.csproj -c Release --no-restore -o dist
 
 The build creates `dist\Mac-Knotch.exe`. The [Windows test instructions](Windows/README.md#build-and-test) cover running the packaged app with an isolated library and sample tracks.
 
-[Windows source](Windows/) · [Windows build and test runs](https://github.com/fermiion/Mac-Knotch/actions/workflows/windows.yml)
+[Windows source](Windows/) · [Build 23 test results](Docs/Verification.md#windows-build-23) · [Windows build and test runs](https://github.com/fermiion/Mac-Knotch/actions/workflows/windows.yml)
 
 </details>
 
