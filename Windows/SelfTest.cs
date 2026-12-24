@@ -37,6 +37,16 @@ internal sealed partial class KnotchApp
         try
         {
             Report("Windows " + Environment.OSVersion + " · " + Version);
+            var library = Path.Combine(root, "library.json");
+            File.WriteAllText(library, """{"Notes":"Keep me","Tray":"Missing","Tiles":["Audio"],"Home":null,"Speed":0}""");
+            var repaired = Preferences.Load(root, Widgets, Catalog, out _, out _);
+            if (repaired.Tiles.Count != 8 || repaired.Home.Count == 0 || repaired.Speed <= 0 ||
+                !repaired.Trays.ContainsKey(repaired.Tray) || repaired.Notes != "Keep me") throw new Exception("Library repair");
+            File.WriteAllText(library, "{broken");
+            Preferences.Load(root, Widgets, Catalog, out var warning, out _);
+            if (warning == null || File.ReadAllText(Directory.GetFiles(root, "library-recovery-*").Single()) != "{broken")
+                throw new Exception("Library recovery");
+            Report("Verified incomplete library repair and recovery copy");
             prefs.Reduce = true;
             foreach (var name in sections) { ShowSection(name); dashboard.UpdateLayout(); Report("Opened " + name); }
             var tracks = Playlist.Upcoming("Afterglow", [

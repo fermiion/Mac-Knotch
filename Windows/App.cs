@@ -5,37 +5,6 @@ using Microsoft.Win32;
 
 namespace Knotch;
 
-internal sealed class Preferences
-{
-    public bool Hover { get; set; } = true;
-    public bool AllDisplays { get; set; } = true;
-    public bool Island { get; set; }
-    public bool Glass { get; set; } = true;
-    public bool Hud { get; set; } = true;
-    public bool Reduce { get; set; }
-    public bool Caps { get; set; }
-    public bool Battery { get; set; }
-    public double Delay { get; set; } = .15;
-    public double CloseDelay { get; set; } = .40;
-    public double Speed { get; set; } = 1;
-    public int Focus { get; set; } = 25;
-    public int Rest { get; set; } = 5;
-    public bool ClipboardOn { get; set; }
-    public bool RememberClips { get; set; }
-    public string Excluded { get; set; } = "KeePass,1Password,Bitwarden";
-    public bool Shortcuts { get; set; }
-    public bool AutoCheck { get; set; }
-    public string WatchFolder { get; set; } = "";
-    public List<string> Home { get; set; } = ["Now Playing"];
-    public List<string> Tiles { get; set; } = ["Pomodoro", "Calendar", "Notes", "Clock", "File Tray", "System Stats", "Stay Awake", "Calculator"];
-    public Dictionary<string, List<string>> Trays { get; set; } = new() { { "File Tray", new() } };
-    public string Tray { get; set; } = "File Tray";
-    public List<string> Pins { get; set; } = new();
-    public string Notes { get; set; } = "";
-    public List<string> Tasks { get; set; } = new();
-    public string LastCheck { get; set; } = "";
-}
-
 internal static class Native
 {
     [DllImport("user32.dll")] internal static extern uint GetClipboardSequenceNumber();
@@ -58,6 +27,8 @@ internal sealed partial class KnotchApp : Application
     internal readonly bool Testing;
     readonly string root;
     readonly Preferences prefs;
+    readonly string? libraryWarning;
+    readonly bool libraryWritable;
     readonly Playback music = new();
     readonly Output output = new();
     readonly List<Shelf> shelves = new();
@@ -115,8 +86,7 @@ internal sealed partial class KnotchApp : Application
         Resources.Source = new Uri("pack://application:,,,/Theme.xaml");
         root = test ? Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString()) : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Mac Knotch");
         Directory.CreateDirectory(root);
-        try { prefs = JsonSerializer.Deserialize<Preferences>(File.ReadAllText(Path.Combine(root, "library.json"))) ?? new(); }
-        catch (Exception e) when (e is IOException or JsonException) { prefs = new(); }
+        prefs = Preferences.Load(root, Widgets, Catalog, out libraryWarning, out libraryWritable);
         held = prefs.Focus * 60;
         saveTimer.Tick += (_, _) => Save();
         Startup += (_, _) => Start();
@@ -150,6 +120,7 @@ internal sealed partial class KnotchApp : Application
             try { Installation.Register(); }
             catch (Exception e) { Balloon("Couldn’t register Mac Knotch in Windows", e.Message); }
             SystemEvents.DisplaySettingsChanged += DisplaysChanged;
+            if (libraryWarning != null) MessageBox.Show(libraryWarning, "Mac Knotch library");
             ReadClips(); StartWatcher();
         }
         if (!Environment.GetCommandLineArgs().Contains("--background") || Testing) dashboard.Show();
@@ -196,7 +167,9 @@ internal sealed partial class KnotchApp : Application
     void Dirty() { saveTimer.Stop(); saveTimer.Start(); }
     bool Save()
     {
-        saveTimer.Stop(); var file = Path.Combine(root, "library.json");
+        saveTimer.Stop();
+        if (!libraryWritable) return false;
+        var file = Path.Combine(root, "library.json");
         try { File.WriteAllText(file + ".tmp", JsonSerializer.Serialize(prefs)); File.Move(file + ".tmp", file, true); return true; }
         catch (Exception e) { Balloon("Couldn’t save changes", e.Message); return false; }
     }
